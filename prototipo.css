@@ -850,3 +850,139 @@ img {
     animation: none;
   }
 }
+
+
+/* tela de carregamento */
+:root { --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.loader { display: none; }
+html.carregando { overflow: hidden; }
+html.carregando .loader {
+  display: block; position: fixed; inset: 0; z-index: 1000;
+  background: #4C0610; cursor: pointer;
+  --cel: clamp(92px, 13vw, 168px);
+}
+.loader-grade {
+  position: absolute; inset: calc(var(--cel) * -.35);
+  display: grid; grid-template-columns: repeat(auto-fill, var(--cel)); grid-auto-rows: var(--cel);
+  gap: 6px; justify-content: center; align-content: center;
+}
+.lc { position: relative; isolation: isolate; }
+.lc i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background-color: #FF6533;
+  background-image: radial-gradient(circle at 74% 78%, var(--c2, #9BA8EF) 0, transparent 68%);
+  box-shadow: inset 0 0 0 1px rgb(244 231 220 / .28);
+  animation: lc-cor 7.2s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+.lc i::before { /* brilho suave, como luz sobre a esfera */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, rgb(244 231 220 / .42), transparent 52%);
+}
+.lc i + i { /* o par que desliza e se multiplica no encontro */
+  mix-blend-mode: multiply;
+  animation: lc-cor 7.2s linear infinite, lc-desliza 4.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d, 0s) - 3.6s), var(--d2, 0s);
+}
+@keyframes lc-cor {
+  0%   { background-color: #FF6533; }
+  17%  { background-color: #F7BB39; }
+  33%  { background-color: #FEB3D2; }
+  50%  { background-color: #CBEE2F; }
+  67%  { background-color: #D1D7F2; }
+  83%  { background-color: #9BA8EF; }
+  100% { background-color: #FF6533; }
+}
+@keyframes lc-desliza {
+  from { transform: translate(42%, -30%); }
+  to   { transform: translate(-6%, 8%); }
+}
+.loader::after { /* grão */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--grao); opacity: .14; mix-blend-mode: overlay;
+}
+.loader-centro {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  display: flex; align-items: center; gap: .8rem;
+  padding: .85rem 1.5rem .85rem 1rem; border-radius: 999px;
+  background: #26030A; color: #F4E7DC; white-space: nowrap;
+  box-shadow: 0 20px 50px rgb(38 3 10 / .35);
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 600; letter-spacing: -.02em;
+}
+.loader-centro svg { width: 2.1em; height: 2.1em; flex: none; }
+.loader-centro em { font-size: 1.15em; }
+.loader-barra { position: absolute; left: 1.2rem; right: 1.2rem; bottom: .9rem; height: 3px; border-radius: 3px; background: rgb(249 238 229 / .18); overflow: hidden; }
+.loader-barra::after { content: ""; position: absolute; inset: 0; background: #F7BB39; transform-origin: left; animation: lc-barra 2.2s cubic-bezier(.3, .7, .3, 1) forwards; }
+@keyframes lc-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.loader-pular .toque { display: none; }
+@media (pointer: coarse) { .loader-pular .mouse { display: none; } .loader-pular .toque { display: inline; } }
+.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #F4E7DC; background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: 999px; }
+.loader-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* saída: os círculos encolhem em onda e a tela some */
+.loader.saindo { transition: opacity .55s ease .35s; opacity: 0; }
+.loader.saindo .lc { transition: transform .5s cubic-bezier(.6, 0, .4, 1); transition-delay: var(--sd, 0s); transform: scale(0); }
+.loader.saindo .loader-centro { transition: opacity .3s, transform .3s; opacity: 0; transform: translate(-50%, -50%) scale(.92); }
+@media (prefers-reduced-motion: reduce) { html.carregando .loader { display: none; } html.carregando { overflow: auto; } }
+.loader-centro { background: #CBEE2F; color: #183900; }
+.loader-barra { background: rgb(24 57 0 / .2); }
+.loader-barra::after { background: #183900; }
+.loader-centro {
+  width: min(62vw, 340px); aspect-ratio: 1; padding: 0; border-radius: 48px;
+  display: grid; place-items: center; white-space: normal; gap: 0;
+  background: #CBEE2F; color: #183900; box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+  font-size: 1rem; font-weight: 400; letter-spacing: 0;
+}
+.loader-centro > svg { width: 62%; height: auto; display: block; }
+.pupila-loader { animation: olhar-lados 3.6s ease-in-out infinite; }
+@keyframes olhar-lados {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) { .pupila-loader { animation: none; } }
+
+/* caixa central do carregamento: cantos bem arredondados (forma de squircle) */
+.loader-centro { border-radius: 32%; corner-shape: squircle; }
+@supports not (corner-shape: squircle) { .loader-centro { border-radius: 32%; } }
+
+/* caixa do carregamento em cápsula alta, como na marcação: olho no centro */
+.loader-centro {
+  width: min(44vw, 240px); aspect-ratio: 1 / 1.9; border-radius: 999px;
+  corner-shape: round;
+}
+.loader-centro > svg { width: 64%; }
+.loader-barra { left: 36% !important; right: 36% !important; bottom: 12% !important; }
+
+/* anel em gradiente da paleta em volta da cápsula; o olho ocupa mais da caixa */
+@property --anel-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.loader-centro { position: absolute; }
+.loader-centro::before {
+  content: ""; position: absolute; inset: -22px; border-radius: 999px; z-index: -1;
+  background: conic-gradient(from var(--anel-ang), #FC4D17, #EEBE55, #FEB3D2, #9BA8EF, #CBEE2F, #FF6533, #FFD283, #FC4D17);
+  animation: anel-girar 6s linear infinite;
+}
+@keyframes anel-girar { to { --anel-ang: 360deg; } }
+.loader-centro > svg { width: 84%; }
+@media (prefers-reduced-motion: reduce) { .loader-centro::before { animation: none; } }
+.loader-centro { background: transparent !important; box-shadow: none !important; }
+.loader-centro::before { z-index: -2 !important; }
+.loader-centro::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
+  background: #CBEE2F; box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+}
+
+/* anel mais fino */
+.loader-centro::before { inset: -10px !important; }
+
+/* carregamento: o anel em gradiente é desenhado em volta da caixa e recomeça em loop */
+.loader-centro::before, .loader-centro::after { display: none !important; }
+.loader-centro { background: #CBEE2F !important; }
+.loader-centro > .anel-carga { position: absolute; left: -12px; top: -12px; width: calc(100% + 24px); height: calc(100% + 24px); overflow: visible; z-index: 1; }
+.anel-carga rect { stroke-dasharray: 0 100; animation: anel-desenha 2.6s ease-in-out infinite; }
+@keyframes anel-desenha {
+  0% { stroke-dasharray: 0 100; stroke-dashoffset: 0; }
+  70% { stroke-dasharray: 100 0; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: 100 0; stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: reduce) { .anel-carga rect { animation: none; stroke-dasharray: 100 0; } }
