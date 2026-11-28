@@ -626,6 +626,8 @@ img {
   gap: 10px;
   cursor: pointer;
 }
+/* sem fundo cinza do botão padrão: só o texto e a linha, como na referência */
+.top-button { background: none; padding: 0; }
 
 .motions-paused *,
 .motions-paused *::before,
