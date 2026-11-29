@@ -1,0 +1,178 @@
+---
+version: alpha
+name: Adrieli Both de Oliveira, portfolio
+description: Two pages, one palette. The home is a grid of cards on a pale canvas (prototipo.css). The TCC case study is a fixed sidebar beside a scrolling gallery of white section cards (style.css + tcc.css).
+colors:
+  lime-light: "#CBEE2F"
+  lime: "#183900"
+  lime-deep: "#0B1900"
+  blossom: "#FEB3D2"
+  magenta: "#870842"
+  mulberry: "#5E012E"
+  ruby: "#FF0149"
+  wine: "#4C0610"
+  ink: "#26030A"
+  honey: "#FFD283"
+  amber: "#F7BB39"
+  ochre: "#D1900F"
+  peach: "#FF9173"
+  orange: "#FF6533"
+  rust: "#D33916"
+  mist: "#D1D7F2"
+  periwinkle: "#9BA8EF"
+  indigo: "#425399"
+  cream: "#F4E7DC"
+  cream-soft: "#F9F2ED"
+  canvas: "#F1F1F1"
+  white: "#FFFFFF"
+  home-text: "#212121"
+  case-text: "#10121B"
+  palette-yellow: "#F8D634"
+  section-badge: "#BCF36C"
+typography:
+  title-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 74px, lineHeight: 81px }
+  heading-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 48px, lineHeight: 71px }
+  quote-mono: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 34px, lineHeight: 41px }
+  nav: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 27px }
+  body: { fontFamily: Urbanist, fontWeight: 600, fontSize: 20px, lineHeight: 28px }
+  palette-pill: { fontFamily: Urbanist, fontWeight: 600, fontSize: 39.77px, lineHeight: 56px }
+  meta: { fontFamily: "Space Grotesk", fontWeight: 400, fontSize: 20px, lineHeight: 1.2 }
+rounded:
+  pill: 999px
+  card: 20px
+  circle: 50%
+---
+
+# Design system
+
+## Overview
+
+The portfolio belongs to a junior art director whose work is about accessibility in visual communication, specifically colour vision deficiency. The design should make the colour decisions visible and should never let decoration compete with the work.
+
+Two surfaces are documented here:
+
+- **Home** (`index.html`, `prototipo.css`, `home.js`). The entry point: a card grid of research projects, a short bio, a brand strip, a contact panel and a colour-perception invitation.
+- **TCC, "Color first."** (`tcc.html`, `style.css`, `tcc.css`, `script.js`). The undergraduate thesis case study: a fixed sidebar of chapter links, an info box, and numbered sections from 01 to 09.
+
+Both pages use the same colour families, but they do not share a token file. The home loads only `prototipo.css`, with literal hex values. The TCC loads `style.css`, which defines the palette as CSS variables, and `tcc.css`, which also uses literals.
+
+## Colours
+
+The palette comes from the `:root` comments in `style.css`. Each hue has three tints: light, base and dark.
+
+| Hue | Light | Base | Dark |
+|---|---|---|---|
+| Lime | `#CBEE2F` Lime-claro | `#183900` Forest | `#0B1900` Deep Forest |
+| Pink | `#FEB3D2` Blossom | `#870842` Magenta | `#5E012E` Mulberry |
+| Red | `#FF0149` Ruby | `#4C0610` Wine | `#26030A` Ink |
+| Amber | `#FFD283` Honey | `#F7BB39` Amber | `#D1900F` Ochre |
+| Orange | `#FF9173` Peach | `#FF6533` Tangerine | `#D33916` Rust |
+| Peri | `#D1D7F2` Mist | `#9BA8EF` Periwinkle | `#425399` Indigo |
+
+Neutrals: Cream `#F4E7DC`, Cream soft `#F9F2ED`, canvas `#F1F1F1`, white `#FFFFFF`.
+
+Roles in use:
+
+- **Canvas.** `#F1F1F1` is the page background on both pages, and the gallery background on the TCC page. Dark theme uses `#26030A`.
+- **Text.** Home body text is `#212121`. TCC headings use Ink `#26030A`. The info box uses `#10121B`. Context body text uses Indigo `#425399`, except the Framework copy, which uses `#26030A`.
+- **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
+- **Focus and motion accent.** Tangerine `#FF6533` is the focus ring and the loader colour.
+- **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
+- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Ochre `#D1900F`, with the panel in Forest `#183900`.
+- **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
+
+Rules:
+
+- Use the palette only. Do not introduce a new hue.
+- Never put green and yellow together, as the palette rule states. The user has exempted the TCC palette section from this rule.
+
+## Typography
+
+Three families, all self-hosted from `fonts/`:
+
+- **Urbanist** (variable, `Urbanist-VF.woff2`): all UI and body text. The home loads it under alias names such as `"Urbanist:Regular"` and `"Urbanist:SemiBold"` (`prototipo.css` lines 1 to 6). Keep those aliases: they point at the same file.
+- **Space Mono** (Regular, Bold, Italic): page titles, section headings and the TCC quote.
+- **Space Grotesk** (variable, 300 to 700): case metadata in the TCC info box.
+
+Observed scale:
+
+- **Home.** Nav pills 18px/27px. Presentation copy 30px/1.15. Bio 16px/18px. Outline buttons 13px Light, 20px line height.
+- **TCC.** Title 74px/81px Space Mono 700. Quote 34px/41px Space Mono 400. Section heading 48px/71px Space Mono 700. Method card title 26px/31px Urbanist 800, uppercase. Context body 20px/28px Urbanist 600. Palette pill 39.77px/56px Urbanist 600. Section badge 17.6px/21px Urbanist 700.
+
+## Layout
+
+### Home
+
+- Two columns: intro rail `420px` and work panel `1fr`, with an 8px gap. The site has a maximum width of 1900px and 6px side padding.
+- Intro rail rows, top to bottom: nav 40px, presentation 114px, bio 243px, research links 300px to 445px, brand strip 50px.
+- Research cards are placed by `grid-column`. The thesis card spans two columns. Archive, experiments and editorial fill single columns.
+- Breakpoints in `prototipo.css`: 1100px, 760px and 430px, plus `min-width: 1101px` for desktop-only rules.
+
+### TCC
+
+- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 935px tall, and its chapter pills sit at fixed tops of 185, 335, 485, 635 and 785px.
+- **Gallery.** `.tcc-galeria` is 1280px wide and scrolls. Section cards are 1250px wide, with 20px radius, 36px/28px padding and a 16px top margin.
+- **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
+- **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
+
+## Elevation and shape
+
+- **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.
+- **Radii.** Pills use 999px: the home nav pills and work tabs. Cards, research tiles and the info box use 20px. Circles are used for section badges and the loader.
+- **Decorative forms.** The flower (`assets/prototipo/flor.svg`) and the eye icon appear on the home. The TCC uses its own arrow and divider assets in `assets/tcc/`.
+
+## Motion
+
+- **Home loader.** A full-screen grid of circles cycles between `#FF6533` and `#9BA8EF` over 7.2s. It can be skipped by click, key or tap. It shows once per session (`sessionStorage` key `intro`) and is skipped under `prefers-reduced-motion`.
+- **Hover.** Nav and tab pills transition over 180ms ease.
+- **TCC Context boxes.** Height transitions over 320ms ease. Expanded boxes are 300px tall.
+- **TCC arrow.** On open, only the arrow rotates 180° and moves 20.17px down over 360ms ease. The pill stays still. On close the animation runs in reverse.
+- **Reduced motion.** Every animation block is guarded by `prefers-reduced-motion`: 11 blocks in `prototipo.css`, 2 in `tcc.css`.
+
+## Themes
+
+- Light is the default. Dark is `:root[data-tema="escuro"]` on both pages.
+- **Home.** The toggle is `.tema-alternar` in the work tabs. `home.js` saves the choice in `localStorage` under `tema`. Dark body is `#26030A`.
+- **TCC.** The toggle is `.tcc-barra-tema`. Dark body and gallery are `#26030A`. Section cards and the info box become `#5E012E`. Headings and labels become `#FFFFFF`. Context-box body text inherits the box colour, except Framework copy, which stays `#26030A` (`.tcc-etapa-texto--escuro`).
+
+## Components
+
+### Home
+
+- **Nav pill** (`.nav-pill`). 27px high, 999px radius, 18px Urbanist. Info uses lime text on Forest. Contact uses Forest text on lime.
+- **Outline button** (`.outline-button`). 34px high, 1px `currentColor` border, 20px radius, 13px Light. Variants: `--orange` (200px wide) and `--berry`.
+- **Research card** (`.research-card`). 20px radius, white text. The label is revealed on hover (`.card-hover-label`). The selected state is an inset 3px Blossom ring (`.is-selected`).
+- **Work tabs** (`.work-tabs button`). 27px pills in the work panel header.
+- **Theme switch** (`.tema-alternar`). A pill with a sun/moon knob (`.tema-knob`).
+- **Colour-perception panel** (`.sim-painel`), opened by the Color Perception tab. The `.convite` invitation is a separate hidden section.
+- **Footer.** `.site-footer`, plus `.top-button` (scroll to top) and `.pause-button` (`aria-pressed`) for the motion controls.
+- **Write pill** (`.write-pill`). A `mailto:` link to the contact address.
+
+### TCC
+
+- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill.
+- **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
+- **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
+- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px, expanded at 300px. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
+- **Arrow control** (`.tcc-seta-abre`). 72 x 72px. A static pill image with a masked hole, plus a 19.3 x 20.2px arrow mask from `assets/tcc/seta-setinha.svg`. Arrow colour is Indigo for boxes 1 and 2, Mist for box 3 and Ink on the palette pills.
+- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 39.77px/56px. The tray `.paleta-pilulas` is Ochre `#D1900F` with a 20px radius. The panel `.tcc-pal-painel` is Forest `#183900`.
+- **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
+
+## Do and don't
+
+- Reuse the tokens above. Do not add a hue.
+- Keep Context-box body text in Indigo `#425399` for Objective, and in Ink `#26030A` for Framework, as approved.
+- Keep the 300px expanded height and the scrolling body for Context boxes. Objective and Founding fit without scrolling.
+- Do not add shadows to cards.
+- Keep the focus ring at 3px `#FF6533` with a 3px offset.
+- Keep the `prefers-reduced-motion` guards.
+- When the arrow animates, move only the arrow. The pill stays still.
+- Section numbers run 01 to 09 in document order. Figma's own labels say 01 and 02; the user chose sequential numbering.
+- Do not add new literal hex values to `tcc.css`. It already uses about 20 literal colours that should move into tokens.
+
+## Known gaps
+
+- There is no `PRODUCT.md` and no Impeccable configuration. The Impeccable launcher was unavailable in this session, so this file was written from the code alone, and none of the tool's checks were run.
+- The home and TCC pages share no token file. Home colours are literal in `prototipo.css`. TCC uses `style.css` variables plus literals in `tcc.css`.
+- The Renner logo is clipped in the home brand strip. This has been open since an earlier round and is awaiting a decision.
+- The Framework box's copy scrolls inside its 300px box. The Figma frame does not show a scroll state.
