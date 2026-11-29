@@ -384,8 +384,6 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa-abre[data-caixa="2"] { height: calc(80px + var(--a2, 0px)); }
   .tcc-etapa-abre[data-caixa="3"] { height: calc(80px + var(--a3, 0px)); }
   .tcc-etapa-titulo { position: absolute; left: 25px; top: 12px; height: 56px; line-height: 56px; font: 600 39.767px/56px "Urbanist", sans-serif; color: inherit; white-space: nowrap; }
-  .tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; transition: transform 320ms ease; }
-  .tcc-etapa-abre[aria-expanded="true"] .tcc-seta-abre { transform: rotate(180deg); }
   .tcc-etapa-texto { position: absolute; left: 25px; top: 80px; width: 437px; font: 600 20px/28px "Urbanist", sans-serif; color: inherit; opacity: 0; transition: opacity 240ms ease; }
   .tcc-etapa-texto--escuro { color: #26030a; }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { opacity: 1; }
@@ -393,18 +391,24 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (max-width: 1099px) {
   .tcc-etapa-abre { display: flex; flex-wrap: wrap; align-items: center; position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 80px; padding: 14px 20px; margin: 0; border: 0; text-align: left; cursor: pointer; overflow: visible; }
   .tcc-etapa-titulo { flex: 1; position: static; height: auto; line-height: 1.15; font: 600 28px/1.15 "Urbanist", sans-serif; color: inherit; }
-  .tcc-etapa-abre .tcc-seta-abre { position: static !important; left: auto !important; top: auto !important; width: 40px; height: 40px; margin-left: auto; transition: transform 320ms ease; }
-  .tcc-etapa-abre[aria-expanded="true"] .tcc-seta-abre { transform: rotate(180deg); }
   .tcc-etapa-texto { display: none; position: static; order: 3; flex-basis: 100%; width: auto; margin-top: 12px; font: 600 18px/24px "Urbanist", sans-serif; color: inherit; }
   .tcc-etapa-texto--escuro { color: #26030a; }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { display: block; }
 }
 
-/* Seta das caixas da Context: a pílula e a seta giram e deslizam juntas ao abrir/fechar */
-@keyframes seta-sobe { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(90deg); } 100% { transform: translateY(0) rotate(180deg); } }
-@keyframes seta-desce { 0% { transform: translateY(0) rotate(180deg); } 50% { transform: translateY(8px) rotate(90deg); } 100% { transform: translateY(0) rotate(0deg); } }
-.tcc-etapa-abre.animar[aria-expanded="true"] .tcc-seta-abre { animation: seta-sobe 360ms ease both; }
-.tcc-etapa-abre.animar[aria-expanded="false"] .tcc-seta-abre { animation: seta-desce 360ms ease both; }
+/* Seta das caixas da Context: a pílula fica parada; só a seta troca de direção, por um recorte de cima para baixo.
+   O recorte fica num elemento que não gira; a imagem de cima gira dentro dele. */
+.tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
+.tcc-etapa .tcc-seta-abre img { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
+.tcc-seta-baixo, .tcc-seta-cima { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
+.tcc-seta-baixo { clip-path: inset(0 0 0 0); transition: clip-path 320ms ease; }
+.tcc-seta-cima { clip-path: inset(0 0 100% 0); transition: clip-path 320ms ease; }
+.tcc-seta-cima img { transform: rotate(180deg); }
+.tcc-etapa-abre[aria-expanded="true"] .tcc-seta-baixo { clip-path: inset(100% 0 0 0); }
+.tcc-etapa-abre[aria-expanded="true"] .tcc-seta-cima { clip-path: inset(0 0 0 0); }
+@media (max-width: 1099px) {
+  .tcc-etapa-abre .tcc-seta-abre { position: relative !important; left: auto !important; top: auto !important; zoom: 0.5556; margin-left: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .tcc-etapa-abre.animar .tcc-seta-abre { animation: none; }
+  .tcc-seta-baixo, .tcc-seta-cima { transition: none; }
 }
