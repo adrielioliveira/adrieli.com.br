@@ -186,3 +186,6 @@ body.tcc-novo { background: #f1f1f1; }
 .tcc-novo .pder-tag { border: 0; }
 .tcc-novo .tema { display: none; }
 .tcc-titulo a { color: inherit; text-decoration: none; }
+
+/* lançamento: sem o vídeo, a foto da palestra ocupa a linha inteira */
+.galeria > .g-row:first-child { grid-template-columns: minmax(0, 1fr); }
