@@ -21,14 +21,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 }
 .tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
-.tcc-item { position: absolute; left: 53px; width: 590px; height: 100px; }
+.tcc-item { position: absolute; left: 53px; width: 587px; height: 150px; }
 .tcc-pilula { position: absolute; inset: 0; background: #d2f049; border-radius: 100px 0 0 100px; }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
-.tcc-ano { position: absolute; left: 38px; top: 36px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
-.tcc-linha { position: absolute; left: 113px; top: 20px; height: 60px; border-left: 1px solid #000; }
+.tcc-ano { position: absolute; left: 38px; top: 61px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
+.tcc-linha { position: absolute; left: 113px; top: 45px; height: 60px; border-left: 1px solid #000; }
 .tcc-item { overflow: hidden; border-radius: 100px 0 0 100px; }
 .tcc-titulo {
-  position: absolute; left: 133px; right: 16px; top: 29px; height: 43px; overflow: hidden;
+  position: absolute; left: 133px; right: 16px; top: 54px; height: 43px; overflow: hidden;
   font: 400 34px/43px "Space Grotesk", sans-serif; color: #000;
 }
 .tcc-texto { display: block; white-space: nowrap; transform: translateX(0); transition: transform var(--dur, 2s) ease-in-out; }
@@ -141,7 +141,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
     overflow: hidden;
     z-index: 2;
   }
-  .tcc-galeria { width: 1280px; }
+  .tcc-galeria { width: 1280px; margin-left: -1px; }
+  .tcc-barra { margin-left: -2px; }
   .tcc-modulo { height: 100%; }
 }
 
@@ -219,4 +220,33 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (prefers-reduced-motion: reduce) {
   .tcc-voltar:hover::before, .tcc-barra a:hover::before, .tcc-barra button:hover::before, .tcc-novo .btn-escuro:hover::before,
   .tcc-voltar:hover::after, .tcc-barra a:hover::after, .tcc-barra button:hover::after, .tcc-novo .btn-escuro:hover::after { animation: none; }
+}
+
+/* Figma 71:101 — método: grade de 3 cartões de 390 px; Framework, Contrast, Simulations e Grayscale em largura total */
+@media (min-width: 1100px) {
+  .tcc-novo .metodo-grade { grid-template-columns: repeat(3, 390px); gap: 20px 16px; margin: 64px 0 0 -20px; }
+  .tcc-novo .metodo-card { border-radius: 20px; padding: 17px 23px; gap: 5px; min-height: 220px; }
+  .tcc-novo .metodo-card h3 { font: 800 26px/31px "Urbanist", sans-serif; letter-spacing: 0; margin: 0; text-transform: uppercase; }
+  .tcc-novo .metodo-card--largo h3 { text-transform: none; }
+  .tcc-novo .metodo-card p { font: 400 20px/24px "Urbanist", sans-serif; margin: 0; }
+}
+
+/* Figma 71:101 — caixa Context (01): 1250 x 665, com etapas em escada */
+.tcc-contexto { position: relative; box-sizing: border-box; width: 1250px; height: 665px; margin: 8px 0 0; background: #fff; border-radius: 20px; }
+.tcc-contexto-cabeca { position: absolute; left: 18px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: #bcf36c; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
+.tcc-contexto h2 { margin: 0; font: 700 48px/71px "Space Mono", monospace; color: #26030a; }
+.tcc-contexto-sub { position: absolute; left: 18px; top: 83px; width: 1177px; margin: 0; font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; }
+.tcc-contexto-texto { position: absolute; left: 18px; width: 1197px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #000; }
+.tcc-etapa { position: absolute; width: 500px; height: 80px; box-sizing: border-box; padding: 0 25px; border-radius: 25px; display: flex; align-items: center; font: 600 39.77px/56px "Urbanist", sans-serif; }
+.tcc-etapa svg { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
+:root[data-tema="escuro"] .tcc-contexto { background: #5e012e; }
+:root[data-tema="escuro"] .tcc-contexto h2, :root[data-tema="escuro"] .tcc-contexto-sub, :root[data-tema="escuro"] .tcc-contexto-texto { color: #fff; }
+@media (max-width: 1099px) {
+  .tcc-contexto { width: 100%; height: auto; padding: 16px 16px 24px; }
+  .tcc-contexto > * { position: static !important; left: auto !important; top: auto !important; width: auto; }
+  .tcc-contexto-cabeca { margin-bottom: 12px; }
+  .tcc-contexto-texto { margin-top: 16px; }
+  .tcc-etapa { width: 100%; max-width: 500px; margin-top: 12px; height: auto; min-height: 80px; padding: 14px 20px; font: 600 28px/1.15 "Urbanist", sans-serif; }
+  .tcc-etapa svg { display: none; }
 }
