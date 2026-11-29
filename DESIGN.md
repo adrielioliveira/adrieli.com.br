@@ -97,7 +97,7 @@ Three families, all self-hosted from `fonts/`:
 Observed scale:
 
 - **Home.** Nav pills 18px/27px. Presentation copy 30px/1.15. Bio 16px/18px. Outline buttons 13px Light, 20px line height.
-- **TCC.** Title 74px/81px Space Mono 700. Quote 34px/41px Space Mono 400. Section heading 48px/71px Space Mono 700. Method card title 26px/31px Urbanist 800, uppercase. Context body 20px/28px Urbanist 600. Palette pill 39.77px/56px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 30px/36px Urbanist 600, body 20px/24px Urbanist 400, captions 14px/20px.
+- **TCC.** Title 64px/77px Space Mono 700. Quote 28px/35px Space Mono 400. Section heading 40px/71px Space Mono 700 (28.8px on phones). Method card title 22px/27px Urbanist 800, uppercase. Context body 18px/26px Urbanist 600. Palette pill 34px/48px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 24px/36px Urbanist 600, body 18px/25px Urbanist 400, captions 14px/20px. The TCC was reduced in a later pass for readability; the Figma coordinates still hold.
 
 ## Layout
 
