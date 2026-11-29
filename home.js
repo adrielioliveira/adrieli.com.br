@@ -173,32 +173,31 @@ topButton?.addEventListener("click", () => {
   });
   try { const salvo = sessionStorage.getItem("sim"); if (salvo) aplicar(salvo); } catch (e) {}
 
-  /* Convite: aparece uma vez por sessão, depois de a página carregar */
+  /* Notificação de convite: aparece uma vez por sessão, depois de a página carregar */
   let visto = false;
   try { visto = sessionStorage.getItem("convite") === "1"; } catch (e) {}
   if (visto) return;
-  const convite = document.createElement("section");
-  convite.className = "convite";
-  convite.hidden = true;
-  convite.setAttribute("aria-labelledby", "convite-titulo");
-  convite.innerHTML =
-    '<button type="button" class="convite-fechar" aria-label="Close">×</button>' +
-    '<h2 id="convite-titulo">Curious how color is seen?</h2>' +
-    '<p>Color perception changes from person to person. Use the simulations to see this page through different types of color vision. They are approximations.</p>' +
-    '<div class="convite-acoes"><button type="button" class="convite-ver">Try Color perception</button><button type="button" class="convite-depois">Not now</button></div>';
-  document.body.append(convite);
+  const aviso = document.createElement("section");
+  aviso.className = "convite";
+  aviso.hidden = true;
+  aviso.setAttribute("role", "status");
+  aviso.innerHTML =
+    '<img src="elementos/olhar.svg" alt="" class="convite-icone">' +
+    '<div class="convite-texto"><strong>See this site in other perceptions</strong><span>Try the color perception simulations.</span></div>' +
+    '<button type="button" class="convite-ver">Try it</button>' +
+    '<button type="button" class="convite-fechar" aria-label="Close">×</button>';
+  document.body.append(aviso);
   function fechar() {
-    convite.hidden = true;
+    aviso.hidden = true;
     try { sessionStorage.setItem("convite", "1"); } catch (e) {}
   }
-  convite.querySelector(".convite-fechar").addEventListener("click", fechar);
-  convite.querySelector(".convite-depois").addEventListener("click", fechar);
-  convite.querySelector(".convite-ver").addEventListener("click", () => {
+  aviso.querySelector(".convite-fechar").addEventListener("click", fechar);
+  aviso.querySelector(".convite-ver").addEventListener("click", () => {
     fechar();
     abrirPainel(true);
     const primeiro = painel.querySelector('input[name="sim"]');
     if (primeiro) primeiro.focus();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !convite.hidden) fechar(); });
-  setTimeout(() => { if (!visto) convite.hidden = false; }, 4000);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !aviso.hidden) fechar(); });
+  setTimeout(() => { aviso.hidden = false; }, 4000);
 })();
