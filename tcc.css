@@ -47,9 +47,12 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-barra-percepcao { left: 999px; width: 182px; padding-left: 41.67px; justify-content: flex-start; background: #cbee2f; color: #183900; font-weight: 500; }
 .tcc-barra-percepcao img { position: absolute; left: 11px; top: 6px; width: 24.67px; height: 14.8px; }
 .tcc-barra-tema { left: 1188px; width: 54px; background: #183900; }
-.tcc-tema-bola { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 999px; background: #cbee2f; }
+.tcc-tema-lua { position: absolute; left: 9px; top: 6px; width: 14.73px; height: 14.68px; transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), top 320ms ease, width 320ms ease, height 320ms ease; }
+.tcc-tema-bola { position: absolute; left: 27px; top: 0; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 999px; background: #cbee2f; transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 320ms ease; }
 .tcc-tema-bola img { width: 16.2px; height: 16.2px; }
-:root[data-tema="escuro"] .tcc-tema-bola { right: auto; left: 0; }
+:root[data-tema="escuro"] .tcc-tema-bola { left: 0; }
+:root[data-tema="escuro"] .tcc-tema-bola img { width: 14.73px; height: 14.68px; }
+:root[data-tema="escuro"] .tcc-tema-lua { left: 31px; }
 
 /* Caixa de informações do caso */
 .caixa-info { position: relative; width: 1250px; height: 405px; box-sizing: border-box; background: #fff; border-radius: 20px; }
@@ -191,3 +194,29 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
 /* lançamento: sem o vídeo, a foto da palestra ocupa a linha inteira */
 .galeria > .g-row:first-child { grid-template-columns: minmax(0, 1fr); }
+
+/* Hover dos botões: traçado em gradiente que gira pela borda, com brilho em volta (mesmo efeito da home) */
+@property --halo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes halo-gira { to { --halo: 360deg; } }
+.tcc-voltar, .tcc-barra a, .tcc-barra button, .tcc-novo .btn-escuro { isolation: isolate; }
+.tcc-novo .btn-escuro { position: relative; }
+.tcc-voltar::before, .tcc-barra a::before, .tcc-barra button::before, .tcc-novo .btn-escuro::before,
+.tcc-voltar::after, .tcc-barra a::after, .tcc-barra button::after, .tcc-novo .btn-escuro::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #f4e7dc 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; pointer-events: none; transition: opacity 240ms ease;
+}
+.tcc-voltar::after, .tcc-barra a::after, .tcc-barra button::after, .tcc-novo .btn-escuro::after {
+  inset: -4px; padding: 4px; filter: blur(12px) saturate(1.6) brightness(1.2);
+}
+.tcc-voltar:hover::before, .tcc-barra a:hover::before, .tcc-barra button:hover::before, .tcc-novo .btn-escuro:hover::before,
+.tcc-voltar:hover::after, .tcc-barra a:hover::after, .tcc-barra button:hover::after, .tcc-novo .btn-escuro:hover::after {
+  opacity: 1; animation: halo-gira 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcc-voltar:hover::before, .tcc-barra a:hover::before, .tcc-barra button:hover::before, .tcc-novo .btn-escuro:hover::before,
+  .tcc-voltar:hover::after, .tcc-barra a:hover::after, .tcc-barra button:hover::after, .tcc-novo .btn-escuro:hover::after { animation: none; }
+}
