@@ -415,3 +415,10 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (prefers-reduced-motion: reduce) {
   .tcc-seta-setinha { animation: none !important; }
 }
+
+/* Celular (layout): título de seção cabe em uma linha; rótulo e texto dos cartões mais próximos; mesmo espaço antes de Method. O desktop segue as coordenadas do Figma. */
+@media (max-width: 1099px) {
+  .tcc-novo .cap-cabeca h2 { font: 700 36px/44px "Space Mono", monospace; }
+  .tcc-novo .pder-item p { margin-top: 14px; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 16px; }
+}
