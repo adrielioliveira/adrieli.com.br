@@ -358,7 +358,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (max-width: 1099px) {
   .tcc-pilulas-pal { position: static; width: auto; height: auto; display: grid; gap: 8px; margin: 16px 0; }
   .tcc-pal-pilula { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: 56px; font-size: 26px; line-height: 56px; }
-  .tcc-pal-seta { left: auto !important; right: 16px !important; top: 50% !important; width: 40px; height: 40px; transform: translateY(-50%); }
+  .tcc-pal-seta { position: absolute !important; left: auto !important; right: 16px !important; top: 50% !important; margin-top: -20px; zoom: 0.5556; }
   .tcc-paleta .paleta-pilulas { position: relative; left: auto; top: auto; width: auto; height: auto; padding: 16px; }
   .tcc-pal-painel { position: relative; left: auto; top: auto; width: auto; }
 }
@@ -399,7 +399,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Seta das caixas da Context: a pílula fica parada; só a seta troca de direção, por um recorte de cima para baixo.
    O recorte fica num elemento que não gira; a imagem de cima gira dentro dele. */
 .tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
-.tcc-etapa .tcc-seta-abre img { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
+.tcc-seta-abre img { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
 .tcc-seta-baixo, .tcc-seta-cima { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
 .tcc-seta-baixo { clip-path: inset(0 0 0 0); transition: clip-path 320ms ease; }
 .tcc-seta-cima { clip-path: inset(0 0 100% 0); transition: clip-path 320ms ease; }
@@ -412,3 +412,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (prefers-reduced-motion: reduce) {
   .tcc-seta-baixo, .tcc-seta-cima { transition: none; }
 }
+
+/* Setas das pílulas da paleta: a pílula fica parada; só a seta troca de direção por recorte, como nas caixas da Context */
+.tcc-pal-pilula[aria-expanded="true"] .tcc-seta-baixo { clip-path: inset(100% 0 0 0); }
+.tcc-pal-pilula[aria-expanded="true"] .tcc-seta-cima { clip-path: inset(0 0 0 0); }
