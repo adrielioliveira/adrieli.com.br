@@ -251,7 +251,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-contexto-cabeca { margin-bottom: 12px; }
   .tcc-contexto-texto { margin-top: 16px; }
   .tcc-etapa { width: 100%; max-width: 500px; margin-top: 12px; height: auto; min-height: 80px; padding: 14px 20px; font: 600 28px/1.15 "Urbanist", sans-serif; }
-  .tcc-etapa img { display: none; }
+  .tcc-etapa:not(.tcc-etapa-abre) img { display: none; }
 }
 
 /* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
@@ -372,3 +372,27 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-paleta .cap-cabeca > p, :root[data-tema="escuro"] .tcc-paleta .cap-corpo > p,
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: #fff; }
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca h2 { color: #fff; }
+
+/* Objective: caixa que abre (Figma 114:168 recolhido, 114:174 aberto) */
+@media (min-width: 1100px) {
+  .tcc-contexto { height: calc(665px + var(--abre, 0px)); transition: height 320ms ease; }
+  .tcc-contexto.aberto { --abre: 220px; }
+  .tcc-etapa--2 { top: calc(374px + var(--abre, 0px)); transition: top 320ms ease; }
+  .tcc-etapa--3 { top: calc(464px + var(--abre, 0px)); transition: top 320ms ease; }
+  .tcc-texto--2 { top: calc(566px + var(--abre, 0px)); transition: top 320ms ease; }
+  .tcc-etapa-abre { display: block; height: 80px; margin: 0; padding: 0; border: 0; overflow: hidden; text-align: left; cursor: pointer; transition: height 320ms ease; }
+  .tcc-etapa-abre[aria-expanded="true"] { height: 300px; }
+  .tcc-etapa-titulo { position: absolute; left: 25px; top: 12px; height: 56px; line-height: 56px; font: 600 39.767px/56px "Urbanist", sans-serif; color: #425399; white-space: nowrap; }
+  .tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; transition: transform 320ms ease; }
+  .tcc-etapa-abre[aria-expanded="true"] .tcc-seta-abre { transform: rotate(180deg); }
+  .tcc-etapa-texto { position: absolute; left: 25px; top: 96px; width: 450px; font: 400 20px/26px "Urbanist", sans-serif; color: #425399; opacity: 0; transition: opacity 240ms ease; }
+  .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { opacity: 1; }
+}
+@media (max-width: 1099px) {
+  .tcc-etapa-abre { display: flex; flex-wrap: wrap; align-items: center; position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto; min-height: 80px; padding: 14px 20px; margin: 0; border: 0; text-align: left; cursor: pointer; }
+  .tcc-etapa-titulo { flex: 1; font: 600 28px/1.15 "Urbanist", sans-serif; color: #425399; }
+  .tcc-etapa-abre .tcc-seta-abre { position: static !important; left: auto !important; top: auto !important; width: 40px; height: 40px; margin-left: auto; transition: transform 320ms ease; }
+  .tcc-etapa-abre[aria-expanded="true"] .tcc-seta-abre { transform: rotate(180deg); }
+  .tcc-etapa-texto { display: none; order: 3; flex-basis: 100%; margin-top: 12px; font: 400 18px/24px "Urbanist", sans-serif; color: #425399; }
+  .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { display: block; }
+}
