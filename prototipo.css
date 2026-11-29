@@ -1271,3 +1271,25 @@ html.carregando .loader {
   transform: none;
   filter: none;
 }
+
+/* florzinha entre os botões de Start Here: gira devagar (Figma: 32×32 em 229, 196) */
+.bio-card {
+  position: relative;
+}
+
+.flor {
+  position: absolute;
+  left: 230px;
+  top: 196px;
+  width: 32px;
+  height: 32px;
+  animation: flor-gira 30s linear infinite;
+}
+
+@keyframes flor-gira {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flor { animation: none; }
+}
