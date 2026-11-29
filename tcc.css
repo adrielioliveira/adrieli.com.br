@@ -6,7 +6,7 @@
   font-display: swap;
 }
 
-body.tcc-novo { background: #f1f1f1; }
+html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style.css em ≥1000px */
 .tcc-novo .topo, .tcc-novo .sim-botao { display: none; }
 
 .tcc-shell { display: block; }
@@ -179,7 +179,8 @@ body.tcc-novo { background: #f1f1f1; }
 }
 
 /* ajustes de encaixe */
-.tcc-galeria { background: transparent; }
+.tcc-galeria { background: #f1f1f1; }
+:root[data-tema="escuro"] .tcc-galeria { background: transparent; }
 .tcc-lateral { z-index: 2; }
 .tcc-barra .tcc-barra-percepcao { padding-left: 41.67px; justify-content: flex-start; }
 .tcc-barra .tcc-barra-tema { padding: 0; }
