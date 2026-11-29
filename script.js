@@ -233,7 +233,7 @@ if (!semMovimento && ponteiroFino) {
    ver as pílulas nas simulações de visão de cores.
    --------------------------------------------------------- */
 (function () {
-  const TINTA = "#26030A", PAPEL = "#F4E7DC";
+  const TINTA = "#282828", PAPEL = "#F7F6F0";
   const valido = (h) => /^#[0-9a-f]{6}$/i.test((h || "").trim());
   const lum = (h) => {
     const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
