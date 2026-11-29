@@ -78,7 +78,7 @@ Roles in use:
 - **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
 - **Focus and motion accent.** Tangerine `#FF6533` is the focus ring and the loader colour.
 - **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
-- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Ochre `#D1900F`, with the panel in Forest `#183900`.
+- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with Cream `#F4E7DC` text on the tray, and the panel in Forest `#183900`.
 - **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
 
 Rules:
@@ -155,7 +155,7 @@ Observed scale:
 - **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
 - **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px, expanded at 300px. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
 - **Arrow control** (`.tcc-seta-abre`). 72 x 72px. A static pill image with a masked hole, plus a 19.3 x 20.2px arrow mask from `assets/tcc/seta-setinha.svg`. Arrow colour is Indigo for boxes 1 and 2, Mist for box 3 and Ink on the palette pills.
-- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 39.77px/56px. The tray `.paleta-pilulas` is Ochre `#D1900F` with a 20px radius. The panel `.tcc-pal-painel` is Forest `#183900`.
+- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 39.77px/56px. The tray `.paleta-pilulas` is Magenta `#870842` with a 20px radius (desktop; mobile keeps its dark tray). The panel `.tcc-pal-painel` is Forest `#183900`.
 - **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
 
 ## Do and don't

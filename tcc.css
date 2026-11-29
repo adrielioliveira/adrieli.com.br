@@ -347,7 +347,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: #f8d634; color: #26030a; font: 600 39.767px/56px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
   .tcc-pal-seta { position: absolute; top: 4px; width: 72px; height: 72px; pointer-events: none; }
-  .tcc-paleta .paleta-pilulas { position: absolute; left: 15px; top: 319px; width: 1221px; height: 894px; box-sizing: border-box; margin: 0; padding: 40px; background: #d1900f; border-radius: 20px; overflow: hidden; }
+  .tcc-paleta .paleta-pilulas { position: absolute; left: 15px; top: 319px; width: 1221px; height: 894px; box-sizing: border-box; margin: 0; padding: 40px; background: #870842; border-radius: 20px; overflow: hidden; }
   .tcc-pal-painel { position: absolute; left: 40px; top: 40px; z-index: 2; width: 1141px; box-sizing: border-box; padding: 26px 32px 30px; border-radius: 30px; background: #183900; color: #cbee2f; font: 400 20px/26px "Urbanist", sans-serif; }
   .tcc-pal-painel[hidden] { display: none; }
   .tcc-pal-painel .pder-tag { display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; color: #cbee2f; }
@@ -366,8 +366,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Ajustes finos do Figma 71:101 (desktop) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico .pder-tag { display: block; }
-  .tcc-paleta .paleta-pilulas { border: 0; color: #26030a; }
-  .tcc-paleta .paleta-pilulas h3 { color: #26030a; }
+  .tcc-paleta .paleta-pilulas { border: 0; color: #F4E7DC; }
+  .tcc-paleta .paleta-pilulas h3 { color: #F4E7DC; }
 }
 :root[data-tema="escuro"] .tcc-paleta .cap-cabeca > p, :root[data-tema="escuro"] .tcc-paleta .cap-corpo > p,
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: #fff; }
