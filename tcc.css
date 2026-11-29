@@ -422,3 +422,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .pder-item p { margin-top: 14px; }
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 16px; }
 }
+
+/* Celular (tipografia): piso de 12px nas amostras da paleta, com quebra de linha; cartões do Diagnosis em 16px, com um degrau a mais de peso nos cartões escuros; quebra de texto equilibrada nos títulos. O desktop segue o Figma. */
+@media (max-width: 1099px) {
+  .tcc-novo .amostra-faixa { font-size: clamp(.75rem, 6cqi, .8rem); }
+  .tcc-novo .amostra { aspect-ratio: auto; }
+  .tcc-novo .amostra-txt { white-space: normal; }
+  .tcc-novo .caixa-diagnostico .pder-item p { font: 400 16px/23px "Urbanist", sans-serif; }
+  .tcc-novo .caixa-diagnostico .pder-item:nth-child(2) p, .tcc-novo .caixa-diagnostico .pder-item:nth-child(3) p { font-weight: 500; }
+  .tcc-novo h2 { text-wrap: balance; }
+  .tcc-novo p { text-wrap: pretty; }
+}
