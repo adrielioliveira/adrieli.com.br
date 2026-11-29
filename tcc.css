@@ -347,7 +347,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: #f8d634; color: #26030a; font: 600 39.767px/56px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
   .tcc-pal-seta { position: absolute; top: 4px; width: 72px; height: 72px; pointer-events: none; }
-  .tcc-paleta .paleta-pilulas { position: absolute; left: 15px; top: 319px; width: 1221px; height: 894px; box-sizing: border-box; margin: 0; padding: 40px; background: #d1900f; border-radius: 20px; overflow: hidden; }
+  .tcc-paleta .paleta-pilulas { position: absolute; left: 15px; top: 319px; width: 1221px; height: 894px; box-sizing: border-box; margin: 0; padding: 40px; background: #870842; border-radius: 20px; overflow: hidden; }
   .tcc-pal-painel { position: absolute; left: 40px; top: 40px; z-index: 2; width: 1141px; box-sizing: border-box; padding: 26px 32px 30px; border-radius: 30px; background: #183900; color: #cbee2f; font: 400 20px/26px "Urbanist", sans-serif; }
   .tcc-pal-painel[hidden] { display: none; }
   .tcc-pal-painel .pder-tag { display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; color: #cbee2f; }
@@ -366,8 +366,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Ajustes finos do Figma 71:101 (desktop) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico .pder-tag { display: block; }
-  .tcc-paleta .paleta-pilulas { border: 0; color: #26030a; }
-  .tcc-paleta .paleta-pilulas h3 { color: #26030a; }
+  .tcc-paleta .paleta-pilulas { border: 0; color: #F4E7DC; }
+  .tcc-paleta .paleta-pilulas h3 { color: #F4E7DC; }
 }
 :root[data-tema="escuro"] .tcc-paleta .cap-cabeca > p, :root[data-tema="escuro"] .tcc-paleta .cap-corpo > p,
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: #fff; }
@@ -384,14 +384,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa-abre[data-caixa="2"] { height: calc(80px + var(--a2, 0px)); }
   .tcc-etapa-abre[data-caixa="3"] { height: calc(80px + var(--a3, 0px)); }
   .tcc-etapa-titulo { position: absolute; left: 25px; top: 12px; height: 56px; line-height: 56px; font: 600 39.767px/56px "Urbanist", sans-serif; color: inherit; white-space: nowrap; }
-  .tcc-etapa-texto { position: absolute; left: 25px; top: 80px; width: 437px; font: 600 20px/28px "Urbanist", sans-serif; color: inherit; opacity: 0; transition: opacity 240ms ease; }
+  .tcc-etapa-texto { position: absolute; left: 25px; top: 80px; width: 437px; height: 196px; overflow-y: auto; font: 600 20px/28px "Urbanist", sans-serif; color: inherit; opacity: 0; transition: opacity 240ms ease; }
   .tcc-etapa-texto--escuro { color: #26030a; }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { opacity: 1; }
 }
 @media (max-width: 1099px) {
   .tcc-etapa-abre { display: flex; flex-wrap: wrap; align-items: center; position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 80px; padding: 14px 20px; margin: 0; border: 0; text-align: left; cursor: pointer; overflow: visible; }
   .tcc-etapa-titulo { flex: 1; position: static; height: auto; line-height: 1.15; font: 600 28px/1.15 "Urbanist", sans-serif; color: inherit; }
-  .tcc-etapa-texto { display: none; position: static; order: 3; flex-basis: 100%; width: auto; margin-top: 12px; font: 600 18px/24px "Urbanist", sans-serif; color: inherit; }
+  .tcc-etapa-texto { display: none; height: auto; overflow: visible; position: static; order: 3; flex-basis: 100%; width: auto; margin-top: 12px; font: 600 18px/24px "Urbanist", sans-serif; color: inherit; }
   .tcc-etapa-texto--escuro { color: #26030a; }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { display: block; }
 }
@@ -414,4 +414,22 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 }
 @media (prefers-reduced-motion: reduce) {
   .tcc-seta-setinha { animation: none !important; }
+}
+
+/* Celular (layout): título de seção cabe em uma linha; rótulo e texto dos cartões mais próximos; mesmo espaço antes de Method. O desktop segue as coordenadas do Figma. */
+@media (max-width: 1099px) {
+  .tcc-novo .cap-cabeca h2 { font: 700 36px/44px "Space Mono", monospace; }
+  .tcc-novo .pder-item p { margin-top: 14px; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 16px; }
+}
+
+/* Celular (tipografia): piso de 12px nas amostras da paleta, com quebra de linha; cartões do Diagnosis em 16px, com um degrau a mais de peso nos cartões escuros; quebra de texto equilibrada nos títulos. O desktop segue o Figma. */
+@media (max-width: 1099px) {
+  .tcc-novo .amostra-faixa { font-size: clamp(.75rem, 6cqi, .8rem); }
+  .tcc-novo .amostra { aspect-ratio: auto; }
+  .tcc-novo .amostra-txt { white-space: normal; }
+  .tcc-novo .caixa-diagnostico .pder-item p { font: 400 16px/23px "Urbanist", sans-serif; }
+  .tcc-novo .caixa-diagnostico .pder-item:nth-child(2) p, .tcc-novo .caixa-diagnostico .pder-item:nth-child(3) p { font-weight: 500; }
+  .tcc-novo h2 { text-wrap: balance; }
+  .tcc-novo p { text-wrap: pretty; }
 }

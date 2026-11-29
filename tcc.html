@@ -96,7 +96,7 @@
     <section class="capitulo caixa caixa-diagnostico">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num">01</span>
+          <span class="cap-num">02</span>
           <h2>Diagnosis</h2>
           <p>Measure how the old brand was perceived, and how the course treated accessibility, before designing the new one.</p>
         </header>
@@ -150,7 +150,7 @@
     <section class="capitulo caixa" aria-labelledby="metodo-titulo">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num">02</span>
+          <span class="cap-num">03</span>
           <h2 id="metodo-titulo">Method</h2>
           <p>I defined each step below and checked it against these criteria before it shaped a brand decision.</p>
         </header>
@@ -172,7 +172,7 @@
     <section class="capitulo caixa tcc-paleta">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num">02</span>
+          <span class="cap-num">04</span>
           <h2>Color first</h2>
           <p>I defined and verified the palette before any other element.</p>
         </header>
@@ -473,9 +473,9 @@
     function abrir(i){ if(!painel.hidden && painel.dataset.i===String(i)){ painel.hidden=true; botoes[i].setAttribute('aria-expanded','false'); return; } painel.innerHTML=cartoes[i].innerHTML; painel.dataset.i=String(i); botoes[i].classList.add('animar'); painel.hidden=false; botoes.forEach(function(b,k){ b.setAttribute('aria-expanded', String(k===i)); }); }
     botoes.forEach(function(b,i){ b.addEventListener('click', function(){ abrir(i); }); }); })();
   (function(){var sec=document.querySelector('.tcc-contexto'); if(!sec) return; var caixas=[...sec.querySelectorAll('.tcc-etapa-abre')];
-    caixas.forEach(function(b){ b.addEventListener('click', function(){ var n=b.dataset.caixa; b.classList.add('animar'); var abrir=b.getAttribute('aria-expanded')!=='true';
+    caixas.forEach(function(b){ b.addEventListener('click', function(ev){ if(ev.target.closest('.tcc-etapa-texto')) return; var n=b.dataset.caixa; b.classList.add('animar'); var abrir=b.getAttribute('aria-expanded')!=='true';
       caixas.forEach(function(o){ o.setAttribute('aria-expanded','false'); }); ['--a1','--a2','--a3'].forEach(function(v){ sec.style.setProperty(v,'0px'); });
-      if(abrir){ var corpo=b.querySelector('.tcc-etapa-texto'); var alt=80+corpo.offsetHeight+24; sec.style.setProperty('--a'+n,(alt-80)+'px'); b.setAttribute('aria-expanded','true'); }
+      if(abrir){ var alt=300; sec.style.setProperty('--a'+n,(alt-80)+'px'); b.setAttribute('aria-expanded','true'); }
     }); }); })();
   </script>
   <script src="script.js"></script>
