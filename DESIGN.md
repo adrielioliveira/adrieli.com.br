@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Adrieli Both de Oliveira, portfolio
-description: Two pages, one palette. The home is a grid of cards on a pale canvas (prototipo.css). The TCC case study is a fixed sidebar beside a scrolling gallery of white section cards (style.css + tcc.css).
+description: Two layouts, one palette. The home is a grid of cards on a pale canvas (prototipo.css). The TCC case study is a fixed sidebar beside a scrolling gallery of white section cards (style.css + tcc.css).
 colors:
   lime-light: "#CBEE2F"
   lime: "#183900"
@@ -30,12 +30,14 @@ colors:
   palette-yellow: "#F8D634"
   section-badge: "#BCF36C"
 typography:
-  title-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 74px, lineHeight: 81px }
-  heading-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 48px, lineHeight: 71px }
-  quote-mono: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 34px, lineHeight: 41px }
+  title-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 77px }
+  heading-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 40px, lineHeight: 71px }
+  quote-mono: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 28px, lineHeight: 35px }
   nav: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 27px }
-  body: { fontFamily: Urbanist, fontWeight: 600, fontSize: 20px, lineHeight: 28px }
-  palette-pill: { fontFamily: Urbanist, fontWeight: 600, fontSize: 39.77px, lineHeight: 56px }
+  lead: { fontFamily: Urbanist, fontWeight: 600, fontSize: 24px, lineHeight: 36px }
+  body: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 25px }
+  context-body: { fontFamily: Urbanist, fontWeight: 600, fontSize: 18px, lineHeight: 26px }
+  palette-pill: { fontFamily: Urbanist, fontWeight: 600, fontSize: 34px, lineHeight: 48px }
   meta: { fontFamily: "Space Grotesk", fontWeight: 400, fontSize: 20px, lineHeight: 1.2 }
 rounded:
   pill: 999px
@@ -47,14 +49,14 @@ rounded:
 
 ## Overview
 
-The portfolio belongs to a junior art director whose work is about accessibility in visual communication, specifically colour vision deficiency. The design should make the colour decisions visible and should never let decoration compete with the work.
+The portfolio belongs to a junior art director whose work is about accessibility in visual communication, specifically colour vision deficiency. The design makes the colour decisions visible and never lets decoration compete with the work.
 
-Two surfaces are documented here:
+Two layouts are documented here:
 
-- **Home** (`index.html`, `prototipo.css`, `home.js`). The entry point: a card grid of research projects, a short bio, a brand strip, a contact panel and a colour-perception invitation.
-- **TCC, "Color first."** (`tcc.html`, `style.css`, `tcc.css`, `script.js`). The undergraduate thesis case study: a fixed sidebar of chapter links, an info box, and numbered sections from 01 to 09.
+- **Home** (`index.html`, `prototipo.css`, `home.js`). A card grid of research projects, a bio, a brand strip, a contact panel and a colour-perception invitation.
+- **TCC, "Color first."** (`tcc.html`, `style.css`, `tcc.css`, `script.js`). A fixed sidebar of chapter links beside a scrolling gallery: an info box, then numbered white section cards from 01 to 09.
 
-Both pages use the same colour families, but they do not share a token file. The home loads only `prototipo.css`, with literal hex values. The TCC loads `style.css`, which defines the palette as CSS variables, and `tcc.css`, which also uses literals.
+Both layouts share one palette. The home loads only `prototipo.css`, with literal hex values. The TCC loads `style.css`, which defines the palette as CSS variables, and `tcc.css`, which uses the same values as literals.
 
 ## Colours
 
@@ -73,31 +75,31 @@ Neutrals: Cream `#F4E7DC`, Cream soft `#F9F2ED`, canvas `#F1F1F1`, white `#FFFFF
 
 Roles in use:
 
-- **Canvas.** `#F1F1F1` is the page background on both pages, and the gallery background on the TCC page. Dark theme uses `#26030A`.
+- **Canvas.** `#F1F1F1` is the page background on both layouts, and the gallery background on the TCC page. Dark theme uses `#26030A`.
 - **Text.** Home body text is `#212121`. TCC headings use Ink `#26030A`. The info box uses `#10121B`. Context body text uses Indigo `#425399`, except the Framework copy, which uses `#26030A`.
 - **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
 - **Focus and motion accent.** Tangerine `#FF6533` is the focus ring and the loader colour.
 - **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
-- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with Cream `#F4E7DC` text on the tray, and the panel in Forest `#183900`.
+- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with Cream `#F4E7DC` text on the tray. The panel is Forest `#183900`.
 - **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
 
 Rules:
 
 - Use the palette only. Do not introduce a new hue.
-- Never put green and yellow together, as the palette rule states. The user has exempted the TCC palette section from this rule.
+- Never put green and yellow together, as the palette rule states. The TCC palette section is exempt from this rule.
 
 ## Typography
 
 Three families, all self-hosted from `fonts/`:
 
 - **Urbanist** (variable, `Urbanist-VF.woff2`): all UI and body text. The home loads it under alias names such as `"Urbanist:Regular"` and `"Urbanist:SemiBold"` (`prototipo.css` lines 1 to 6). Keep those aliases: they point at the same file.
-- **Space Mono** (Regular, Bold, Italic): page titles, section headings and the TCC quote.
-- **Space Grotesk** (variable, 300 to 700): case metadata in the TCC info box.
+- **Space Mono** (Regular, Bold, Italic): titles, section headings and the TCC quote.
+- **Space Grotesk** (variable, 300 to 700): the TCC sidebar titles and the case metadata in the info box.
 
 Observed scale:
 
 - **Home.** Nav pills 18px/27px. Presentation copy 30px/1.15. Bio 16px/18px. Outline buttons 13px Light, 20px line height.
-- **TCC.** Title 64px/77px Space Mono 700. Quote 28px/35px Space Mono 400. Section heading 40px/71px Space Mono 700 (28.8px on phones). Method card title 22px/27px Urbanist 800, uppercase. Context body 18px/26px Urbanist 600. Palette pill 34px/48px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 24px/36px Urbanist 600, body 18px/25px Urbanist 400, captions 14px/20px. The TCC was reduced in a later pass for readability; the Figma coordinates still hold.
+- **TCC.** Title 64px/77px Space Mono 700. Quote 28px/35px Space Mono 400. Section heading 40px/71px Space Mono 700, and 28.8px on phones. Method card title 22px/27px Urbanist 800, uppercase. Context body 18px/26px Urbanist 600. Palette pill 34px/48px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 24px/36px Urbanist 600, body 18px/25px Urbanist 400, captions 14px/20px. The TCC scale was reduced for readability; the Figma coordinates still hold.
 
 ## Layout
 
@@ -131,7 +133,7 @@ Observed scale:
 
 ## Themes
 
-- Light is the default. Dark is `:root[data-tema="escuro"]` on both pages.
+- Light is the default. Dark is `:root[data-tema="escuro"]` on both layouts.
 - **Home.** The toggle is `.tema-alternar` in the work tabs. `home.js` saves the choice in `localStorage` under `tema`. Dark body is `#26030A`.
 - **TCC.** The toggle is `.tcc-barra-tema`. Dark body and gallery are `#26030A`. Section cards and the info box become `#5E012E`. Headings and labels become `#FFFFFF`. Context-box body text inherits the box colour, except Framework copy, which stays `#26030A` (`.tcc-etapa-texto--escuro`).
 
@@ -153,9 +155,9 @@ Observed scale:
 - **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill.
 - **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
 - **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
-- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body; Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
+- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body. Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
 - **Arrow control** (`.tcc-seta-abre`). 72 x 72px. A static pill image with a masked hole, plus a 19.3 x 20.2px arrow mask from `assets/tcc/seta-setinha.svg`. Arrow colour is Indigo for boxes 1 and 2, Mist for box 3 and Ink on the palette pills.
-- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 39.77px/56px. The tray `.paleta-pilulas` is Magenta `#870842` with a 20px radius (desktop; mobile keeps its dark tray). The panel `.tcc-pal-painel` is Forest `#183900`.
+- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 34px/48px. The tray `.paleta-pilulas` is Magenta `#870842` with a 20px radius (desktop; mobile keeps its dark tray). The panel `.tcc-pal-painel` is Forest `#183900`.
 - **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
 - **Launch gallery** (`.galeria`). A horizontal scroll strip of photos, 520px cards. Each photo has a "Read accessibility text" button (`aria-expanded`) that shows its description.
 
@@ -163,7 +165,7 @@ Observed scale:
 
 - Reuse the tokens above. Do not add a hue.
 - Keep Context-box body text in Indigo `#425399` for Objective, and in Ink `#26030A` for Framework, as approved.
-- Keep the 300px expanded height and the scrolling body for Context boxes. Objective and Founding fit without scrolling.
+- Keep Objective at its 300px expanded height with the 196px body. Framework and Founding size to their text.
 - Do not add shadows to cards.
 - Keep the focus ring at 3px `#FF6533` with a 3px offset.
 - Keep the `prefers-reduced-motion` guards.
@@ -173,7 +175,5 @@ Observed scale:
 
 ## Known gaps
 
-- There is no `PRODUCT.md` and no Impeccable configuration. The Impeccable launcher was unavailable in this session, so this file was written from the code alone, and none of the tool's checks were run.
-- The home and TCC pages share no token file. Home colours are literal in `prototipo.css`. TCC uses `style.css` variables plus literals in `tcc.css`.
-- The Renner logo is clipped in the home brand strip. This has been open since an earlier round and is awaiting a decision.
-- The Framework box's copy scrolls inside its 300px box. The Figma frame does not show a scroll state.
+- The home and TCC layouts share no token file. Home colours are literal in `prototipo.css`. TCC uses `style.css` variables plus literals in `tcc.css`.
+- The Renner logo is clipped in the home brand strip. It is awaiting a decision.
