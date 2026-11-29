@@ -97,7 +97,7 @@ Three families, all self-hosted from `fonts/`:
 Observed scale:
 
 - **Home.** Nav pills 18px/27px. Presentation copy 30px/1.15. Bio 16px/18px. Outline buttons 13px Light, 20px line height.
-- **TCC.** Title 74px/81px Space Mono 700. Quote 34px/41px Space Mono 400. Section heading 48px/71px Space Mono 700. Method card title 26px/31px Urbanist 800, uppercase. Context body 20px/28px Urbanist 600. Palette pill 39.77px/56px Urbanist 600. Section badge 17.6px/21px Urbanist 700.
+- **TCC.** Title 74px/81px Space Mono 700. Quote 34px/41px Space Mono 400. Section heading 48px/71px Space Mono 700. Method card title 26px/31px Urbanist 800, uppercase. Context body 20px/28px Urbanist 600. Palette pill 39.77px/56px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 30px/36px Urbanist 600, body 20px/24px Urbanist 400, captions 14px/20px.
 
 ## Layout
 
@@ -125,7 +125,7 @@ Observed scale:
 
 - **Home loader.** A full-screen grid of circles cycles between `#FF6533` and `#9BA8EF` over 7.2s. It can be skipped by click, key or tap. It shows once per session (`sessionStorage` key `intro`) and is skipped under `prefers-reduced-motion`.
 - **Hover.** Nav and tab pills transition over 180ms ease.
-- **TCC Context boxes.** Height transitions over 320ms ease. Expanded boxes are 300px tall.
+- **TCC Context boxes.** Height transitions over 320ms ease. Objective expands to 300px (Figma). Framework and Founding expand to fit their text.
 - **TCC arrow.** On open, only the arrow rotates 180° and moves 20.17px down over 360ms ease. The pill stays still. On close the animation runs in reverse.
 - **Reduced motion.** Every animation block is guarded by `prefers-reduced-motion`: 11 blocks in `prototipo.css`, 2 in `tcc.css`.
 
@@ -153,10 +153,11 @@ Observed scale:
 - **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill.
 - **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
 - **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
-- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px, expanded at 300px. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
+- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body; Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
 - **Arrow control** (`.tcc-seta-abre`). 72 x 72px. A static pill image with a masked hole, plus a 19.3 x 20.2px arrow mask from `assets/tcc/seta-setinha.svg`. Arrow colour is Indigo for boxes 1 and 2, Mist for box 3 and Ink on the palette pills.
 - **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 39.77px/56px. The tray `.paleta-pilulas` is Magenta `#870842` with a 20px radius (desktop; mobile keeps its dark tray). The panel `.tcc-pal-painel` is Forest `#183900`.
 - **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
+- **Launch gallery** (`.galeria`). A horizontal scroll strip of photos, 520px cards. Each photo has a "Read accessibility text" button (`aria-expanded`) that shows its description.
 
 ## Do and don't
 
