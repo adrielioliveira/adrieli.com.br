@@ -1530,7 +1530,7 @@ html.carregando .loader {
   z-index: -1;
   border-radius: inherit;
   padding: 2px;
-  background: conic-gradient(from var(--halo), transparent 0deg 190deg, #ff6533 225deg, #feb3d2 255deg, #f4e7dc 280deg, #9ba8ef 305deg, transparent 340deg);
+  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #f4e7dc 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1546,7 +1546,9 @@ html.carregando .loader {
 .linkedin-link::after,
 .write-pill::after,
 .tema-alternar::after {
-  filter: blur(8px);
+  inset: -4px;
+  padding: 4px;
+  filter: blur(12px) saturate(1.6) brightness(1.2);
 }
 
 .nav-pill:hover::before,
@@ -1574,7 +1576,7 @@ html.carregando .loader {
 .linkedin-link:hover::after,
 .write-pill:hover::after,
 .tema-alternar:hover::after {
-  opacity: 0.8;
+  opacity: 1;
 }
 
 @keyframes halo-gira {
