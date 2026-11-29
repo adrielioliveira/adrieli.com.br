@@ -113,14 +113,6 @@ img {
     filter 180ms ease;
 }
 
-.nav-pill:hover,
-.work-tabs button:hover,
-.outline-button:hover,
-.pause-button:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
-
 .nav-pill--info {
   color: #cbee2f;
   background: #183900;
@@ -594,11 +586,6 @@ img {
   transition:
     transform 180ms ease,
     background 180ms ease;
-}
-
-.linkedin-link:hover {
-  transform: scale(1.02);
-  background: #9b0b4c;
 }
 
 .site-footer {
@@ -1501,4 +1488,114 @@ html.carregando .loader {
 /* olho da tela de carregamento: um pouco menor (70% da cápsula) */
 .loader-centro > .olho-loader {
   width: 70%;
+}
+
+
+/* Hover dos botões: traçado em gradiente que gira pela borda, com brilho em volta.
+   Cores da paleta da home: laranja, rosa, creme no brilho e azul. */
+@property --halo {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.nav-pill,
+.work-tabs button:not(.convite-texto):not(.convite-fechar),
+.outline-button,
+.pause-button,
+.linkedin-link,
+.write-pill,
+.tema-alternar {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-pill::before,
+.work-tabs button:not(.convite-texto):not(.convite-fechar)::before,
+.outline-button::before,
+.pause-button::before,
+.linkedin-link::before,
+.write-pill::before,
+.tema-alternar::before,
+.nav-pill::after,
+.work-tabs button:not(.convite-texto):not(.convite-fechar)::after,
+.outline-button::after,
+.pause-button::after,
+.linkedin-link::after,
+.write-pill::after,
+.tema-alternar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--halo), transparent 0deg 190deg, #ff6533 225deg, #feb3d2 255deg, #f4e7dc 280deg, #9ba8ef 305deg, transparent 340deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.nav-pill::after,
+.work-tabs button:not(.convite-texto):not(.convite-fechar)::after,
+.outline-button::after,
+.pause-button::after,
+.linkedin-link::after,
+.write-pill::after,
+.tema-alternar::after {
+  filter: blur(8px);
+}
+
+.nav-pill:hover::before,
+.work-tabs button:not(.convite-texto):not(.convite-fechar):hover::before,
+.outline-button:hover::before,
+.pause-button:hover::before,
+.linkedin-link:hover::before,
+.write-pill:hover::before,
+.tema-alternar:hover::before,
+.nav-pill:hover::after,
+.work-tabs button:not(.convite-texto):not(.convite-fechar):hover::after,
+.outline-button:hover::after,
+.pause-button:hover::after,
+.linkedin-link:hover::after,
+.write-pill:hover::after,
+.tema-alternar:hover::after {
+  opacity: 1;
+  animation: halo-gira 2.4s linear infinite;
+}
+
+.nav-pill:hover::after,
+.work-tabs button:not(.convite-texto):not(.convite-fechar):hover::after,
+.outline-button:hover::after,
+.pause-button:hover::after,
+.linkedin-link:hover::after,
+.write-pill:hover::after,
+.tema-alternar:hover::after {
+  opacity: 0.8;
+}
+
+@keyframes halo-gira {
+  to { --halo: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill:hover::before,
+.work-tabs button:not(.convite-texto):not(.convite-fechar):hover::before,
+.outline-button:hover::before,
+.pause-button:hover::before,
+.linkedin-link:hover::before,
+.write-pill:hover::before,
+.tema-alternar:hover::before,
+  .nav-pill:hover::after,
+.work-tabs button:not(.convite-texto):not(.convite-fechar):hover::after,
+.outline-button:hover::after,
+.pause-button:hover::after,
+.linkedin-link:hover::after,
+.write-pill:hover::after,
+.tema-alternar:hover::after {
+    animation: none;
+  }
 }
