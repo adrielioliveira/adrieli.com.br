@@ -396,23 +396,22 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { display: block; }
 }
 
-/* Seta das caixas da Context: a pílula fica parada; só a seta troca de direção, por um recorte de cima para baixo.
-   O recorte fica num elemento que não gira; a imagem de cima gira dentro dele. */
+/* Setas das caixas da Context e das pílulas da paleta: a pílula fica parada (com um vazio no lugar da seta);
+   a seta gira 180° e desce 20 px (Figma: top 21.98% → 50%), usando o asset próprio do Figma (114:202). A cor vem da máscara da forma da seta. */
 .tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 .tcc-seta-abre img { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
-.tcc-seta-baixo, .tcc-seta-cima { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
-.tcc-seta-baixo { clip-path: inset(0 0 0 0); transition: clip-path 320ms ease; }
-.tcc-seta-cima { clip-path: inset(0 0 100% 0); transition: clip-path 320ms ease; }
-.tcc-seta-cima img { transform: rotate(180deg); }
-.tcc-etapa-abre[aria-expanded="true"] .tcc-seta-baixo { clip-path: inset(100% 0 0 0); }
-.tcc-etapa-abre[aria-expanded="true"] .tcc-seta-cima { clip-path: inset(0 0 0 0); }
+.tcc-seta-abre .tcc-seta-pilula { -webkit-mask-image: radial-gradient(circle at 36px 25.9px, transparent 14.5px, #000 15.5px); mask-image: radial-gradient(circle at 36px 25.9px, transparent 14.5px, #000 15.5px); }
+.tcc-seta-setinha { position: absolute; left: 26.34px; top: 15.83px; width: 19.3px; height: 20.2px; background: var(--seta-cor, #26030a); -webkit-mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; }
+.tcc-etapa-abre[data-caixa="1"], .tcc-etapa-abre[data-caixa="2"] { --seta-cor: #425399; }
+.tcc-etapa-abre[data-caixa="3"] { --seta-cor: #d1d7f2; }
+.tcc-pal-pilula { --seta-cor: #26030a; }
+@keyframes seta-abre { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(20.17px) rotate(180deg); } }
+@keyframes seta-fecha { 0% { transform: translateY(20.17px) rotate(180deg); } 100% { transform: translateY(0) rotate(0deg); } }
+.animar[aria-expanded="true"] .tcc-seta-setinha { animation: seta-abre 360ms ease both; }
+.animar[aria-expanded="false"] .tcc-seta-setinha { animation: seta-fecha 360ms ease both; }
 @media (max-width: 1099px) {
   .tcc-etapa-abre .tcc-seta-abre { position: relative !important; left: auto !important; top: auto !important; zoom: 0.5556; margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tcc-seta-baixo, .tcc-seta-cima { transition: none; }
+  .tcc-seta-setinha { animation: none !important; }
 }
-
-/* Setas das pílulas da paleta: a pílula fica parada; só a seta troca de direção por recorte, como nas caixas da Context */
-.tcc-pal-pilula[aria-expanded="true"] .tcc-seta-baixo { clip-path: inset(100% 0 0 0); }
-.tcc-pal-pilula[aria-expanded="true"] .tcc-seta-cima { clip-path: inset(0 0 0 0); }
