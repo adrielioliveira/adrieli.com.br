@@ -1286,6 +1286,32 @@ html.carregando .loader {
   animation: flor-gira 30s linear infinite;
 }
 
+/* Start Here nas medidas do Figma; no celular o cartão segue o fluxo normal */
+@media (min-width: 1101px) {
+  .bio-card > p {
+    position: absolute;
+    left: 21px;
+    top: 30px;
+    width: 377px;
+    height: 161px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 20px;
+    letter-spacing: 0.05em;
+    color: #000;
+  }
+
+  .bio-actions {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  .flor {
+    display: none;
+  }
+}
+
 @keyframes flor-gira {
   to { transform: rotate(360deg); }
 }
