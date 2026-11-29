@@ -707,7 +707,7 @@ img {
   }
 
   .work-grid {
-    grid-template-columns: minmax(120px, 0.7fr) minmax(190px, 1.7fr) minmax(120px, 0.7fr);
+    grid-template-columns: minmax(100px, 0.7fr) minmax(170px, 1.7fr) minmax(100px, 0.7fr);
   }
 
   .contact-art {
@@ -1068,11 +1068,12 @@ html.carregando .loader {
   top: 6px;
   width: 14.73px;
   height: 14.68px;
+  transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), top 320ms ease, width 320ms ease, height 320ms ease;
 }
 
 .tema-knob {
   position: absolute;
-  right: 0;
+  left: 27px;
   top: 0;
   display: grid;
   place-items: center;
@@ -1080,6 +1081,7 @@ html.carregando .loader {
   height: 27px;
   border-radius: 999px;
   background: #cbee2f;
+  transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 320ms ease;
 }
 
 .tema-knob img {
@@ -1315,6 +1317,7 @@ html.carregando .loader {
 .work-tabs .tema-alternar {
   padding: 0;
   border: 0;
+  background: #183900;
   transform: none;
   filter: none;
   cursor: pointer;
@@ -1322,7 +1325,6 @@ html.carregando .loader {
 
 :root[data-tema="escuro"] .tema-knob {
   left: 0;
-  right: auto;
   background: #cbee2f;
 }
 
@@ -1455,4 +1457,42 @@ html.carregando .loader {
 
 @media (prefers-reduced-motion: reduce) {
   .marcas-trilho { animation: none; }
+}
+
+/* Celular: todas as bordas de texto e controle começam na mesma linha (18 px da borda da tela) */
+@media (max-width: 760px) {
+  .presentation-card {
+    padding-inline: 10px;
+  }
+
+  .bio-card {
+    padding-inline: 10px;
+  }
+
+  .bio-actions {
+    padding-left: 0;
+  }
+
+  .research-links {
+    padding-inline: 10px;
+  }
+
+  .work-grid {
+    margin-inline: 4px;
+  }
+
+  .site-footer {
+    padding-inline: 10px;
+  }
+
+  .footer-actions {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tema-knob,
+  .tema-lua {
+    transition: none;
+  }
 }
