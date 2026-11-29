@@ -55,11 +55,11 @@
 </defs>
 </svg>
         <ul class="tcc-lista">
-          <li class="tcc-item" style="top:196px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo">Master’s Research Proposal</span></li>
-          <li class="tcc-item" style="top:296px" aria-current="page"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo">Undergrad Thesis: Color First</span></li>
-          <li class="tcc-item" style="top:396px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo">Territories Connected by Sisterhood</span></li>
-          <li class="tcc-item" style="top:496px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><a href="sensa.html" style="color:inherit">Sensa!</a></span></li>
-          <li class="tcc-item" style="top:596px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo">Rudauana</span></li>
+          <li class="tcc-item" style="top:196px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto">Master’s Research Proposal</span></span></li>
+          <li class="tcc-item" style="top:296px" aria-current="page"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto">Undergrad Thesis: Color First</span></span></li>
+          <li class="tcc-item" style="top:396px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto">Territories Connected by Sisterhood</span></span></li>
+          <li class="tcc-item" style="top:496px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="sensa.html" style="color:inherit">Sensa!</a></span></span></li>
+          <li class="tcc-item" style="top:596px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto">Rudauana</span></span></li>
         </ul>
       </div>
     </aside>
@@ -437,7 +437,17 @@
         p.style.setProperty('--dur', Math.max(1.2, Math.abs(corte)/90)+'s');
       });
     }
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(corteDasPilulas); else corteDasPilulas();
+    function corteDosProjetos(){
+      document.querySelectorAll('.tcc-item').forEach(function(item){
+        var janela=item.querySelector('.tcc-titulo'), t=item.querySelector('.tcc-texto'); if(!janela||!t) return;
+        var corte=Math.min(0, janela.clientWidth-t.scrollWidth);
+        item.style.setProperty('--corte', corte+'px');
+        item.style.setProperty('--dur', Math.max(1.6, Math.abs(corte)/80)+'s');
+      });
+    }
+    function corteTudo(){ corteDasPilulas(); corteDosProjetos(); }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(corteTudo); else corteTudo();
+    window.addEventListener('resize', corteDosProjetos);
     window.addEventListener('resize', corteDasPilulas);
     var tema=document.querySelector('.tcc-barra-tema');
     if(tema) tema.addEventListener('click',function(){var e=document.documentElement; var escuro=e.dataset.tema!=='escuro'; e.dataset.tema=escuro?'escuro':'claro'; try{localStorage.setItem('tema',e.dataset.tema)}catch(x){}});

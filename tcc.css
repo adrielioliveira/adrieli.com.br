@@ -26,7 +26,13 @@ body.tcc-novo { background: #f1f1f1; }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
 .tcc-ano { position: absolute; left: 38px; top: 36px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
 .tcc-linha { position: absolute; left: 113px; top: 20px; height: 60px; border-left: 1px solid #000; }
-.tcc-titulo { position: absolute; left: 133px; top: 29px; font: 400 34px/43px "Space Grotesk", sans-serif; color: #000; white-space: nowrap; }
+.tcc-item { overflow: hidden; border-radius: 100px 0 0 100px; }
+.tcc-titulo {
+  position: absolute; left: 133px; right: 16px; top: 29px; height: 43px; overflow: hidden;
+  font: 400 34px/43px "Space Grotesk", sans-serif; color: #000;
+}
+.tcc-texto { display: block; white-space: nowrap; transform: translateX(0); transition: transform var(--dur, 2s) ease-in-out; }
+.tcc-item:hover .tcc-texto { transform: translateX(var(--corte, 0px)); }
 
 /* Galeria: 1280px, 15px de margem à esquerda e à direita */
 .tcc-galeria { width: 1280px; box-sizing: border-box; padding: 16px 15px 0; }
@@ -158,7 +164,8 @@ body.tcc-novo { background: #f1f1f1; }
   .tcc-item { position: relative; left: 0; top: auto !important; width: auto; height: 128px; }
   .tcc-ano { left: 16px; top: 36px; }
   .tcc-linha { left: 80px; top: 16px; height: 68px; }
-  .tcc-titulo { left: 100px; right: 16px; top: 20px; white-space: normal; font-size: 26px; line-height: 30px; }
+  .tcc-titulo { left: 100px; right: 16px; top: 20px; height: auto; overflow: visible; font-size: 26px; line-height: 30px; }
+  .tcc-texto { white-space: normal; transform: none; }
   .tcc-galeria { width: 100%; padding: 8px 0 0; }
   .tcc-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: auto; padding: 6px; box-sizing: border-box; }
   .tcc-barra a, .tcc-barra button { position: relative; top: auto; left: auto !important; }
