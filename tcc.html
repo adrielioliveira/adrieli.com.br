@@ -475,7 +475,7 @@
   (function(){var sec=document.querySelector('.tcc-contexto'); if(!sec) return; var caixas=[...sec.querySelectorAll('.tcc-etapa-abre')];
     caixas.forEach(function(b){ b.addEventListener('click', function(){ var n=b.dataset.caixa; b.classList.add('animar'); var abrir=b.getAttribute('aria-expanded')!=='true';
       caixas.forEach(function(o){ o.setAttribute('aria-expanded','false'); }); ['--a1','--a2','--a3'].forEach(function(v){ sec.style.setProperty(v,'0px'); });
-      if(abrir){ var corpo=b.querySelector('.tcc-etapa-texto'); var alt=Math.max(300, 80+corpo.offsetHeight+24); sec.style.setProperty('--a'+n,(alt-80)+'px'); b.setAttribute('aria-expanded','true'); }
+      if(abrir){ var corpo=b.querySelector('.tcc-etapa-texto'); var alt=80+corpo.offsetHeight+24; sec.style.setProperty('--a'+n,(alt-80)+'px'); b.setAttribute('aria-expanded','true'); }
     }); }); })();
   </script>
   <script src="script.js"></script>
