@@ -71,3 +71,33 @@ topButton?.addEventListener("click", () => {
   loader.addEventListener("click", sair);
   addEventListener("keydown", sair, { once: true });
 })();
+
+/* Olho do cartão de apresentação: a pupila acompanha o mouse, dentro da esclera */
+(function () {
+  const olho = document.querySelector(".eye-icon");
+  const pupila = olho && olho.querySelector(".pupila");
+  if (!pupila) return;
+  const raio = 4.5; // unidades do SVG (raio da esclera menos o da pupila)
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)");
+  let alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 }, quadro = 0;
+  function mira(e) {
+    const r = olho.getBoundingClientRect();
+    const escala = r.width / 56;
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1;
+    const passo = raio * Math.min(1, d / 220) / escala;
+    alvo = { x: (dx / d) * passo, y: (dy / d) * passo };
+    if (!quadro) quadro = requestAnimationFrame(desenha);
+  }
+  function parado() { return reduz.matches || document.documentElement.classList.contains("motions-paused"); }
+  function desenha() {
+    quadro = 0;
+    if (parado()) alvo = { x: 0, y: 0 };
+    atual.x += (alvo.x - atual.x) * 0.25;
+    atual.y += (alvo.y - atual.y) * 0.25;
+    pupila.setAttribute("transform", "translate(" + atual.x.toFixed(2) + " " + atual.y.toFixed(2) + ")");
+    if (Math.abs(alvo.x - atual.x) > 0.01 || Math.abs(alvo.y - atual.y) > 0.01) quadro = requestAnimationFrame(desenha);
+  }
+  addEventListener("pointermove", mira, { passive: true });
+  document.addEventListener("mouseleave", () => { alvo = { x: 0, y: 0 }; if (!quadro) quadro = requestAnimationFrame(desenha); });
+})();
