@@ -82,16 +82,17 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   background: #fff; border: 0; border-radius: 20px;
 }
 .tcc-novo .capitulo .cap-grid { display: block; max-width: none; }
-.tcc-novo .capitulo.caixa.caixa-diagnostico { margin-top: 8px; }
+.tcc-novo .capitulo.caixa.caixa-diagnostico { margin-top: 8px; padding-bottom: 15px; }
 .tcc-novo .cap-cabeca { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; position: static; }
 .tcc-novo .cap-cabeca h2 { font: 700 48px/71px "Space Mono", monospace; color: #26030a; margin: 0; }
 .tcc-novo .cap-cabeca p { grid-column: 1 / -1; margin: 0; }
 .tcc-novo .caixa-diagnostico .cap-num { width: 51px; height: 51px; background: #bcf36c !important; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
-.tcc-novo .caixa-diagnostico .cap-cabeca p { font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; margin-top: 8px; }
-.tcc-novo .caixa-diagnostico .cap-corpo > p { font: 400 20px/24px "Urbanist", sans-serif; color: #26030a; max-width: 1188px; margin-top: 24px; }
+.tcc-novo .caixa-diagnostico .cap-cabeca p { font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; margin-top: 14px; }
+.tcc-novo .caixa-diagnostico .cap-cabeca { margin-top: -17px; }
+.tcc-novo .caixa-diagnostico .cap-corpo > p { font: 400 20px/24px "Urbanist", sans-serif; color: #26030a; max-width: 1188px; margin-top: 20px; }
 
 /* Diagnóstico: porcentagens em três colunas */
-.tcc-novo .rng-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 41px; margin-top: 46px; }
+.tcc-novo .rng-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 41px; margin-top: 17px; }
 .tcc-novo .rng-num { font: 700 80px/96px "Urbanist", sans-serif; color: #26030a; margin: 0; }
 .tcc-novo .rng-escala span { font: 400 12.67px/15px "Urbanist", sans-serif; color: #26030a; }
 .tcc-novo .rng figcaption { font: 400 16px/19px "Urbanist", sans-serif; color: #26030a; }
@@ -102,11 +103,13 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-novo .pt { width: 48.84px; height: 48.84px; border-radius: 50%; border: 1px solid #183900; background: transparent; }
 .tcc-novo .pt.on { background: #183900; }
 .tcc-novo .amostra-rotulo { font: 400 18px/22px "Urbanist", sans-serif; color: #26030a; margin: 0; }
-.tcc-novo .amostra-destaque { font: 700 80px/96px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .amostra-destaque { font: 700 80px/96px "Urbanist", sans-serif; color: #26030a; margin: -15px 0 0; }
+.tcc-novo .amostra-texto { gap: 0; }
+.tcc-novo .amostra-destaque + p { margin-top: 3px; }
 .tcc-novo .amostra-texto p:not(.amostra-rotulo):not(.amostra-destaque) { font: 400 20px/26px "Urbanist", sans-serif; color: #26030a; margin: 0; }
 
 /* Cartões do diagnóstico: Problem, Decision, Data Evidence, Result */
-.tcc-novo .pder { display: grid; grid-template-columns: repeat(4, 292.5px); gap: 8px; margin-top: 46px; }
+.tcc-novo .pder { display: grid; grid-template-columns: repeat(4, 292.5px); gap: 8px; margin-top: 20px; }
 .tcc-novo .pder-item {
   --cartao: #cbee2f; --tx: #183900;
   min-height: 435px; box-sizing: border-box; padding: 18px 23px; border: 0; border-radius: 0 60px;
@@ -236,7 +239,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-contexto-cabeca { position: absolute; left: 18px; top: 12px; display: flex; align-items: center; gap: 16px; }
 .tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: #bcf36c; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
 .tcc-contexto h2 { margin: 0; font: 700 48px/71px "Space Mono", monospace; color: #26030a; }
-.tcc-contexto-sub { position: absolute; left: 18px; top: 83px; width: 1177px; margin: 0; font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; }
+.tcc-contexto-sub { position: absolute; left: 18px; top: 83px; width: 1160px; margin: 0; font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; }
 .tcc-contexto-texto { position: absolute; left: 18px; width: 1197px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #000; }
 .tcc-etapa { position: absolute; width: 500px; height: 80px; box-sizing: border-box; padding: 0 25px; border-radius: 25px; display: flex; align-items: center; font: 600 39.77px/56px "Urbanist", sans-serif; }
 .tcc-etapa svg { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
@@ -250,3 +253,12 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa { width: 100%; max-width: 500px; margin-top: 12px; height: auto; min-height: 80px; padding: 14px 20px; font: 600 28px/1.15 "Urbanist", sans-serif; }
   .tcc-etapa svg { display: none; }
 }
+
+/* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
+@media (min-width: 1100px) {
+  .tcc-novo .caixa-diagnostico { position: relative; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 453px; top: 1300px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: #26030a; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
+}
+:root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: #fff; }
+.tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 8px; }
