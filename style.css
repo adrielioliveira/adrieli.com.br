@@ -2042,3 +2042,18 @@ body.pagina-paineis #work { display: none; }
 :root:root[data-tema="escuro"] body.pagina-paineis .voltar-topo { color: #F9F2ED; }
 :root:root[data-tema="claro"] body.pagina-paineis .voltar-topo::before { border-top-color: #5E012E; }
 :root:root[data-tema="escuro"] body.pagina-paineis .voltar-topo::before { border-top-color: #F9F2ED; }
+
+/* Tipografia (desktop, páginas de caso e demais páginas fora do Figma): texto um pouco menor e com mais respiro */
+@media (min-width: 1100px) {
+  body:not(.tcc-novo) { font-size: 1rem; line-height: 1.62; }
+  body:not(.tcc-novo) .cap-corpo > p { font-size: 1.05rem; }
+  body:not(.tcc-novo) .cap-cabeca h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+  body:not(.tcc-novo) .cap-cabeca p { font-size: 1rem; }
+  body:not(.tcc-novo) .case-hero h1 { font-size: clamp(2.4rem, 5.2vw, 5rem); letter-spacing: -.04em; }
+  body:not(.tcc-novo) .case-lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+  body:not(.tcc-novo) .citacao { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
+  body:not(.tcc-novo) .proximo strong { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+}
+@media (min-width: 1100px) {
+  body:not(.tcc-novo) .nav-links a { font-size: 1.02rem; }
+}
