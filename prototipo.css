@@ -422,7 +422,7 @@ img {
   position: absolute;
   top: 32px;
   left: 50%;
-  width: 873px;
+  width: 910px;
   height: 210px;
   transform: translateX(-50%);
   transform-origin: top center;
@@ -442,11 +442,13 @@ img {
 
 .art-row--top {
   top: 0;
-  left: 80px;
+  left: 122px;
+  gap: 25.6px;
 }
 
 .art-row--bottom {
-  top: 112px;
+  top: 115px;
+  gap: 10px;
 }
 
 .lets,
@@ -499,17 +501,19 @@ img {
 }
 
 .asterisk {
-  margin: 0 2px;
+  width: 75.6px;
+  height: auto;
+  margin: 0;
 }
 
 .accessible {
-  width: 427px;
+  width: 426.5px;
   color: #26030a;
 }
 
 .bang {
-  width: 78px;
-  margin-inline: 0 9px;
+  width: 77.5px;
+  margin: 0;
   color: #870842;
   font-size: 41px;
 }
@@ -614,6 +618,7 @@ img {
   height: 36px;
   border: 1px solid #1c3f01;
   border-radius: 999px;
+  background: none;
   cursor: pointer;
   transition:
     transform 180ms ease,
