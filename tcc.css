@@ -433,3 +433,32 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo h2 { text-wrap: balance; }
   .tcc-novo p { text-wrap: pretty; }
 }
+
+/* Revisão: Figma e padrão de texto */
+/* Diagnosis: os quatro corpos de cartão usam o raio do Figma (30px) */
+.tcc-novo .caixa-diagnostico .pder-item::after { border-radius: 30px; }
+
+/* Textos das seções 05 a 09 no padrão do Figma: lead 30/36 600; corpo 20/24; legendas 14/20 */
+.tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-cabeca > p { font: 600 30px/36px "Urbanist", sans-serif; }
+.tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo p:not(.citacao):not(.citacao-autor):not(.nota) { font: 400 20px/24px "Urbanist", sans-serif; }
+
+/* Painel da paleta: rótulo e texto no padrão dos cartões de método do Figma */
+.tcc-pal-painel .pder-tag { font: 800 26px/31px "Urbanist", sans-serif; text-transform: uppercase; letter-spacing: 0; margin: 0 0 14px; }
+.tcc-pal-painel p { font: 400 20px/24px "Urbanist", sans-serif; }
+/* O título "The palette" não aparece por trás do painel aberto */
+.tcc-pal-painel:not([hidden]) + .pp-topo h3 { visibility: hidden; }
+
+/* Launch: faixa de galeria com rolagem e botão para o texto de acessibilidade */
+.tcc-novo .galeria { display: flex; flex-direction: row; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin-top: 16px; }
+.tcc-novo .galeria > .g-row { display: contents; }
+.tcc-novo .galeria .g-item { flex: 0 0 min(520px, 80vw); scroll-snap-align: start; }
+.tcc-novo .galeria .g-item .slot-img { height: 360px; }
+@media (max-width: 1099px) { .tcc-novo .galeria .g-item .slot-img { height: auto; aspect-ratio: 4 / 3; } }
+.tcc-novo .galeria:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+.tcc-novo .galeria .g-item figcaption { font: 400 14px/20px "Urbanist", sans-serif; }
+.tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: 999px; background: #26030a; color: #f4e7dc; font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
+.tcc-novo .ler-acess:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+.tcc-novo .acess-texto { margin-top: 8px; color: #26030a; font: 400 14px/20px "Urbanist", sans-serif; }
+.tcc-novo .acess-texto[hidden] { display: none; }
+:root[data-tema="escuro"] .tcc-novo .acess-texto { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .ler-acess { background: #f4e7dc; color: #26030a; }
