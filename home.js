@@ -102,8 +102,8 @@ topButton?.addEventListener("click", () => {
   document.addEventListener("mouseleave", () => { alvo = { x: 0, y: 0 }; if (!quadro) quadro = requestAnimationFrame(desenha); });
 })();
 
-/* Color perception: simulação de visão de cores, com pop-up de convite.
-   O filtro vai no <main>, não no <html>, para o botão fixo não rolar com a página. */
+/* Color perception: simulação de visão de cores, aberta pela aba do cabeçalho.
+   O filtro vai no main, não no html, para o painel fixo não rolar com a página. */
 (function () {
   const simulacoes = {
   typical: { nome: "Typical color vision", matriz: null },
@@ -133,14 +133,7 @@ topButton?.addEventListener("click", () => {
   document.body.appendChild(defs);
 
   const pagina = document.querySelector("main.site-shell");
-  const botao = document.createElement("button");
-  botao.className = "sim-botao";
-  botao.type = "button";
-  botao.setAttribute("aria-expanded", "false");
-  botao.setAttribute("aria-controls", "sim-painel");
-  botao.innerHTML = '<img src="elementos/olhar.svg" alt=""><span>Color perception</span>';
-  botao.setAttribute("aria-label", "Color perception");
-
+  const aba = document.querySelector(".tab-percepcao");
   const painel = document.createElement("div");
   painel.className = "sim-painel";
   painel.id = "sim-painel";
@@ -152,7 +145,7 @@ topButton?.addEventListener("click", () => {
       .map(([id, s]) => `<label><input type="radio" name="sim" value="${id}"${id === "typical" ? " checked" : ""}> ${s.nome}${s.nota ? ` <small>(${s.nota})</small>` : ""}</label>`)
       .join("") +
     "</fieldset>";
-  document.body.append(painel, botao);
+  document.body.append(painel);
 
   function aplicar(id) {
     const s = simulacoes[id] || simulacoes.typical;
@@ -164,40 +157,33 @@ topButton?.addEventListener("click", () => {
   }
   function abrirPainel(abrir) {
     painel.hidden = !abrir;
-    botao.setAttribute("aria-expanded", String(abrir));
+    if (aba) aba.setAttribute("aria-expanded", String(abrir));
   }
-  botao.addEventListener("click", () => abrirPainel(painel.hidden));
+  if (aba) aba.addEventListener("click", () => abrirPainel(painel.hidden));
   painel.addEventListener("change", (e) => aplicar(e.target.value));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !painel.hidden) { abrirPainel(false); botao.focus(); }
+    if (e.key === "Escape" && !painel.hidden) { abrirPainel(false); if (aba) aba.focus(); }
   });
   try { const salvo = sessionStorage.getItem("sim"); if (salvo) aplicar(salvo); } catch (e) {}
 
-  /* Notificação de convite: aparece uma vez por sessão, depois de a página carregar */
-  let visto = false;
-  try { visto = sessionStorage.getItem("convite") === "1"; } catch (e) {}
-  if (visto) return;
-  const aviso = document.createElement("section");
-  aviso.className = "convite";
-  aviso.hidden = true;
-  aviso.setAttribute("role", "status");
-  aviso.innerHTML =
-    '<img src="elementos/olhar.svg" alt="" class="convite-icone">' +
-    '<div class="convite-texto"><strong>See this site in other perceptions</strong><span>Try the color perception simulations.</span></div>' +
-    '<button type="button" class="convite-ver">Try it</button>' +
-    '<button type="button" class="convite-fechar" aria-label="Close">×</button>';
-  document.body.append(aviso);
-  function fechar() {
-    aviso.hidden = true;
-    try { sessionStorage.setItem("convite", "1"); } catch (e) {}
+  /* Notificação ligada à aba: aparece uma vez por sessão */
+  const aviso = document.querySelector(".convite");
+  if (aviso) {
+    let visto = false;
+    try { visto = sessionStorage.getItem("convite") === "1"; } catch (e) {}
+    const fechar = () => {
+      aviso.hidden = true;
+      try { sessionStorage.setItem("convite", "1"); } catch (e) {}
+    };
+    if (visto) aviso.hidden = true;
+    else setTimeout(() => { aviso.hidden = false; }, 4000);
+    aviso.querySelector(".convite-fechar").addEventListener("click", fechar);
+    aviso.querySelector(".convite-texto").addEventListener("click", () => {
+      fechar();
+      abrirPainel(true);
+      const primeiro = painel.querySelector('input[name="sim"]');
+      if (primeiro) primeiro.focus();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !aviso.hidden) fechar(); });
   }
-  aviso.querySelector(".convite-fechar").addEventListener("click", fechar);
-  aviso.querySelector(".convite-ver").addEventListener("click", () => {
-    fechar();
-    abrirPainel(true);
-    const primeiro = painel.querySelector('input[name="sim"]');
-    if (primeiro) primeiro.focus();
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !aviso.hidden) fechar(); });
-  setTimeout(() => { aviso.hidden = false; }, 4000);
 })();
