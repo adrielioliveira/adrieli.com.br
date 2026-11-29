@@ -21,9 +21,9 @@ body.tcc-novo { background: #f1f1f1; }
 }
 .tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
-.tcc-item { position: absolute; left: 53px; width: 587px; height: 100px; }
-.tcc-pilula { position: absolute; inset: 0; background: #d9d9d9; border-radius: 100px 0 0 100px; }
-.tcc-item[aria-current="page"] .tcc-pilula { background: #cbee2f; }
+.tcc-item { position: absolute; left: 53px; width: 590px; height: 100px; }
+.tcc-pilula { position: absolute; inset: 0; background: #d2f049; border-radius: 100px 0 0 100px; }
+.tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
 .tcc-ano { position: absolute; left: 38px; top: 36px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
 .tcc-linha { position: absolute; left: 113px; top: 20px; height: 60px; border-left: 1px solid #000; }
 .tcc-titulo { position: absolute; left: 133px; top: 29px; font: 400 34px/43px "Space Grotesk", sans-serif; color: #000; white-space: nowrap; }
