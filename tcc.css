@@ -399,3 +399,12 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa-texto--escuro { color: #26030a; }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { display: block; }
 }
+
+/* Seta das caixas da Context: a pílula e a seta giram e deslizam juntas ao abrir/fechar */
+@keyframes seta-sobe { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(90deg); } 100% { transform: translateY(0) rotate(180deg); } }
+@keyframes seta-desce { 0% { transform: translateY(0) rotate(180deg); } 50% { transform: translateY(8px) rotate(90deg); } 100% { transform: translateY(0) rotate(0deg); } }
+.tcc-etapa-abre.animar[aria-expanded="true"] .tcc-seta-abre { animation: seta-sobe 360ms ease both; }
+.tcc-etapa-abre.animar[aria-expanded="false"] .tcc-seta-abre { animation: seta-desce 360ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .tcc-etapa-abre.animar .tcc-seta-abre { animation: none; }
+}
