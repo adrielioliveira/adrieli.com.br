@@ -924,13 +924,8 @@ html.carregando .loader {
   animation-delay: calc(var(--d, 0s) - 3.6s), var(--d2, 0s);
 }
 @keyframes lc-cor {
-  0%   { background-color: #FF6533; }
-  17%  { background-color: #F7BB39; }
-  33%  { background-color: #FEB3D2; }
-  50%  { background-color: #CBEE2F; }
-  67%  { background-color: #D1D7F2; }
-  83%  { background-color: #9BA8EF; }
-  100% { background-color: #FF6533; }
+  0%, 100% { background-color: #FF6533; }
+  50% { background-color: #9BA8EF; }
 }
 @keyframes lc-desliza {
   from { transform: translate(42%, -30%); }

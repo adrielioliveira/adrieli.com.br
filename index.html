@@ -23,7 +23,7 @@
       var g=document.querySelector("#loader .loader-grade"),c=Math.min(innerWidth,1400)<700?92:Math.min(168,Math.max(92,innerWidth*.13)),
       cols=Math.ceil(innerWidth/c)+2,rows=Math.ceil(innerHeight/c)+2,f="";
       for(var r=0;r<rows;r++)for(var k=0;k<cols;k++){var d=-((r+k)*.32).toFixed(2),sd=(Math.abs(r-rows/2)+Math.abs(k-cols/2))*.03,par=(r*3+k)%4===0;
-      var V=["#FF6533","#9BA8EF","#F7BB39","#D1D7F2","#FEB3D2","#FF6533","#CBEE2F"];f+='<div class="lc" style="--d:'+d+'s;--d2:'+(-(r+k)*.6).toFixed(1)+'s;--sd:'+sd.toFixed(2)+'s;--c2:'+V[(r+2*k)%V.length]+'"><i></i>'+(par?'<i></i>':'')+'</div>';}
+      var V=["#FF6533","#9BA8EF"];f+='<div class="lc" style="--d:'+d+'s;--d2:'+(-(r+k)*.6).toFixed(1)+'s;--sd:'+sd.toFixed(2)+'s;--c2:'+V[(r+2*k)%V.length]+'"><i></i>'+(par?'<i></i>':'')+'</div>';}
       g.innerHTML=f;g.style.gridTemplateColumns="repeat("+cols+","+c+"px)";g.style.gridAutoRows=c+"px";document.getElementById("loader-status").textContent="Loading portfolio";})();</script>
 
     <main class="site-shell">

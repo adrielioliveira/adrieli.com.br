@@ -176,7 +176,7 @@ topButton?.addEventListener("click", () => {
       try { sessionStorage.setItem("convite", "1"); } catch (e) {}
     };
     if (visto) aviso.hidden = true;
-    else setTimeout(() => { aviso.hidden = false; }, 4000);
+    else setTimeout(() => { aviso.hidden = false; }, 10000);
     aviso.querySelector(".convite-fechar").addEventListener("click", fechar);
     aviso.querySelector(".convite-texto").addEventListener("click", () => {
       fechar();
