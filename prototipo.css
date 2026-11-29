@@ -415,7 +415,7 @@ img {
   justify-content: flex-end;
   border: 2px solid #cbee2f;
   border-radius: 20px;
-  padding: 25px;
+  padding: 25px 25px 70px;
 }
 
 .contact-art {
