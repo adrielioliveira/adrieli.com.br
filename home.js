@@ -187,3 +187,24 @@ topButton?.addEventListener("click", () => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !aviso.hidden) fechar(); });
   }
 })();
+
+/* Alternador claro/escuro: troca data-tema, os ícones com versão escura e lembra a escolha */
+(function () {
+  const raiz = document.documentElement;
+  const alternar = document.querySelector(".tema-alternar");
+  if (!alternar) return;
+  function aplicarTema(escuro) {
+    raiz.dataset.tema = escuro ? "escuro" : "claro";
+    alternar.setAttribute("aria-pressed", String(escuro));
+    alternar.setAttribute("aria-label", escuro ? "Light theme" : "Dark theme");
+    document.querySelectorAll("img[data-escuro]").forEach((img) => {
+      if (!img.dataset.claro) img.dataset.claro = img.getAttribute("src");
+      img.setAttribute("src", escuro ? img.dataset.escuro : img.dataset.claro);
+    });
+    try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch (e) {}
+  }
+  let escuro = false;
+  try { escuro = localStorage.getItem("tema") === "escuro"; } catch (e) {}
+  aplicarTema(escuro);
+  alternar.addEventListener("click", () => aplicarTema(raiz.dataset.tema !== "escuro"));
+})();

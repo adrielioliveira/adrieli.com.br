@@ -1319,3 +1319,122 @@ html.carregando .loader {
 @media (prefers-reduced-motion: reduce) {
   .flor { animation: none; }
 }
+
+/* Tema escuro (Figma Home Dark). Vale quando html tem data-tema="escuro". */
+.work-tabs .tema-alternar {
+  padding: 0;
+  border: 0;
+  transform: none;
+  filter: none;
+  cursor: pointer;
+}
+
+:root[data-tema="escuro"] .tema-knob {
+  left: 0;
+  right: auto;
+  background: #cbee2f;
+}
+
+:root[data-tema="escuro"] .tema-knob img {
+  width: 14.73px;
+  height: 14.68px;
+}
+
+:root[data-tema="escuro"] .tema-lua {
+  left: 31px;
+  top: 5px;
+  width: 16.2px;
+  height: 16.2px;
+}
+
+:root[data-tema="escuro"] body {
+  background: #26030a;
+}
+
+:root[data-tema="escuro"] .top-nav,
+:root[data-tema="escuro"] .presentation-card,
+:root[data-tema="escuro"] .bio-card,
+:root[data-tema="escuro"] .research-links,
+:root[data-tema="escuro"] .brand-card,
+:root[data-tema="escuro"] .work-panel {
+  background: #5e012e;
+}
+
+:root[data-tema="escuro"] .work-tabs > button:first-child {
+  background: #feb3d2;
+  color: #5e012e;
+}
+
+:root[data-tema="escuro"] .research-card {
+  background: #870842;
+}
+
+:root[data-tema="escuro"] .research-card:hover {
+  background: #7a0a3b;
+}
+
+:root[data-tema="escuro"] .project-name,
+:root[data-tema="escuro"] .project-meta {
+  color: #5e012e;
+}
+
+:root[data-tema="escuro"] .presentation-copy,
+:root[data-tema="escuro"] .bio-card > p {
+  color: #fff;
+}
+
+:root[data-tema="escuro"] .brand {
+  filter: invert(1);
+}
+
+:root[data-tema="escuro"] .convite {
+  background: #183900;
+  color: #cbee2f;
+}
+
+:root[data-tema="escuro"] .convite-linha {
+  border-left-color: #cbee2f;
+}
+
+:root[data-tema="escuro"] .convite-fechar span {
+  background: #cbee2f;
+}
+
+:root[data-tema="escuro"] .work-tabs .convite-texto {
+  color: #cbee2f;
+}
+
+:root[data-tema="escuro"] .contact-panel {
+  background: #cbee2f;
+}
+
+:root[data-tema="escuro"] .contact-border {
+  border-color: #26030a;
+}
+
+:root[data-tema="escuro"] .write-pill {
+  border-color: #26030a;
+  color: #26030a;
+}
+
+:root[data-tema="escuro"] .email-link {
+  color: #26030a;
+}
+
+:root[data-tema="escuro"] .color b {
+  color: #cbee2f;
+}
+
+:root[data-tema="escuro"] .site-footer {
+  background: #9ba8ef;
+  color: #425399;
+}
+
+:root[data-tema="escuro"] .pause-button {
+  border-color: #425399;
+  color: #425399;
+}
+
+:root[data-tema="escuro"] .top-button {
+  color: #425399;
+}
