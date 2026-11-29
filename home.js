@@ -101,3 +101,104 @@ topButton?.addEventListener("click", () => {
   addEventListener("pointermove", mira, { passive: true });
   document.addEventListener("mouseleave", () => { alvo = { x: 0, y: 0 }; if (!quadro) quadro = requestAnimationFrame(desenha); });
 })();
+
+/* Color perception: simulação de visão de cores, com pop-up de convite.
+   O filtro vai no <main>, não no <html>, para o botão fixo não rolar com a página. */
+(function () {
+  const simulacoes = {
+  typical: { nome: "Typical color vision", matriz: null },
+  protanomaly: { nome: "Protanomaly", nota: "weak red", matriz: "0.576143 0.526292 -0.102434 0 0 0.057251 0.893141 0.049608 0 0 -0.001941 -0.024058 1.025999 0 0 0 0 0 1 0" },
+  deuteranomaly: { nome: "Deuteranomaly", nota: "weak green", matriz: "0.683661 0.430323 -0.113984 0 0 0.140042 0.836251 0.023706 0 0 -0.005910 0.021470 0.984441 0 0 0 0 0 1 0" },
+  tritanomaly: { nome: "Tritanomaly", nota: "weak blue", matriz: "1.127764 -0.038374 -0.089389 0 0 -0.039205 0.965404 0.073801 0 0 0.002367 0.345683 0.651950 0 0 0 0 0 1 0" },
+  protanopia: { nome: "Protanopia", nota: "no red cones", matriz: "0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0" },
+  deuteranopia: { nome: "Deuteranopia", nota: "no green cones", matriz: "0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0" },
+  tritanopia: { nome: "Tritanopia", nota: "no blue cones", matriz: "1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0" },
+  achromatopsia: { nome: "Monochromacy", nota: "no color", matriz: "0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" },
+  "blue-cone": { nome: "Blue cone monochromacy", nota: "approximation", matriz: "0.1 0.2 0.7 0 0 0.1 0.2 0.7 0 0 0.1 0.2 0.7 0 0 0 0 0 1 0" },
+};
+  const ns = "http://www.w3.org/2000/svg";
+  const defs = document.createElementNS(ns, "svg");
+  defs.setAttribute("aria-hidden", "true");
+  defs.setAttribute("style", "position:absolute;width:0;height:0");
+  Object.entries(simulacoes).forEach(([id, s]) => {
+    if (!s.matriz) return;
+    const f = document.createElementNS(ns, "filter");
+    f.id = "sim-" + id;
+    const mtx = document.createElementNS(ns, "feColorMatrix");
+    mtx.setAttribute("type", "matrix");
+    mtx.setAttribute("values", s.matriz);
+    f.appendChild(mtx);
+    defs.appendChild(f);
+  });
+  document.body.appendChild(defs);
+
+  const pagina = document.querySelector("main.site-shell");
+  const botao = document.createElement("button");
+  botao.className = "sim-botao";
+  botao.type = "button";
+  botao.setAttribute("aria-expanded", "false");
+  botao.setAttribute("aria-controls", "sim-painel");
+  botao.innerHTML = '<img src="elementos/olhar.svg" alt=""><span>Color perception</span>';
+  botao.setAttribute("aria-label", "Color perception");
+
+  const painel = document.createElement("div");
+  painel.className = "sim-painel";
+  painel.id = "sim-painel";
+  painel.hidden = true;
+  painel.innerHTML =
+    '<fieldset><legend>See this page through a simulation</legend>' +
+    '<p class="sim-ajuda">I use simulations to check my work. They are approximations and do not replace testing with individuals with color vision deficiency.</p>' +
+    Object.entries(simulacoes)
+      .map(([id, s]) => `<label><input type="radio" name="sim" value="${id}"${id === "typical" ? " checked" : ""}> ${s.nome}${s.nota ? ` <small>(${s.nota})</small>` : ""}</label>`)
+      .join("") +
+    "</fieldset>";
+  document.body.append(painel, botao);
+
+  function aplicar(id) {
+    const s = simulacoes[id] || simulacoes.typical;
+    if (pagina) pagina.style.filter = s.matriz ? `url(#sim-${id})` : "";
+    document.documentElement.classList.toggle("sim-ativo", !!s.matriz);
+    const r = painel.querySelector(`input[value="${id}"]`);
+    if (r) r.checked = true;
+    try { sessionStorage.setItem("sim", id); } catch (e) {}
+  }
+  function abrirPainel(abrir) {
+    painel.hidden = !abrir;
+    botao.setAttribute("aria-expanded", String(abrir));
+  }
+  botao.addEventListener("click", () => abrirPainel(painel.hidden));
+  painel.addEventListener("change", (e) => aplicar(e.target.value));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !painel.hidden) { abrirPainel(false); botao.focus(); }
+  });
+  try { const salvo = sessionStorage.getItem("sim"); if (salvo) aplicar(salvo); } catch (e) {}
+
+  /* Convite: aparece uma vez por sessão, depois de a página carregar */
+  let visto = false;
+  try { visto = sessionStorage.getItem("convite") === "1"; } catch (e) {}
+  if (visto) return;
+  const convite = document.createElement("section");
+  convite.className = "convite";
+  convite.hidden = true;
+  convite.setAttribute("aria-labelledby", "convite-titulo");
+  convite.innerHTML =
+    '<button type="button" class="convite-fechar" aria-label="Close">×</button>' +
+    '<h2 id="convite-titulo">Curious how color is seen?</h2>' +
+    '<p>Color perception changes from person to person. Use the simulations to see this page through different types of color vision. They are approximations.</p>' +
+    '<div class="convite-acoes"><button type="button" class="convite-ver">Try Color perception</button><button type="button" class="convite-depois">Not now</button></div>';
+  document.body.append(convite);
+  function fechar() {
+    convite.hidden = true;
+    try { sessionStorage.setItem("convite", "1"); } catch (e) {}
+  }
+  convite.querySelector(".convite-fechar").addEventListener("click", fechar);
+  convite.querySelector(".convite-depois").addEventListener("click", fechar);
+  convite.querySelector(".convite-ver").addEventListener("click", () => {
+    fechar();
+    abrirPainel(true);
+    const primeiro = painel.querySelector('input[name="sim"]');
+    if (primeiro) primeiro.focus();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !convite.hidden) fechar(); });
+  setTimeout(() => { if (!visto) convite.hidden = false; }, 4000);
+})();
