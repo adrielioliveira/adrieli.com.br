@@ -897,7 +897,7 @@ img {
 html.carregando { overflow: hidden; }
 html.carregando .loader {
   display: block; position: fixed; inset: 0; z-index: 1000;
-  background: #4C0610; cursor: pointer;
+  background: #D1D7F2; cursor: pointer;
   --cel: clamp(92px, 13vw, 168px);
 }
 .loader-grade {
@@ -909,15 +909,11 @@ html.carregando .loader {
 .lc i {
   position: absolute; inset: 0; border-radius: 50%;
   background-color: #FF6533;
-  background-image: radial-gradient(circle at 74% 78%, var(--c2, #9BA8EF) 0, transparent 68%);
   box-shadow: inset 0 0 0 1px rgb(244 231 220 / .28);
   animation: lc-cor 7.2s linear infinite;
   animation-delay: var(--d, 0s);
 }
-.lc i::before { /* brilho suave, como luz sobre a esfera */
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 30% 26%, rgb(244 231 220 / .42), transparent 52%);
-}
+
 .lc i + i { /* o par que desliza e se multiplica no encontro */
   mix-blend-mode: multiply;
   animation: lc-cor 7.2s linear infinite, lc-desliza 4.8s ease-in-out infinite alternate;
