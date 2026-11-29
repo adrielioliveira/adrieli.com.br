@@ -1497,3 +1497,8 @@ html.carregando .loader {
     transition: none;
   }
 }
+
+/* olho da tela de carregamento: um pouco menor (70% da cápsula) */
+.loader-centro > .olho-loader {
+  width: 70%;
+}
