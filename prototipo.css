@@ -966,9 +966,9 @@ html.carregando .loader {
 .pupila-loader { animation: olhar-lados 3.6s ease-in-out infinite; }
 @keyframes olhar-lados {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
+  25% { transform: translateX(-4px); }
   50% { transform: translateX(0); }
-  75% { transform: translateX(6px); }
+  75% { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) { .pupila-loader { animation: none; } }
 
