@@ -315,7 +315,7 @@ img {
   justify-content: space-between;
   align-items: center;
   height: 27px;
-  margin: 0 2px 7px 4px;
+  margin: 0 0 7px;
 }
 
 .work-tabs > button:first-child {
@@ -1477,7 +1477,8 @@ html.carregando .loader {
     padding-inline: 10px;
   }
 
-  .work-grid {
+  .work-grid,
+  .work-tabs {
     margin-inline: 4px;
   }
 
