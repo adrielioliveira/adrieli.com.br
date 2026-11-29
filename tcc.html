@@ -21,8 +21,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||"claro"}catch(e){document.documentElement.dataset.tema="claro"}try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("carregando")}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tcc.css">
 </head>
-<body>
+<body class="tcc-novo">
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-grade"></div>
     <p class="loader-centro"><svg class="anel-carga" viewBox="0 0 100 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="anel-cor" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="190"><stop offset="0" stop-color="#FC4D17"/><stop offset=".2" stop-color="#EEBE55"/><stop offset=".4" stop-color="#FEB3D2"/><stop offset=".6" stop-color="#9BA8EF"/><stop offset=".8" stop-color="#CBEE2F"/><stop offset="1" stop-color="#FF6533"/></linearGradient></defs><rect x="3" y="3" width="94" height="184" rx="47" pathLength="100" fill="none" stroke="url(#anel-cor)" stroke-width="10" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="37" r="27" fill="#FF6533"/><circle cx="50" cy="63" r="27" fill="#9BA8EF"/><path d="M26.34 50A27 27 0 0 1 73.66 50A27 27 0 0 1 26.34 50Z" fill="#D33916"/><circle cx="50" cy="50" r="10.5" fill="#F4E7DC"/><g class="pupila-loader"><circle cx="50" cy="50" r="4.6" fill="#26030A"/></g></svg></p>
@@ -36,30 +37,43 @@
   var V=["#FF6533","#9BA8EF","#F7BB39","#D1D7F2","#FEB3D2","#FF6533","#CBEE2F"];f+='<div class="lc" style="--d:'+d+'s;--d2:'+(-(r+k)*.6).toFixed(1)+'s;--sd:'+sd.toFixed(2)+'s;--c2:'+V[(r+2*k)%V.length]+'"><i></i>'+(par?'<i></i>':'')+'</div>';}
   g.innerHTML=f;g.style.gridTemplateColumns="repeat("+cols+","+c+"px)";g.style.gridAutoRows=c+"px";document.getElementById("loader-status").textContent="Loading portfolio";})();</script>
     <a class="pular" href="#conteudo">Skip to content</a>
+    <div class="tcc-shell">
+    <aside class="tcc-lateral" aria-label="Projetos de pesquisa">
+      <div class="tcc-modulo">
+        <a class="tcc-voltar" href="index.html#work">← BACK</a>
+        <svg class="tcc-olho" role="img" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="81.2" viewBox="0 0 56 81.2" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<g id="Eye Icon" clip-path="url(#clip0_0_27)">
+<path id="Vector" d="M28 26.0219C38.688 26.0219 47.9769 31.9242 52.6951 40.5992C54.8032 36.7231 56 32.2936 56 27.5891C56 12.3518 43.4642 0 28 0C12.5358 0 0 12.3518 0 27.5891C0 32.2936 1.1968 36.7231 3.30491 40.5992C8.02308 31.9242 17.312 26.0219 28 26.0219Z" fill="#FF6533"/>
+<path id="Vector_2" d="M28 55.178C17.312 55.178 8.02308 49.2757 3.30491 40.5991C1.1968 44.4753 0 48.9047 0 53.6108C0 68.8481 12.5358 81.1999 28 81.1999C43.4642 81.1999 56 68.8481 56 53.6108C56 48.9047 54.8032 44.4753 52.6951 40.5991C47.9769 49.2757 38.688 55.178 28 55.178Z" fill="#9BA8EF"/>
+<path id="Vector_3" d="M28.0003 55.178C38.6883 55.178 47.9772 49.2757 52.6953 40.5992C47.9772 31.9242 38.6883 26.0218 28.0003 26.0218C17.3122 26.0218 8.02334 31.9242 3.30518 40.5992C8.02334 49.2757 17.3122 55.178 28.0003 55.178Z" fill="#FF9173"/>
+<path id="Vector_4" d="M27.9997 50.2881C33.4304 50.2881 37.8329 45.9502 37.8329 40.5992C37.8329 35.2482 33.4304 30.9104 27.9997 30.9104C22.569 30.9104 18.1665 35.2482 18.1665 40.5992C18.1665 45.9502 22.569 50.2881 27.9997 50.2881Z" fill="#F9F2ED"/><path id="Vector_5" d="M28.0001 45.2435C30.6033 45.2435 32.7135 43.1642 32.7135 40.5992C32.7135 38.0343 30.6033 35.955 28.0001 35.955C25.3969 35.955 23.2866 38.0343 23.2866 40.5992C23.2866 43.1642 25.3969 45.2435 28.0001 45.2435Z" fill="#4C0610"/>
+</g>
+<defs>
+<clipPath id="clip0_0_27">
+<rect width="56" height="81.2" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+        <ul class="tcc-lista">
+          <li class="tcc-item" style="top:196px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo">Master’s Research Proposal</span></li>
+          <li class="tcc-item" style="top:296px" aria-current="page"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo">Undergrad Thesis: Color First</span></li>
+          <li class="tcc-item" style="top:396px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo">Territories Connected by Sisterhood</span></li>
+          <li class="tcc-item" style="top:496px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><a href="sensa.html" style="color:inherit">Sensa!</a></span></li>
+          <li class="tcc-item" style="top:596px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo">Rudauana</span></li>
+        </ul>
+      </div>
+    </aside>
 
-  <header class="topo">
-    <nav class="nav" aria-label="Main">
-      <a href="index.html" class="logo" aria-label="Adrieli Both de Oliveira, home">adrieli<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="37" r="27" fill="#FF6533"/><circle cx="50" cy="63" r="27" fill="#9BA8EF"/><path d="M26.34 50A27 27 0 0 1 73.66 50A27 27 0 0 1 26.34 50Z" fill="#D33916"/><circle cx="50" cy="50" r="10.5" fill="#F4E7DC"/><circle cx="50" cy="50" r="4.6" fill="#26030A"/></svg></a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a href="index.html#work">work</a></li>
-        <li><a href="index.html#method">method</a></li>
-        <li><a href="research.html">research</a></li>
-        <li><a href="index.html#about">about</a></li>
-        <li><a href="index.html#contact" class="btn btn-limao btn-nav">get in touch ↗</a></li>
-      </ul>
-    </nav>
-  </header>
+    <main id="conteudo" class="tcc-galeria">
+      <nav class="tcc-barra" aria-label="Página">
+        <a class="tcc-barra-info" href="index.html#info">Info</a>
+        <a class="tcc-barra-contato" href="index.html#contact">Contact</a>
+        <button type="button" class="tcc-barra-percepcao" id="tcc-percepcao" aria-controls="sim-painel" aria-expanded="false"><img src="assets/prototipo/olho-aba.svg" alt="">Color Perception</button>
+        <button type="button" class="tcc-barra-tema" aria-label="Dark / light"><span class="tcc-tema-bola"><img src="assets/prototipo/sol.svg" alt=""></span></button>
+      </nav>
 
-  <main id="conteudo">
-    <section class="case-hero" style="--acento: var(--laranja); --acento2: var(--rosa);">
-      <div class="hero-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-      <div class="case-miolo">
-        
-        <a class="voltar" href="index.html#work">← all work</a>
-        <p class="case-num"><span>01</span>undergraduate thesis · 2024</p>
-        <h1>Color <em>first</em>.</h1>
-        <p class="case-lead">I rebuilt the brand of the Publicity and Advertising course at UFSM. <strong>Color accessibility was the founding criterion:</strong> every later decision had to pass it.</p>
+      <section class="caixa-info" aria-labelledby="titulo-caso">
+        <h1 id="titulo-caso">Color <em>first</em>.</h1>
         <p class="titulo-formal">“Analysis, (Re)Branding, and (Re)Positioning of the Publicity and Advertising Course Brand at UFSM Following the Basic Parameters of Color Blindness Accessibility”</p>
         <dl class="case-meta">
           <div><dt>Role</dt><dd>Creative Director and Art Director</dd></div>
@@ -67,40 +81,39 @@
           <div><dt>Scope</dt><dd>Analysis, rebrand, repositioning, full brand manual</dd></div>
           <div><dt>Launch</dt><dd>Mix PP, 2026</dd></div>
         </dl>
-      </div>
-    </section>
+      </section>
     <!-- 01 DIAGNOSIS -->
-    <section class="capitulo">
+    <section class="capitulo caixa caixa-diagnostico">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-laranja">01</span>
           <h2>Diagnosis</h2>
-          <p>Study the brand as it was, and the people who read it.</p>
+          <p>Measure how the old brand was perceived, and how the course treated accessibility, before designing the new one.</p>
         </header>
         <div class="cap-corpo">
-          <p>Before drawing anything, I looked at the course brand as it was and asked the people who read it. The first stage was an online form, open from June to September 2024 and answered by 47 people linked to the course. The second stage put six mark options to 20 students in a single day, and they scored each one.</p>
+          <p>In the Think phase of the TXM Branding method, I ran a quantitative Brand Perception and Accessibility Survey before any design work. Stage 1 was an online form, open from June to September 2024 and answered by 47 people linked to the course. In Stage 2, 20 students scored six brand options on a five-point scale in a single day.</p>
           <div class="pder">
-            <div class="pder-item"><span class="pder-tag tag-p"><i></i>Problem</span><p>Respondents described the old mark as soft, welcoming, discreet and traditional. 83.3% said its colors were not accessible, and 96.7% did not believe its applications followed basic accessibility parameters.</p></div>
-            <div class="pder-item"><span class="pder-tag tag-d"><i></i>Decision</span><p>Measure before designing. The survey would set the brief.</p></div>
-            <div class="pder-item"><span class="pder-tag tag-e"><i></i>Evidence</span><p>Stage 1: n=47. An online form (Google Forms), June to September 2024, answered by people linked to the course, some reached in person. Every respondent reported no disability, so the accessibility checks rest on simulators and WCAG ratios, not on testing with people who have color vision deficiency.<br>Stage 2: n=20. Students voted on six mark options in a single day.</p></div>
-            <div class="pder-item"><span class="pder-tag tag-r"><i></i>Result</span><p>Values and brand disagreed. Respondents linked the course to creativity and dynamism, and the mark to tradition, and 73.3% did not feel represented by it. The brief became a bolder palette, built to pass accessibility checks.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-p"><i></i>Problem</span><p>The old brand and the course's own practice both fell short on accessibility. Respondents described the brand as soft, welcoming, discreet and traditional. Among the 30 respondents linked to the course, 83.3% said its colors were not accessible, and 96.7% did not believe its applications followed basic accessibility parameters. On the course itself, 26.7% said they were familiar with inclusive advertising and 63.3% said "a little". When asked whether the course shows concern with accessibility, many answered "yes" or "maybe", and a smaller group answered "no". I read the "no" answers as a perception that accessibility is not a clear priority in the curriculum or in the course's practice.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-d"><i></i>Decision</span><p>Measure first, then design. The survey results set the brief, and I fixed the accessibility criteria before drawing any option. Because respondents saw no clear accessibility practice in the course, the brand manual became the place to state one, with accessibility rules for every future piece.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-e"><i></i>Data Evidence</span><p>Stage 1: n=47, online form (Google Forms), June to September 2024, answered by people linked to the course, with in-person outreach. The accessibility percentages use the 30 respondents directly linked to the course as their base. Stage 2: n=20, six brand options scored in a single day. All 47 respondents reported no disability, so the accessibility checks rest on simulators and WCAG contrast ratios. No participant with color vision deficiency took part in testing.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-r"><i></i>Result</span><p>Respondents associated the course with creativity and dynamism, and the brand with tradition. 73.3% did not feel represented by it. The thesis concluded that the course should reassess its approach and integrate accessibility more firmly into its pedagogical proposal. 96.7% supported a manual that would keep basic accessibility parameters in the brand's use. The brief became a bolder palette that had to pass contrast and simulation checks.</p></div>
           </div>
           <div class="rng-grade" role="group" aria-label="Survey results, stage 1, n=47">
             <figure class="rng">
               <div class="rng-escala"><span>0%</span><span>100%</span></div>
-              <div class="rng-barra" style="--v:96.7%;--g1:#F47A27;--g2:#F8D634;--g3:#F8D634;--g4:#F4E7DC" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
+              <div class="rng-barra" style="--v:96.7%;--g1:#BCF36C;--g2:#BCF36C;--g3:#BCF36C;--g4:#26030A" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
               <p class="rng-num">96.7<small>%</small></p>
               <figcaption>Do not believe its applications follow basic accessibility parameters.</figcaption>
             </figure>
             <figure class="rng">
               <div class="rng-escala"><span>0%</span><span>100%</span></div>
-              <div class="rng-barra" style="--v:83.3%;--g1:#F8D634;--g2:#BCF36C;--g3:#BCF36C;--g4:#F4E7DC" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
+              <div class="rng-barra" style="--v:83.3%;--g1:#870842;--g2:#FEB3D2;--g3:#FEB3D2;--g4:#26030A" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
               <p class="rng-num">83.3<small>%</small></p>
               <figcaption>Say its colors are not accessible.</figcaption>
             </figure>
             <figure class="rng">
               <div class="rng-escala"><span>0%</span><span>100%</span></div>
-              <div class="rng-barra" style="--v:73.3%;--g1:#5C239E;--g2:#9B7FD6;--g3:#9B7FD6;--g4:#F4E7DC" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
+              <div class="rng-barra" style="--v:73.3%;--g1:#183900;--g2:#BCF36C;--g3:#BCF36C;--g4:#26030A" aria-hidden="true"><i class="rng-a"></i><i class="rng-b"></i><span class="rng-marca"></span></div>
               <p class="rng-num">73.3<small>%</small></p>
               <figcaption>Do not feel represented by the mark.</figcaption>
             </figure>
@@ -113,8 +126,7 @@
             <div class="amostra-texto">
               <p class="amostra-rotulo">47 respondents</p>
               <p class="amostra-destaque">30 eligible</p>
-              <p>Thirty of the 47 respondents were directly linked to the course, so their answers came from the community the brand was built for. The survey ran online from June to September 2024, with in-person outreach to reach more people.</p>
-              <p>Every respondent reported having no disability. That is why the accessibility checks rest on simulators and contrast ratios, and why the next stage must include people with color vision deficiency.</p>
+              <p>Thirty of the 47 respondents were directly linked to the course, so their answers reflect the community the brand serves. The survey ran online, with in-person outreach to reach more people. I want to include individuals with color vision deficiency as participants in the next stage of this work. 30 of 47 respondents are eligible for consideration (filled dots). The other 17 (hollow dots) are not.</p>
             </div>
           </div>
           <p class="nota">Stage 1, n=47, online, June to September 2024. Respondents with no disability.</p>
@@ -123,7 +135,7 @@
     </section>
 
     <!-- METHOD -->
-    <section class="capitulo" aria-labelledby="metodo-titulo">
+    <section class="capitulo caixa" aria-labelledby="metodo-titulo">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <h2 id="metodo-titulo">Method</h2>
@@ -143,7 +155,7 @@
     </section>
 
     <!-- 02 PALETTE FIRST -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-roxo">02</span>
@@ -172,7 +184,7 @@
     </section>
 
     <!-- 03 PIECE VS SIMULATIONS -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-limao">03</span>
@@ -298,7 +310,7 @@
     </section>
 
     <!-- 04 SYSTEM AND MANUAL -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-azul">04</span>
@@ -312,7 +324,7 @@
     </section>
 
     <!-- 05 PEOPLE AT THE CENTER -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-rosa">05</span>
@@ -328,7 +340,7 @@
     </section>
 
     <!-- 06 LAUNCH -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-amarelo">06</span>
@@ -388,7 +400,7 @@
     </section>
 
     <!-- 07 NEXT -->
-    <section class="capitulo">
+    <section class="capitulo caixa">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-tinta">07</span>
@@ -403,13 +415,21 @@
     </section>
 
     <a class="proximo" href="sensa.html"><div><span>next project</span><br><strong>Sensa<em>!</em></strong></div><i aria-hidden="true">→</i></a>
-  </main>
+    </main>
+  </div>
 
   <footer class="rodape-simples">
     <p>© <span class="ano"></span> Adrieli Both de Oliveira</p>
     <a href="#conteudo">back to top ↑</a>
   </footer>
-
+  <script>
+  (function(){
+    var pct=document.getElementById('tcc-percepcao');
+    if(pct) pct.addEventListener('click',function(){var b=document.querySelector('.sim-botao'); if(b) b.click();});
+    var tema=document.querySelector('.tcc-barra-tema');
+    if(tema) tema.addEventListener('click',function(){var e=document.documentElement; var escuro=e.dataset.tema!=='escuro'; e.dataset.tema=escuro?'escuro':'claro'; try{localStorage.setItem('tema',e.dataset.tema)}catch(x){}});
+  })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>

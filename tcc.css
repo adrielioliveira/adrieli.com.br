@@ -1,0 +1,159 @@
+/* Layout da página TCC (Figma 71:101): barra lateral fixa + galeria que rola */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-VF.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+body.tcc-novo { background: #f1f1f1; }
+.tcc-novo .topo, .tcc-novo .sim-botao { display: none; }
+
+.tcc-shell {
+  display: grid;
+  grid-template-columns: 640px 1280px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* Módulo de projetos: não rola com a página */
+.tcc-lateral { position: sticky; top: 0; height: 100vh; min-height: 935px; }
+.tcc-modulo { position: relative; width: 640px; height: 935px; margin-top: 0; background: #fff; border-radius: 20px; box-sizing: border-box; }
+.tcc-voltar {
+  position: absolute; left: 486px; top: 16px; width: 141px; height: 43px;
+  display: grid; place-items: center; border-radius: 10000px; background: #ff6533;
+  color: #10121b; font: 400 24.6px/30px "Urbanist", sans-serif; text-decoration: none;
+}
+.tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
+.tcc-lista { list-style: none; margin: 0; padding: 0; }
+.tcc-item { position: absolute; left: 53px; width: 587px; height: 100px; }
+.tcc-pilula { position: absolute; inset: 0; background: #d9d9d9; border-radius: 100px 0 0 100px; }
+.tcc-item[aria-current="page"] .tcc-pilula { background: #cbee2f; }
+.tcc-ano { position: absolute; left: 38px; top: 36px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
+.tcc-linha { position: absolute; left: 113px; top: 20px; height: 60px; border-left: 1px solid #000; }
+.tcc-titulo { position: absolute; left: 133px; top: 29px; font: 400 34px/43px "Space Grotesk", sans-serif; color: #000; white-space: nowrap; }
+
+/* Galeria: 1280px, 15px de margem à esquerda e à direita */
+.tcc-galeria { width: 1280px; box-sizing: border-box; padding: 16px 15px 0; }
+.tcc-barra { position: relative; width: 1250px; height: 40px; margin-bottom: 8px; background: #fff; border-radius: 20px; }
+.tcc-barra a, .tcc-barra button {
+  position: absolute; top: 7px; height: 27px; display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 999px; padding: 0; cursor: pointer; text-decoration: none;
+  font: 400 18px/22px "Urbanist", sans-serif;
+}
+.tcc-barra-info { left: 8px; width: 68px; background: #183900; color: #cbee2f; }
+.tcc-barra-contato { left: 82px; width: 100px; background: #cbee2f; color: #183900; }
+.tcc-barra-percepcao { left: 999px; width: 182px; padding-left: 41.67px; justify-content: flex-start; background: #cbee2f; color: #183900; font-weight: 500; }
+.tcc-barra-percepcao img { position: absolute; left: 11px; top: 6px; width: 24.67px; height: 14.8px; }
+.tcc-barra-tema { left: 1188px; width: 54px; background: #183900; }
+.tcc-tema-bola { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 999px; background: #cbee2f; }
+.tcc-tema-bola img { width: 16.2px; height: 16.2px; }
+:root[data-tema="escuro"] .tcc-tema-bola { right: auto; left: 0; }
+
+/* Caixa de informações do caso */
+.caixa-info { position: relative; width: 1250px; height: 405px; box-sizing: border-box; background: #fff; border-radius: 20px; }
+.caixa-info h1 { position: absolute; left: 38px; top: 36px; width: 544px; margin: 0; font: 700 74px/81px "Space Mono", monospace; color: #10121b; letter-spacing: 0; }
+.caixa-info h1 em { font-style: normal; }
+.caixa-info .titulo-formal { position: absolute; left: 38px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 34px/41px "Space Mono", monospace; font-style: normal; color: #000; }
+.caixa-info .case-meta { position: absolute; left: 869px; top: 22px; width: 323px; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
+.caixa-info .case-meta > div { display: flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; background: #cbee2f; border-radius: 200px; width: 323px; }
+.caixa-info .case-meta > div:nth-child(n+2) { width: 255px; justify-content: center; text-align: center; }
+.caixa-info .case-meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.caixa-info .case-meta dd { margin: 0; font: 400 20px/1.2 "Space Grotesk", sans-serif; color: #10121b; }
+
+/* Caixa de lead (texto de apresentação, mantido) */
+.caixa-info .case-lead { position: absolute; left: 38px; top: 290px; width: 750px; margin: 0; max-width: none; font: 400 22px/30px "Urbanist", sans-serif; color: #870842; }
+.caixa-info .case-lead strong { font-weight: 700; }
+
+/* Caixas das seções (mesmo estilo de cartão do Figma) */
+.tcc-novo .capitulo.caixa {
+  width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; padding: 36px 28px;
+  background: #fff; border: 0; border-radius: 20px;
+}
+.tcc-novo .capitulo .cap-grid { display: block; max-width: none; }
+.tcc-novo .capitulo.caixa.caixa-diagnostico { margin-top: 8px; }
+.tcc-novo .cap-cabeca { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; position: static; }
+.tcc-novo .cap-cabeca h2 { font: 700 48px/71px "Space Mono", monospace; color: #26030a; margin: 0; }
+.tcc-novo .cap-cabeca p { grid-column: 1 / -1; margin: 0; }
+.tcc-novo .caixa-diagnostico .cap-num { width: 51px; height: 51px; background: #bcf36c !important; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
+.tcc-novo .caixa-diagnostico .cap-cabeca p { font: 600 30px/36px "Urbanist", sans-serif; color: #26030a; margin-top: 8px; }
+.tcc-novo .caixa-diagnostico .cap-corpo > p { font: 400 20px/24px "Urbanist", sans-serif; color: #26030a; max-width: 1188px; margin-top: 24px; }
+
+/* Diagnóstico: porcentagens em três colunas */
+.tcc-novo .rng-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 41px; margin-top: 46px; }
+.tcc-novo .rng-num { font: 700 80px/96px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .rng-escala span { font: 400 12.67px/15px "Urbanist", sans-serif; color: #26030a; }
+.tcc-novo .rng figcaption { font: 400 16px/19px "Urbanist", sans-serif; color: #26030a; }
+
+/* Pontos (47 respondentes): 30 preenchidos, 17 vazados, em 10 colunas */
+.tcc-novo .grade-pontos-wrap { display: grid; grid-template-columns: 575px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 46px; }
+.tcc-novo .pontos-lista { display: grid; grid-template-columns: repeat(10, 48.84px); gap: 9.5px 9.6px; list-style: none; margin: 0; padding: 0; }
+.tcc-novo .pt { width: 48.84px; height: 48.84px; border-radius: 50%; border: 1px solid #183900; background: transparent; }
+.tcc-novo .pt.on { background: #183900; }
+.tcc-novo .amostra-rotulo { font: 400 18px/22px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .amostra-destaque { font: 700 80px/96px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .amostra-texto p:not(.amostra-rotulo):not(.amostra-destaque) { font: 400 20px/26px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+
+/* Cartões do diagnóstico: Problem, Decision, Data Evidence, Result */
+.tcc-novo .pder { display: grid; grid-template-columns: repeat(4, 292.5px); gap: 8px; margin-top: 46px; }
+.tcc-novo .pder-item {
+  --cartao: #cbee2f; --tx: #183900;
+  height: 435px; box-sizing: border-box; padding: 18px 23px; border: 0; border-radius: 0 60px;
+  background: var(--cartao); color: var(--tx);
+}
+.tcc-novo .pder-item:nth-child(2) { --cartao: #183900; --tx: #cbee2f; }
+.tcc-novo .pder-item:nth-child(3) { --cartao: #870842; --tx: #feb3d2; }
+.tcc-novo .pder-item:nth-child(4) { --cartao: #feb3d2; --tx: #870842; }
+.tcc-novo .pder-tag { background: none !important; color: inherit; padding: 0; font: 600 18.33px/22px "Urbanist", sans-serif; text-transform: uppercase; }
+.tcc-novo .pder-tag i { display: none; }
+.tcc-novo .pder-item p { margin: 30px 0 0; font: 400 14.07px/20px "Urbanist", sans-serif; color: inherit; }
+
+/* Rodapé dentro da galeria */
+.tcc-novo .rodape-simples { width: 1250px; box-sizing: border-box; margin: 16px 0 0; background: #fff; border-radius: 20px; }
+
+/* Escuro: cartões escuros, texto claro */
+:root[data-tema="escuro"] body.tcc-novo { background: #26030a; }
+:root[data-tema="escuro"] .tcc-modulo, :root[data-tema="escuro"] .tcc-barra, :root[data-tema="escuro"] .caixa-info,
+:root[data-tema="escuro"] .caixa-lead, :root[data-tema="escuro"] .tcc-novo .capitulo.caixa, :root[data-tema="escuro"] .tcc-novo .rodape-simples { background: #5e012e; }
+:root[data-tema="escuro"] .caixa-info h1, :root[data-tema="escuro"] .caixa-info .titulo-formal, :root[data-tema="escuro"] .caixa-info .case-meta dd,
+:root[data-tema="escuro"] .tcc-novo .cap-cabeca h2, :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-cabeca p,
+:root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-corpo > p, :root[data-tema="escuro"] .tcc-novo .rng-num,
+:root[data-tema="escuro"] .tcc-novo .amostra-destaque, :root[data-tema="escuro"] .tcc-novo .amostra-rotulo { color: #fff; }
+:root[data-tema="escuro"] .caixa-info .case-meta dd { color: #10121b; }
+:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #fff; color: #fff; }
+:root[data-tema="escuro"] .tcc-pilula { background: #870842; }
+
+/* Celular e telas menores que a galeria */
+@media (max-width: 1919px) {
+  .caixa-info .case-lead { position: static; width: auto; }
+  .tcc-shell { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
+  .tcc-lateral { position: static; height: auto; min-height: 0; }
+  .tcc-modulo { width: 100%; height: auto; padding: 16px; display: grid; gap: 12px; }
+  .tcc-voltar { position: static; justify-self: end; }
+  .tcc-olho { position: static; }
+  .tcc-item { position: relative; left: 0; top: auto !important; width: auto; height: 128px; }
+  .tcc-ano { left: 16px; top: 36px; }
+  .tcc-linha { left: 80px; top: 16px; height: 68px; }
+  .tcc-titulo { left: 100px; right: 16px; top: 20px; white-space: normal; font-size: 26px; line-height: 30px; }
+  .tcc-galeria { width: 100%; padding: 8px 0 0; }
+  .tcc-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: auto; padding: 6px; box-sizing: border-box; }
+  .tcc-barra a, .tcc-barra button { position: relative; top: auto; left: auto !important; }
+  .tcc-barra, .caixa-info, .tcc-novo .capitulo.caixa, .tcc-novo .rodape-simples { width: 100%; }
+  .caixa-info { height: auto; padding: 24px; display: grid; gap: 16px; }
+  .caixa-info h1, .caixa-info .titulo-formal, .caixa-info .case-meta { position: static; width: auto; }
+  .tcc-novo .rng-grade, .tcc-novo .grade-pontos-wrap, .tcc-novo .pder { grid-template-columns: minmax(0, 1fr); }
+  .tcc-novo .pder-item { height: auto; min-height: 260px; }
+  .tcc-novo .pontos-lista { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .tcc-novo .pt { width: auto; height: auto; aspect-ratio: 1; }
+}
+
+/* ajustes de encaixe */
+.tcc-galeria { background: transparent; }
+.tcc-lateral { z-index: 2; }
+.tcc-barra .tcc-barra-percepcao { padding-left: 41.67px; justify-content: flex-start; }
+.tcc-barra .tcc-barra-tema { padding: 0; }
+.tcc-novo .pder-tag { border: 0; }
+.tcc-novo .tema { display: none; }
+.tcc-titulo a { color: inherit; text-decoration: none; }
