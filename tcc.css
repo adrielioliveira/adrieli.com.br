@@ -117,7 +117,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-novo .pder-item p { margin: 30px 0 0; font: 400 14.07px/20px "Urbanist", sans-serif; color: inherit; }
 
 /* Rodapé dentro da galeria */
-.tcc-novo .rodape-simples { width: 1250px; box-sizing: border-box; margin: 16px 0 0; background: #fff; border-radius: 20px; }
+.tcc-novo .rodape-simples { width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: #fff; border-radius: 20px; }
 
 /* Desktop: canvas de 1920px. A barra lateral é fixa (não rola); a galeria rola.
    Em telas menores o canvas é reduzido com zoom (--z), sem rolagem lateral. */
@@ -140,7 +140,6 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   }
   .tcc-galeria { width: 1280px; }
   .tcc-modulo { height: 100%; }
-  .tcc-novo .rodape-simples { zoom: var(--z, 1); margin-left: 655px; }
 }
 
 /* Escuro: cartões escuros, texto claro */
