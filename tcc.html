@@ -426,6 +426,19 @@
   (function(){
     var pct=document.getElementById('tcc-percepcao');
     if(pct) pct.addEventListener('click',function(){var b=document.querySelector('.sim-botao'); if(b) b.click();});
+    function zoomCanvas(){ var z=Math.min(1, window.innerWidth/1920); document.documentElement.style.setProperty('--z', z); }
+    zoomCanvas(); window.addEventListener('resize', zoomCanvas);
+    function corteDasPilulas(){
+      document.querySelectorAll('.caixa-info .case-meta > div').forEach(function(p){
+        var dd=p.querySelector('dd'); if(!dd) return;
+        var disponivel=p.clientWidth-42;
+        var corte=Math.min(0, disponivel-dd.scrollWidth);
+        p.style.setProperty('--corte', corte+'px');
+        p.style.setProperty('--dur', Math.max(1.2, Math.abs(corte)/90)+'s');
+      });
+    }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(corteDasPilulas); else corteDasPilulas();
+    window.addEventListener('resize', corteDasPilulas);
     var tema=document.querySelector('.tcc-barra-tema');
     if(tema) tema.addEventListener('click',function(){var e=document.documentElement; var escuro=e.dataset.tema!=='escuro'; e.dataset.tema=escuro?'escuro':'claro'; try{localStorage.setItem('tema',e.dataset.tema)}catch(x){}});
   })();
