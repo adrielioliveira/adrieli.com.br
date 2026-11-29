@@ -139,6 +139,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
     z-index: 2;
   }
   .tcc-galeria { width: 1280px; }
+  .tcc-modulo { height: 100%; }
+  .tcc-novo .rodape-simples { zoom: var(--z, 1); margin-left: 655px; }
 }
 
 /* Escuro: cartões escuros, texto claro */
