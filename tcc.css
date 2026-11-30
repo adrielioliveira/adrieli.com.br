@@ -577,3 +577,9 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-novo .galeria .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: #5e012e; }
   .tcc-novo .galeria:focus-visible { outline: none; }
 }
+
+/* Galerias de apresentação (fatias): o mesmo mosaico do Launch, com cada fatia na proporção natural */
+.tcc-novo .galeria--apresentacao .g-item .slot-img { height: auto; aspect-ratio: auto; background: none; }
+.tcc-novo .galeria--apresentacao .g-item img { position: static; inset: auto; display: block; width: 100%; height: auto; object-fit: initial; }
+.tcc-novo .galeria--apresentacao .g-item a { display: block; }
+.tcc-novo .galeria--apresentacao .g-item a:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
