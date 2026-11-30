@@ -11,6 +11,7 @@
   function zoomCanvas() {
     var z = document.documentElement.clientWidth / 1920;
     document.documentElement.style.setProperty('--z', z);
+    document.documentElement.style.setProperty('--ms', Math.min(1, (innerHeight / z) / 1065));
   }
   zoomCanvas();
   window.addEventListener('resize', zoomCanvas);
