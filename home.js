@@ -48,7 +48,7 @@ topButton?.addEventListener("click", () => {
 });
 
 /* Tela de carregamento: fica na tela até o site carregar por completo (página, imagens e fontes).
-   Fica no mínimo 8 s e sai só depois disso. Aparece em toda visita. */
+   Fica no mínimo 5 s e sai só depois disso. Aparece em toda visita. */
 (function () {
   const raiz = document.documentElement;
   const loader = document.getElementById("loader");
@@ -67,7 +67,7 @@ topButton?.addEventListener("click", () => {
     img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
   })));
   const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
-  const minimo = new Promise((ok) => setTimeout(ok, 8000));
+  const minimo = new Promise((ok) => setTimeout(ok, 5000));
   Promise.all([paginaCarregada, imagens, fontes, minimo]).then(sair);
 })();
 
