@@ -561,3 +561,18 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-paleta .pp-sims button { color: #fff; background: transparent; border: 1.5px solid #fff; }
 .tcc-paleta .pp-sims button[aria-pressed="true"] { background: #fff; color: #5e012e; border-color: #fff; }
 .tcc-paleta .pp-legenda { max-width: none; width: 100%; }
+
+/* Galeria do Launch (desktop): mosaico de três colunas, ocupando a largura toda da caixa */
+@media (min-width: 1100px) {
+  .tcc-novo .galeria { display: block; column-count: 3; column-gap: 16px; overflow: visible; scroll-snap-type: none; padding: 0; margin-top: 16px; }
+  .tcc-novo .galeria > .g-row { display: contents; }
+  .tcc-novo .galeria .g-item { flex: none; display: block; width: auto; break-inside: avoid; margin: 0 0 16px; }
+  .tcc-novo .galeria .g-item .slot-img { height: 340px; }
+  .tcc-novo .galeria .g-cert .slot-img { height: 420px; }
+  .tcc-novo .galeria .g-marca .slot-img { height: 300px; }
+  .tcc-novo .galeria .g-par:nth-child(even) .slot-img { height: 380px; }
+  .tcc-novo .galeria .g-citacao { background: #feb3d2; color: #5e012e; border-radius: 20px; padding: 28px 24px; margin-bottom: 16px; }
+  .tcc-novo .galeria .g-citacao .citacao { font: 700 24px/30px "Urbanist", sans-serif; margin: 0 0 14px; color: #5e012e; }
+  .tcc-novo .galeria .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: #5e012e; }
+  .tcc-novo .galeria:focus-visible { outline: none; }
+}
