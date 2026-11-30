@@ -224,3 +224,26 @@ body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
 :root[data-tema="escuro"] body.tcc-sistema .case-num span,
 :root[data-tema="escuro"] body.tcc-sistema .variavel:not(.bg-roxo) .caso-caixa-botao,
 :root[data-tema="escuro"] body.tcc-sistema .premios li { color: #26030a; }
+
+/* Diagnóstico (páginas de caso): cada cartão abre no próprio lugar, como o Objective do TCC */
+body.tcc-sistema .pder { align-items: start; }
+body.tcc-sistema .pder-item { min-height: 0; }
+body.tcc-sistema .pder-item:not(.aberto) { padding-bottom: 0; background: none; }
+body.tcc-sistema .pder-item:not(.aberto) .pder-cabeca { border-radius: 30px; }
+body.tcc-sistema .pder-cabeca {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; border: 0; cursor: pointer; text-align: left;
+}
+body.tcc-sistema .pder-cabeca:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+body.tcc-sistema .pder-cabeca .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
+body.tcc-sistema .pder-texto-dentro p { opacity: 0; transition: opacity 240ms ease; }
+body.tcc-sistema .pder-item.aberto .pder-texto-dentro p { opacity: 1; }
+body.tcc-sistema .pder-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
+body.tcc-sistema .pder-texto-dentro { overflow: hidden; min-height: 0; }
+body.tcc-sistema .pder-item.aberto .pder-texto { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { body.tcc-sistema .pder-texto { transition: none; } }
+
+/* Cartões das variáveis: o texto aparece aos poucos ao abrir, como o Objective */
+body.tcc-sistema .caso-caixa-texto p { opacity: 0; transition: opacity 240ms ease; }
+body.tcc-sistema .variavel.aberto .caso-caixa-texto p { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto p { transition: none; } }

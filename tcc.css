@@ -57,9 +57,9 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
 /* Caixa de informações do caso */
 .caixa-info { position: relative; width: 1250px; height: 405px; box-sizing: border-box; background: #fff; border-radius: 20px; }
-.caixa-info h1 { position: absolute; left: 38px; top: 36px; width: 544px; margin: 0; font: 700 64px/77px "Space Mono", monospace; color: #10121b; letter-spacing: 0; }
+.caixa-info h1 { position: absolute; left: 18px; top: 36px; width: 544px; margin: 0; font: 700 64px/77px "Space Mono", monospace; color: #10121b; letter-spacing: 0; }
 .caixa-info h1 em { font-style: normal; }
-.caixa-info .titulo-formal { position: absolute; left: 38px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; font-style: normal; color: #000; }
+.caixa-info .titulo-formal { position: absolute; left: 18px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; font-style: normal; color: #000; }
 .caixa-info .case-meta { position: absolute; left: 869px; top: 22px; width: 323px; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
 .caixa-info .case-meta > div { display: flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; background: #cbee2f; border-radius: 200px; width: 323px; }
 .caixa-info .case-meta > div:nth-child(n+2) { width: 255px; justify-content: center; text-align: center; }
@@ -300,17 +300,17 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-modulo { height: 1065px; border-radius: 0; }
 
   /* Caixa de informação (71:107): 1250 x 405 */
-  .caixa-info h1 { position: absolute; left: 38px; top: 36px; margin: 0; font: 700 60px/68px "Space Mono", monospace; color: #10121b; white-space: nowrap; }
-  .caixa-info .titulo-formal { position: absolute; left: 38px; top: 149px; width: 841px; height: 151px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #000; }
+  .caixa-info h1 { position: absolute; left: 18px; top: 36px; margin: 0; font: 700 60px/68px "Space Mono", monospace; color: #10121b; white-space: nowrap; }
+  .caixa-info .titulo-formal { position: absolute; left: 18px; top: 149px; width: 841px; height: 151px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #000; }
   .ci-pilula { position: absolute; margin: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; background: #cbee2f; color: #10121b; font-family: "Space Grotesk", sans-serif; }
-  .ci-1 { left: 949.88px; top: 16px; width: 284.16px; height: 48.39px; border-radius: 175.95px; padding-left: 18.47px; font-size: 21.11px; }
-  .ci-2 { left: 985.08px; top: 70.55px; width: 249.33px; height: 42.45px; border-radius: 154.38px; padding-left: 16.21px; font-size: 18.53px; }
+  .ci-1 { left: 947.88px; top: 18px; width: 284.16px; height: 48.39px; border-radius: 175.95px; padding-left: 18.47px; font-size: 21.11px; }
+  .ci-2 { left: 983.08px; top: 70.55px; width: 249.33px; height: 42.45px; border-radius: 154.38px; padding-left: 16.21px; font-size: 18.53px; }
   .ci-laranjas { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-  .ci-laranjas li { position: absolute; top: 337px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #10121b; font: 400 19.2px/1 "Space Grotesk", sans-serif; white-space: nowrap; }
-  .ci-laranjas li:nth-child(1) { left: 38px; width: 204px; }
-  .ci-laranjas li:nth-child(2) { left: 252px; width: 104px; }
-  .ci-laranjas li:nth-child(3) { left: 366px; width: 270.4px; }
-  .ci-laranjas li:nth-child(4) { left: 646px; width: 249px; }
+  .ci-laranjas li { position: absolute; top: 343px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #10121b; font: 400 19.2px/1 "Space Grotesk", sans-serif; white-space: nowrap; }
+  .ci-laranjas li:nth-child(1) { left: 18px; width: 204px; }
+  .ci-laranjas li:nth-child(2) { left: 232px; width: 104px; }
+  .ci-laranjas li:nth-child(3) { left: 346px; width: 270.4px; }
+  .ci-laranjas li:nth-child(4) { left: 626px; width: 249px; }
 
   /* Contexto (98:2490): setas do Figma */
   .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
@@ -334,7 +334,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .caixa-diagnostico .pder-item > p { position: absolute; left: 22px; top: 57px; z-index: 1; width: 247.25px; height: 361px; margin: 0; font: 400 14px/20.1px "Urbanist", sans-serif; color: #cbee2f; }
   .tcc-novo .caixa-diagnostico .pder-item strong { font-weight: 600; }
   .tcc-novo .caixa-diagnostico .rng-grade { position: absolute; left: 28px; top: 774px; width: 1188px; margin: 0; display: grid; grid-template-columns: 369.02px 369.02px 369.02px; column-gap: 40.6px; }
-  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 36px; top: 1060px; width: 1173px; height: 300px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
+  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 36px; top: 1060px; width: 1173px; height: 282px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
   .tcc-novo .caixa-diagnostico .amostra-texto { max-width: 530px; }
   .tcc-novo .caixa-diagnostico .amostra-texto strong { font-weight: 600; }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { height: 36px; }
@@ -378,7 +378,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
   .tcc-pal-seta { position: absolute; top: 4px; width: 72px; height: 72px; pointer-events: none; }
-  .tcc-paleta .paleta-pilulas { position: absolute; left: 15px; top: 319px; width: 1221px; height: 892px; box-sizing: border-box; margin: 0; padding: 40px; background: #870842; border-radius: 20px; overflow: hidden; }
+  .tcc-paleta .paleta-pilulas { position: absolute; left: 18px; top: 319px; width: 1214px; height: 892px; box-sizing: border-box; margin: 0; padding: 40px; background: #870842; border-radius: 20px; overflow: hidden; }
   .tcc-pal-painel { position: absolute; left: 40px; top: 40px; z-index: 2; width: 1141px; box-sizing: border-box; padding: 26px 32px 30px; border-radius: 30px; background: #183900; color: #cbee2f; font: 400 18px/25px "Urbanist", sans-serif; }
   .tcc-pal-painel[hidden] { display: none; }
   .tcc-pal-painel .pder-tag { display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; color: #cbee2f; }

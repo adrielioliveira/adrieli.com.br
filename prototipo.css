@@ -1652,3 +1652,10 @@ html.carregando .loader {
 .work-tile .thesis-labels { right: 10px; flex-wrap: wrap; gap: 6px; }
 .work-tile .project-name,
 .work-tile .project-meta { height: auto; min-height: 37px; padding: 6px 14px; line-height: 1.2; font-size: 18px; text-align: left; }
+
+/* Capa do bloco Territories (Home): imagem de fundo do bloco; as pílulas de título e ano ficam por cima */
+.research-card[data-project="editorial"] {
+  background-image: url("assets/home/territories-capa.webp");
+  background-size: cover;
+  background-position: center;
+}
