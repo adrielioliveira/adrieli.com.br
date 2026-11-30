@@ -82,7 +82,7 @@ body.tcc-sistema .creditos dd { margin: 4px 0 0; font-size: 17px; line-height: 1
 
 /* Seções: cartões brancos, número em círculo verde-limão, título em Space Mono */
 body.tcc-sistema .capitulo {
-  margin: 16px 0 0; padding: 36px 28px;
+  margin: 8px 0 0; padding: 36px 28px;
   background: var(--t-card); border: 0; border-radius: 20px;
 }
 body.tcc-sistema .capitulo:last-of-type { border: 0; }

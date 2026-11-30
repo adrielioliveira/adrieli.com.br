@@ -79,7 +79,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
 /* Caixas das seções (mesmo estilo de cartão do Figma) */
 .tcc-novo .capitulo.caixa {
-  width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; padding: 18px;
+  width: 1250px; max-width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 18px;
   background: #fff; border: 0; border-radius: 20px;
 }
 .tcc-novo .capitulo .cap-grid { display: block; max-width: none; }
@@ -341,7 +341,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-linha-diag img { display: block; }
 
   /* Método (98:2363): 1250 x 1229 */
-  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { position: relative; width: 1250px; height: 1217px; margin-top: 28px; padding: 0; box-sizing: border-box; border: 0; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { position: relative; width: 1250px; height: 1217px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-num { position: absolute; left: 0; top: 0; margin: 0; background: #feb3d2; color: #5e012e; font: 700 17.6px/21px "Urbanist", sans-serif; }
@@ -365,7 +365,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .metodo-card b { font-weight: 700; }
 
   /* Paleta (114:138): 1250 x 1229, a 13 px abaixo do método */
-  .tcc-novo .capitulo.caixa.tcc-paleta { position: relative; width: 1250px; height: 1229px; margin: 13px 0 0; padding: 0; box-sizing: border-box; border: 0; border-radius: 20px; }
+  .tcc-novo .capitulo.caixa.tcc-paleta { position: relative; width: 1250px; height: 1229px; margin: 8px 0 0; padding: 0; box-sizing: border-box; border: 0; border-radius: 20px; }
   .tcc-paleta .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-paleta .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-paleta .cap-num { position: absolute; left: 0; top: 0; margin: 0; background: #bcf36c; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
@@ -450,7 +450,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (max-width: 1099px) {
   .tcc-novo .cap-cabeca h2 { font: 700 1.8rem/1.3 "Space Mono", monospace; }
   .tcc-novo .pder-item p { margin-top: 14px; }
-  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 16px; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 8px; }
 }
 
 /* Celular (tipografia): piso de 12px nas amostras da paleta, com quebra de linha; cartões do Diagnosis em 16px, com um degrau a mais de peso nos cartões escuros; quebra de texto equilibrada nos títulos. O desktop segue o Figma. */
@@ -577,3 +577,23 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-novo .galeria .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: #5e012e; }
   .tcc-novo .galeria:focus-visible { outline: none; }
 }
+
+/* Galerias de apresentação (fatias): o mesmo mosaico do Launch, com cada fatia na proporção natural */
+.tcc-novo .galeria--apresentacao .g-item .slot-img { height: auto; aspect-ratio: auto; background: none; }
+.tcc-novo .galeria--apresentacao .g-item img { position: static; inset: auto; display: block; width: 100%; height: auto; object-fit: initial; }
+.tcc-novo .galeria--apresentacao .g-item a { display: block; }
+.tcc-novo .galeria--apresentacao .g-item a:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+
+/* Páginas de caso (desktop): textos ocupam a largura toda da caixa branca, com 18px de margem em todos os lados */
+@media (min-width: 1100px) {
+  html body.tcc-sistema .case-hero,
+  html body.tcc-sistema .capitulo { padding: 18px; }
+  html body.tcc-sistema .case-hero p,
+  html body.tcc-sistema .case-hero .case-lead,
+  html body.tcc-sistema .capitulo p,
+  html body.tcc-sistema .capitulo .cap-corpo > p { max-width: none; }
+}
+
+/* Capa do guia (seção 07): imagem inteira, sem recorte */
+.tcc-novo .capitulo--foto .slot--lado .capa-guia { position: static; aspect-ratio: auto; height: auto; background: none; overflow: visible; }
+.tcc-novo .capitulo--foto .slot--lado .capa-guia img { position: static; display: block; width: 100%; height: auto; }
