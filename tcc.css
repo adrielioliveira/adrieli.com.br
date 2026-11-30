@@ -159,7 +159,9 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-corpo > p, :root[data-tema="escuro"] .tcc-novo .rng-num,
 :root[data-tema="escuro"] .tcc-novo .amostra-destaque, :root[data-tema="escuro"] .tcc-novo .amostra-rotulo { color: #fff; }
 :root[data-tema="escuro"] .caixa-info .case-meta dd { color: #10121b; }
-:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #26030a; color: #26030a; }
+:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #fff; color: #fff; }
+:root[data-tema="escuro"] .tcc-pilula { background: #ff6533; }
+:root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-pilula { background: #26030a; }
 
 /* Tema escuro: texto sobre os cartões escuros é branco; as cores fixas em tinta ficavam ilegíveis */
 :root[data-tema="escuro"] .tcc-novo .rng figcaption,
@@ -500,5 +502,12 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .capitulo--foto .slot--lado { margin-top: 16px; }
 }
 
-/* Páginas de pesquisa: o fundo da galeria (Left Box) é laranja; a 404 não tem projeto atual e fica como estava */
-.tcc-galeria:has(.tcc-item[aria-current="page"]) { background: #ff6533; }
+/* Páginas de pesquisa: o fundo da galeria (Left Box) é laranja no claro e tinta no escuro; a 404 não tem projeto atual */
+:root:not([data-tema="escuro"]) .tcc-galeria:has(.tcc-item[aria-current="page"]) { background: #ff6533; }
+:root[data-tema="escuro"] .tcc-galeria:has(.tcc-item[aria-current="page"]) { background: #26030a; }
+
+/* Celular, tema escuro: os chips são laranja e a página atual é tinta (no desktop as cores ficam na pílula) */
+@media (max-width: 1099px) {
+  :root[data-tema="escuro"] .tcc-item { background: #ff6533; }
+  :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: #26030a; }
+}
