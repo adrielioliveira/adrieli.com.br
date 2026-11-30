@@ -8,6 +8,7 @@
       content="Portfólio de Adrieli Both de Oliveira, diretora de arte com foco em acessibilidade na comunicação visual."
     />
     <title>Adrieli Both de Oliveira — Portfolio</title>
+    <link rel="icon" href="favicon.svg" />
     <script>try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("carregando")}catch(e){}</script>
     <link rel="stylesheet" href="prototipo.css" />
     <script src="home.js" defer></script>
@@ -60,10 +61,7 @@
 </clipPath>
 </defs>
 </svg>
-            <div class="presentation-copy">
-              <p>Create for <strong>needs.</strong></p>
-              <p>Exist for <strong>purpose.</strong></p>
-            </div>
+            <h1 class="presentation-copy">Create for <strong>needs.</strong> <br />Exist for <strong>purpose.</strong></h1>
           </div>
 
           <div class="bio-card">
@@ -152,52 +150,60 @@
               class="research-card research-card--thesis is-selected"
               data-project="thesis"
             >
-              <span class="thesis-labels">
-                <span class="project-name">Color first.</span>
+              <div class="thesis-labels">
+                <h2 class="project-name">Color first.</h2>
                 <span class="project-meta">Undergrad Thesis • 2024</span>
-              </span>
+              </div>
               <span class="card-hover-label">Undergrad thesis</span>
             </a>
 
-            <button
-              type="button"
-              aria-pressed="false"
-              aria-label="Open Portrait study"
-              class="research-card research-card--portrait"
-              data-project="portrait"
-            >
-              <span class="card-hover-label">Portrait study</span>
-            </button>
+            <h2 class="work-tile work-tile--portrait">
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-label="Open Portrait study"
+                class="research-card"
+                data-project="portrait"
+              >
+                <span class="card-hover-label">Portrait study</span>
+              </button>
+            </h2>
 
-            <button
-              type="button"
-              aria-pressed="false"
-              aria-label="Open Research archive"
-              class="research-card research-card--archive"
-              data-project="archive"
-            >
-              <span class="card-hover-label">Research archive</span>
-            </button>
+            <h2 class="work-tile work-tile--archive">
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-label="Open Research archive"
+                class="research-card"
+                data-project="archive"
+              >
+                <span class="card-hover-label">Research archive</span>
+              </button>
+            </h2>
 
-            <button
-              type="button"
-              aria-pressed="false"
-              aria-label="Open Visual experiments"
-              class="research-card research-card--experiments"
-              data-project="experiments"
-            >
-              <span class="card-hover-label">Visual experiments</span>
-            </button>
+            <h2 class="work-tile work-tile--experiments">
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-label="Open Visual experiments"
+                class="research-card"
+                data-project="experiments"
+              >
+                <span class="card-hover-label">Visual experiments</span>
+              </button>
+            </h2>
 
-            <button
-              type="button"
-              aria-pressed="false"
-              aria-label="Open Editorial work"
-              class="research-card research-card--editorial"
-              data-project="editorial"
-            >
-              <span class="card-hover-label">Editorial work</span>
-            </button>
+            <h2 class="work-tile work-tile--editorial">
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-label="Open Editorial work"
+                class="research-card"
+                data-project="editorial"
+              >
+                <span class="card-hover-label">Editorial work</span>
+              </button>
+            </h2>
           </div>
         </section>
       </section>

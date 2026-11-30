@@ -670,7 +670,7 @@ h2 em { font-size: 1.1em; }
 .voltar:hover { background: var(--limao); color: var(--preto); border-color: var(--limao); }
 .case-num { display: flex; align-items: center; gap: .7rem; margin-top: 2.2rem; font-weight: 600; color: var(--cinza); text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; }
 .case-num span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--tinta); color: var(--papel); letter-spacing: 0; font-size: .95rem; }
-.case-hero h1 { font-size: clamp(3rem, 9vw, 7.6rem); line-height: .92; letter-spacing: -.05em; font-weight: 700; margin: 1rem 0 1.4rem; max-width: 14ch; }
+.case-hero h1 { font-size: clamp(2.6rem, 6.4vw, 6rem); line-height: .92; letter-spacing: -.05em; font-weight: 700; margin: 1rem 0 1.4rem; max-width: none; }
 .case-hero h1 em { font-size: 1.08em; }
 .case-lead { font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 52ch; color: var(--cinza); }
 .case-lead strong { color: var(--tinta); font-weight: 600; }
@@ -1658,7 +1658,7 @@ html.pausado *, html.pausado *::before, html.pausado *::after { animation-play-s
 @font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 h1, h2, h3, .titulo-centro, .assinatura { font-family: "Space Mono", ui-monospace, monospace; letter-spacing: -.02em; }
 h1 em, h2 em, h3 em { font-family: var(--serif); letter-spacing: 0; }
-h1, h2, h3 { overflow-wrap: anywhere; }
+h1, h2, h3 { overflow-wrap: normal; }
 
 /* Home: layout de referência, Space Mono regular + bold nas pílulas */
 .titulo-ref { font-family: "Space Mono", ui-monospace, monospace; font-weight: 400; font-size: clamp(2.2rem, 6.2vw, 5.6rem); line-height: 1.12; letter-spacing: -.02em; color: var(--tinta); }
@@ -2042,3 +2042,18 @@ body.pagina-paineis #work { display: none; }
 :root:root[data-tema="escuro"] body.pagina-paineis .voltar-topo { color: #F9F2ED; }
 :root:root[data-tema="claro"] body.pagina-paineis .voltar-topo::before { border-top-color: #5E012E; }
 :root:root[data-tema="escuro"] body.pagina-paineis .voltar-topo::before { border-top-color: #F9F2ED; }
+
+/* Tipografia (desktop, páginas de caso e demais páginas fora do Figma): texto um pouco menor e com mais respiro */
+@media (min-width: 1100px) {
+  body:not(.tcc-novo) { font-size: 1rem; line-height: 1.62; }
+  body:not(.tcc-novo) .cap-corpo > p { font-size: 1.05rem; }
+  body:not(.tcc-novo) .cap-cabeca h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+  body:not(.tcc-novo) .cap-cabeca p { font-size: 1rem; }
+  body:not(.tcc-novo) .case-hero h1 { font-size: clamp(2.4rem, 5.2vw, 5rem); letter-spacing: -.04em; }
+  body:not(.tcc-novo) .case-lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+  body:not(.tcc-novo) .citacao { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
+  body:not(.tcc-novo) .proximo strong { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+}
+@media (min-width: 1100px) {
+  body:not(.tcc-novo) .nav-links a { font-size: 1.02rem; }
+}

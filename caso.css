@@ -1,0 +1,216 @@
+/* Conteúdo da caixa da direita nas páginas de caso: mesmo sistema visual do TCC.
+   A lateral, o cabeçalho e a galeria rolável vêm do tcc.css (a base é a mesma em todas as páginas).
+   Esta folha cuida apenas do que fica dentro da galeria, abaixo do cabeçalho. */
+
+html body.tcc-sistema {
+  --t-canvas: #f1f1f1;
+  --t-card: #ffffff;
+  --t-ink: #26030a;
+  --t-lime: #cbee2f;
+  --t-forest: #183900;
+  --t-badge: #bcf36c;
+  --t-cream: #f4e7dc;
+  --t-line: #e4dbd2;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:root[data-tema="escuro"] html body.tcc-sistema,
+:root[data-tema="escuro"] body.tcc-sistema {
+  --t-canvas: #26030a;
+  --t-card: #5e012e;
+  --t-ink: #ffffff;
+  --t-line: #870842;
+}
+
+body.tcc-sistema .hero-blobs,
+body.tcc-sistema .blob { display: none; }
+
+body.tcc-sistema .rodape-simples { color: var(--t-ink); }
+
+/* Hero: cartão branco, título em Space Mono, metadados em pílulas */
+body.tcc-sistema .case-hero {
+  margin: 16px 0 0; padding: 36px 38px;
+  background: var(--t-card); border-radius: 20px;
+  overflow: visible;
+}
+body.tcc-sistema .case-miolo { max-width: none; }
+body.tcc-sistema .case-num {
+  margin-top: 0; color: var(--t-ink); font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+body.tcc-sistema .case-num span {
+  width: 51px; height: 51px; background: var(--t-badge); color: var(--t-ink);
+  font: 700 17.6px/1 "Urbanist", sans-serif; letter-spacing: 0;
+}
+body.tcc-sistema .case-hero h1 {
+  margin: 18px 0 14px; font: 700 64px/77px "Space Mono", monospace;
+  letter-spacing: -.04em; color: var(--t-ink); max-width: none;
+}
+body.tcc-sistema .case-hero h1 em { font-size: inherit; }
+body.tcc-sistema .case-lead {
+  max-width: 48ch; font: 600 24px/31px "Urbanist", sans-serif; color: var(--t-ink);
+}
+body.tcc-sistema .case-lead strong { color: var(--t-ink); font-weight: 700; }
+body.tcc-sistema .case-meta {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0;
+}
+body.tcc-sistema .case-meta > div {
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 200px; padding: 10px 20px; box-sizing: border-box;
+  border: 0; border-radius: 22px; background: var(--t-lime); color: var(--t-ink);
+}
+body.tcc-sistema .case-meta dt {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--t-ink);
+}
+body.tcc-sistema .case-meta dd { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; color: var(--t-ink); }
+body.tcc-sistema .voltar {
+  border-color: var(--t-ink); color: var(--t-ink); background: transparent; font-size: 14px;
+}
+
+/* Créditos: uma faixa branca de três colunas */
+body.tcc-sistema .creditos-faixa { padding: 0; }
+body.tcc-sistema .creditos {
+  margin: 16px 0 0; padding: 22px 28px; box-sizing: border-box;
+  background: var(--t-card); border: 0; border-radius: 20px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 24px;
+}
+body.tcc-sistema .creditos dt {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--t-ink); opacity: .75;
+}
+body.tcc-sistema .creditos dd { margin: 4px 0 0; font-size: 17px; line-height: 1.35; color: var(--t-ink); }
+
+/* Seções: cartões brancos, número em círculo verde-limão, título em Space Mono */
+body.tcc-sistema .capitulo {
+  margin: 16px 0 0; padding: 36px 28px;
+  background: var(--t-card); border: 0; border-radius: 20px;
+}
+body.tcc-sistema .capitulo:last-of-type { border: 0; }
+body.tcc-sistema .cap-grid { max-width: none; }
+body.tcc-sistema .cap-cabeca {
+  position: static; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; gap: 6px 18px; margin-bottom: 18px;
+}
+body.tcc-sistema .cap-num {
+  width: 51px; height: 51px; margin: 0; align-self: center;
+  background: var(--t-badge); color: var(--t-ink);
+  font: 700 17.6px/1 "Urbanist", sans-serif;
+}
+body.tcc-sistema .cap-cabeca h2 {
+  margin: 0; font: 700 40px/52px "Space Mono", monospace; letter-spacing: -.02em; color: var(--t-ink);
+}
+body.tcc-sistema .cap-cabeca h2 em { font-size: 1.1em; }
+body.tcc-sistema .cap-cabeca p {
+  grid-column: 1 / -1; margin: 4px 0 0; color: var(--t-ink);
+  font: 600 24px/31px "Urbanist", sans-serif;
+}
+body.tcc-sistema .cap-corpo > * + * { margin-top: 22px; }
+body.tcc-sistema .cap-corpo > p { font: 400 18px/25px "Urbanist", sans-serif; max-width: 72ch; color: var(--t-ink); }
+body.tcc-sistema .cap-corpo h3 { font: 700 22px/27px "Space Mono", monospace; letter-spacing: -.02em; color: var(--t-ink); }
+/* títulos das pílulas de paleta: creme fixo sobre o vinho (tinta dava 1,2:1) */
+body.tcc-sistema .paleta-pilulas h3 { color: var(--branco); }
+
+/* Cartões de diagnóstico: cabeçalho verde-limão e corpo verde-floresta, como no TCC */
+body.tcc-sistema .pder { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+body.tcc-sistema .pder-item {
+  padding: 0 0 22px; border: 0; border-radius: 30px; overflow: hidden;
+  background: var(--t-forest); color: var(--t-lime); min-height: 260px;
+}
+body.tcc-sistema .pder-tag {
+  display: block; padding: 14px 16px; border: 0; border-radius: 0;
+  background: var(--t-lime) !important; color: var(--t-forest);
+  font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; letter-spacing: 0; text-align: center;
+}
+body.tcc-sistema .pder-tag i { display: none; }
+body.tcc-sistema .pder-item p { margin: 16px 22px 0; font: 400 15px/22px "Urbanist", sans-serif; color: inherit; }
+body.tcc-sistema .pder-item strong { font-weight: 600; }
+
+/* Imagens e legendas */
+body.tcc-sistema .slot-img { border-radius: 20px; }
+body.tcc-sistema .cap-corpo .slot-img, body.tcc-sistema .capa-case .slot-img { border-radius: 20px; }
+body.tcc-sistema .grade-2, body.tcc-sistema .grade-3 { gap: 16px; }
+body.tcc-sistema figure.slot > figcaption { margin-top: 8px; font: 400 14px/20px "Urbanist", sans-serif; color: var(--t-ink); }
+
+/* Pílulas de prêmios */
+body.tcc-sistema .premios { gap: 10px; }
+body.tcc-sistema .premios li {
+  background: var(--t-ink); color: var(--t-lime); font-size: 14px; font-weight: 600; padding: 8px 16px;
+}
+body.tcc-sistema .premios li::before { color: var(--t-lime); }
+:root[data-tema="escuro"] body.tcc-sistema .premios li { background: var(--t-lime); color: var(--t-ink); }
+:root[data-tema="escuro"] body.tcc-sistema .premios li::before { color: var(--t-ink); }
+
+/* Próximo projeto: cartão verde-floresta */
+body.tcc-sistema .proximo {
+  margin-top: 16px; padding: 30px 34px; border: 0; border-radius: 20px;
+  background: var(--t-forest); color: var(--t-lime);
+}
+body.tcc-sistema .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+
+/* Composição do hero no desktop: metadados alinhados ao topo */
+@media (min-width: 1100px) {
+  body.tcc-sistema .case-miolo {
+    grid-template-areas: "voltar meta" "num meta" "titulo meta" "lead meta" "formal meta";
+    grid-template-rows: none; row-gap: 14px;
+  }
+  body.tcc-sistema .case-miolo > .case-meta { align-self: start; }
+}
+
+/* Celular: cartões ocupam a largura da galeria */
+@media (max-width: 1099px) {
+  body.tcc-sistema .case-hero { margin: 8px 8px 0; padding: 24px 20px; }
+  body.tcc-sistema .case-hero h1 { font-size: clamp(2rem, 9.5vw, 2.8rem); line-height: 1.02; }
+  body.tcc-sistema .case-lead { font-size: 20px; line-height: 27px; }
+  body.tcc-sistema .case-meta > div { min-width: 0; width: 100%; }
+  body.tcc-sistema .creditos { margin-inline: 8px; padding: 18px 20px; }
+  body.tcc-sistema .capitulo { margin-inline: 8px; padding: 26px 18px; }
+  body.tcc-sistema .cap-cabeca h2 { font-size: clamp(24px, 7.2vw, 30px); line-height: 36px; }
+  body.tcc-sistema .cap-cabeca p { font-size: 20px; line-height: 27px; }
+  body.tcc-sistema .pder { grid-template-columns: 1fr; }
+  body.tcc-sistema .proximo { margin-inline: 8px; padding: 24px 22px; }
+  body.tcc-sistema .rodape-simples { margin-inline: 8px; }
+}
+
+/* 404: sem a lateral; o cabeçalho e a galeria ficam centralizados no canvas */
+@media (min-width: 1100px) {
+  body.tcc-sistema .tcc-shell--sem-lateral { padding-left: 0; }
+  body.tcc-sistema .tcc-shell--sem-lateral .tcc-galeria { margin-left: auto; margin-right: auto; }
+}
+
+/* Mecanismo da paleta do TCC nos cartões de diagnóstico: pílula com seta + painel.
+   Os assets (seta-paleta.svg, seta-setinha.svg) e a animação (seta-abre/seta-fecha) vêm do tcc.css. */
+body.tcc-sistema .pder[hidden] { display: none !important; }
+body.tcc-sistema .caso-pilulas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+body.tcc-sistema .caso-pilula {
+  position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px;
+  height: 80px; box-sizing: border-box; padding: 0 0 0 25px; border: 0; border-radius: 25px;
+  background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left;
+  white-space: nowrap; cursor: pointer; --seta-cor: #26030a;
+}
+body.tcc-sistema .caso-pilula .caso-seta { position: relative; left: auto; top: auto; flex: none; margin-right: 4px; }
+body.tcc-sistema .caso-pilula:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+body.tcc-sistema .caso-painel {
+  margin-top: 16px; padding: 26px 32px 30px; border-radius: 30px; box-sizing: border-box;
+  background: var(--t-forest); color: var(--t-lime);
+}
+body.tcc-sistema .caso-painel[hidden] { display: none; }
+body.tcc-sistema .caso-painel .pder-tag {
+  display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; color: var(--t-lime);
+  font: 800 26px/31px "Urbanist", sans-serif; text-transform: uppercase; letter-spacing: 0;
+}
+body.tcc-sistema .caso-painel .pder-tag i { display: none; }
+body.tcc-sistema .caso-painel p { margin: 0; font: 400 20px/26px "Urbanist", sans-serif; color: var(--t-lime); }
+
+/* Caixas de conteúdo expansível (mecanismo do contexto do TCC): título com seta; o texto abre na própria caixa */
+body.tcc-sistema .caso-caixa-h { margin: 0; }
+body.tcc-sistema .caso-caixa-botao {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 4px; }
+body.tcc-sistema .caso-caixa-botao .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
+body.tcc-sistema .caso-caixa-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
+body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
+body.tcc-sistema .caso-caixa-texto p { margin: 12px 0 0; }
+body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto { transition: none; } }
