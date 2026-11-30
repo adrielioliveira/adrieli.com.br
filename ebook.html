@@ -21,9 +21,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||"claro"}catch(e){document.documentElement.dataset.tema="claro"}try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("carregando")}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tcc.css">
   <link rel="stylesheet" href="caso.css">
 </head>
-<body class="tcc-sistema">
+<body class="tcc-novo tcc-sistema">
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-grade"></div>
     <p class="loader-centro"><svg class="anel-carga" viewBox="0 0 100 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="anel-cor" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="190"><stop offset="0" stop-color="#FC4D17"/><stop offset=".2" stop-color="#EEBE55"/><stop offset=".4" stop-color="#FEB3D2"/><stop offset=".6" stop-color="#9BA8EF"/><stop offset=".8" stop-color="#CBEE2F"/><stop offset="1" stop-color="#FF6533"/></linearGradient></defs><rect x="3" y="3" width="94" height="184" rx="47" pathLength="100" fill="none" stroke="url(#anel-cor)" stroke-width="10" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="37" r="27" fill="#FF6533"/><circle cx="50" cy="63" r="27" fill="#9BA8EF"/><path d="M26.34 50A27 27 0 0 1 73.66 50A27 27 0 0 1 26.34 50Z" fill="#D33916"/><circle cx="50" cy="50" r="10.5" fill="#F4E7DC"/><g class="pupila-loader"><circle cx="50" cy="50" r="4.6" fill="#26030A"/></g></svg></p>
@@ -37,30 +38,42 @@
   var V=["#FF6533","#9BA8EF","#F7BB39","#D1D7F2","#FEB3D2","#FF6533","#CBEE2F"];f+='<div class="lc" style="--d:'+d+'s;--d2:'+(-(r+k)*.6).toFixed(1)+'s;--sd:'+sd.toFixed(2)+'s;--c2:'+V[(r+2*k)%V.length]+'"><i></i>'+(par?'<i></i>':'')+'</div>';}
   g.innerHTML=f;g.style.gridTemplateColumns="repeat("+cols+","+c+"px)";g.style.gridAutoRows=c+"px";document.getElementById("loader-status").textContent="Loading portfolio";})();</script>
     <a class="pular" href="#conteudo">Skip to content</a>
+  <div class="tcc-shell">
+  <aside class="tcc-lateral" aria-label="Projetos de pesquisa">
+      <div class="tcc-modulo">
+        <a class="tcc-voltar" href="index.html#work">← BACK</a>
+        <svg class="tcc-olho" role="img" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="81.2" viewBox="0 0 56 81.2" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<g id="Eye Icon" clip-path="url(#clip0_0_27)">
+<path id="Vector" d="M28 26.0219C38.688 26.0219 47.9769 31.9242 52.6951 40.5992C54.8032 36.7231 56 32.2936 56 27.5891C56 12.3518 43.4642 0 28 0C12.5358 0 0 12.3518 0 27.5891C0 32.2936 1.1968 36.7231 3.30491 40.5992C8.02308 31.9242 17.312 26.0219 28 26.0219Z" fill="#FF6533"/>
+<path id="Vector_2" d="M28 55.178C17.312 55.178 8.02308 49.2757 3.30491 40.5991C1.1968 44.4753 0 48.9047 0 53.6108C0 68.8481 12.5358 81.1999 28 81.1999C43.4642 81.1999 56 68.8481 56 53.6108C56 48.9047 54.8032 44.4753 52.6951 40.5991C47.9769 49.2757 38.688 55.178 28 55.178Z" fill="#9BA8EF"/>
+<path id="Vector_3" d="M28.0003 55.178C38.6883 55.178 47.9772 49.2757 52.6953 40.5992C47.9772 31.9242 38.6883 26.0218 28.0003 26.0218C17.3122 26.0218 8.02334 31.9242 3.30518 40.5992C8.02334 49.2757 17.3122 55.178 28.0003 55.178Z" fill="#FF9173"/>
+<path id="Vector_4" d="M27.9997 50.2881C33.4304 50.2881 37.8329 45.9502 37.8329 40.5992C37.8329 35.2482 33.4304 30.9104 27.9997 30.9104C22.569 30.9104 18.1665 35.2482 18.1665 40.5992C18.1665 45.9502 22.569 50.2881 27.9997 50.2881Z" fill="#F9F2ED"/><path id="Vector_5" d="M28.0001 45.2435C30.6033 45.2435 32.7135 43.1642 32.7135 40.5992C32.7135 38.0343 30.6033 35.955 28.0001 35.955C25.3969 35.955 23.2866 38.0343 23.2866 40.5992C23.2866 43.1642 25.3969 45.2435 28.0001 45.2435Z" fill="#4C0610"/>
+</g>
+<defs>
+<clipPath id="clip0_0_27">
+<rect width="56" height="81.2" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+        <ul class="tcc-lista">
+          <li class="tcc-item" style="top:185px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="research.html" style="color:inherit">Master’s Research Proposal</a></span></span></li>
+          <li class="tcc-item" style="top:335px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="tcc.html" style="color:inherit">Undergrad Thesis: Color First</a></span></span></li>
+          <li class="tcc-item" style="top:485px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto">Territories Connected by Sisterhood</span></span></li>
+          <li class="tcc-item" style="top:635px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="sensa.html" style="color:inherit">Sensa!</a></span></span></li>
+          <li class="tcc-item" style="top:785px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="campaigns.html#rudauana" style="color:inherit">Rudauana</a></span></span></li>
+        </ul>
+      </div>
+    </aside>
+    <main id="conteudo" class="tcc-galeria">
+      <nav class="tcc-barra" aria-label="Página">
+        <a class="tcc-barra-info" href="index.html#info">Info</a>
+        <a class="tcc-barra-contato" href="index.html#contact">Contact</a>
+        <button type="button" class="tcc-barra-percepcao" id="tcc-percepcao" aria-controls="sim-painel" aria-expanded="false"><img src="assets/prototipo/olho-aba.svg" alt="">Color Perception</button>
+        <button type="button" class="tcc-barra-tema" aria-label="Dark / light" aria-pressed="false"><img src="assets/prototipo/lua.svg" alt="" class="tcc-tema-lua" data-escuro="assets/prototipo/sol-clara.svg"><span class="tcc-tema-bola"><img src="assets/prototipo/sol.svg" alt="" data-escuro="assets/prototipo/lua-escura.svg"></span></button>
+      </nav>
 
-    <aside class="tcc-lateral" aria-label="Sections on this page">
-    <ol>
-      <li><a href="#inicio"><span class="tcc-n">•</span>Overview</a></li>
-      <li><a href="#secao-1"><span class="tcc-n">01</span>The book</a></li>
-      <li><a href="#secao-2"><span class="tcc-n">02</span>Spreads</a></li>
-    </ol>
-  </aside>
 
-  <header class="topo">
-    <nav class="nav" aria-label="Main">
-      <a href="index.html" class="logo" aria-label="Adrieli Both de Oliveira, home">adrieli<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="37" r="27" fill="#FF6533"/><circle cx="50" cy="63" r="27" fill="#9BA8EF"/><path d="M26.34 50A27 27 0 0 1 73.66 50A27 27 0 0 1 26.34 50Z" fill="#D33916"/><circle cx="50" cy="50" r="10.5" fill="#F4E7DC"/><circle cx="50" cy="50" r="4.6" fill="#26030A"/></svg></a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a href="index.html#work">work</a></li>
-        <li><a href="index.html#method">method</a></li>
-        <li><a href="research.html">research</a></li>
-        <li><a href="index.html#about">about</a></li>
-        <li><a href="index.html#contact" class="btn btn-limao btn-nav">get in touch ↗</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="conteudo">
+  
     <section class="case-hero" id="inicio" style="--acento: var(--rosa); --acento2: var(--amarelo);">
       <div class="hero-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="case-miolo">
@@ -124,13 +137,15 @@
     </section>
 
     <a class="proximo" href="tcc.html"><div><span>next project</span><br><strong>Color <em>first</em></strong></div><i aria-hidden="true">→</i></a>
-  </main>
-
+  
   <footer class="rodape-simples">
     <p>© <span class="ano"></span> Adrieli Both de Oliveira</p>
     <a href="#conteudo">back to top ↑</a>
   </footer>
+  </main>
+  </div>
 
   <script src="script.js"></script>
+  <script src="tcc-base.js"></script>
 </body>
 </html>
