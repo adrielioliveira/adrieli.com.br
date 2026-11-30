@@ -112,7 +112,7 @@ Observed scale:
 
 ### TCC
 
-- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 935px tall, and its chapter pills sit at fixed tops of 185, 335, 485, 635 and 785px.
+- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 1065px tall, and its five chapter pills are 176px each, at fixed tops of 185, 361, 537, 713 and 889px. The canvas zoom is the smaller of width/1920 and height/1065, so the module always fits the window.
 - **Gallery.** `.tcc-galeria` is 1280px wide and scrolls. Section cards are 1250px wide, with 20px radius, 36px/28px padding and a 16px top margin.
 - **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
 - **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
@@ -152,7 +152,7 @@ Observed scale:
 
 ### TCC
 
-- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill.
+- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill. The pill is Periwinkle `#9BA8EF` with Ink text; the current page's pill is Orange `#FF6533`. On research pages the gallery background (`.tcc-galeria`, the Left Box) is Orange `#FF6533`. In the dark theme the pill is Orange `#FF6533` with White text, the current page's pill is Ink `#26030A`, and the gallery background is Ink `#26030A`.
 - **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
 - **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
 - **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body. Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
