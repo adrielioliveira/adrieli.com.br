@@ -208,9 +208,19 @@ body.tcc-sistema .caso-caixa-botao {
   padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 4px; }
+/* cartão magenta (bg-roxo): título em branco, o texto em tinta ficava ilegível */
+body.tcc-sistema .variavel.bg-roxo .caso-caixa-botao { color: #fff; }
 body.tcc-sistema .caso-caixa-botao .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
 body.tcc-sistema .caso-caixa-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
 body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
 body.tcc-sistema .caso-caixa-texto p { margin: 12px 0 0; }
 body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto { transition: none; } }
+
+/* Tema escuro: texto sobre fundo claro é tinta (fichas em lima, números dos capítulos, títulos pastel, prêmios); o branco vale só sobre escuro */
+:root[data-tema="escuro"] body.tcc-sistema .case-meta dt,
+:root[data-tema="escuro"] body.tcc-sistema .case-meta dd,
+:root[data-tema="escuro"] body.tcc-sistema .cap-num,
+:root[data-tema="escuro"] body.tcc-sistema .case-num span,
+:root[data-tema="escuro"] body.tcc-sistema .variavel:not(.bg-roxo) .caso-caixa-botao,
+:root[data-tema="escuro"] body.tcc-sistema .premios li { color: #26030a; }
