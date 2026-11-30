@@ -598,3 +598,87 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 /* Capa do guia (seção 07): imagem inteira, sem recorte */
 .tcc-novo .capitulo--foto .slot--lado .capa-guia { position: static; aspect-ratio: auto; height: auto; background: none; overflow: visible; }
 .tcc-novo .capitulo--foto .slot--lado .capa-guia img { position: static; display: block; width: 100%; height: auto; }
+
+/* Caixa de estudo VR (seção 06 da pesquisa) — medidas do Figma (nó 160-2): 1250 × 847, padding 18, gap 16 */
+html body.tcc-sistema .capitulo.vr-secao { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 8px; }
+.vr-caixa { box-sizing: border-box; position: relative; width: 1250px; height: 847px; padding: 18px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; border-radius: 20px; font-family: "Urbanist", sans-serif; color: #26030A; overflow: hidden; }
+.vr-ico { display: block; flex: none; }
+.vr-ico--14 { width: 14px; height: 14px; }
+.vr-ico--18 { width: 18px; height: 18px; }
+.vr-ico--20 { width: 20px; height: 20px; }
+.vr-ico--22 { width: 22px; height: 22px; }
+.vr-ico--24 { width: 24px; height: 24px; }
+.vr-ico--28 { width: 28px; height: 28px; }
+.vr-ico--30 { width: 30px; height: 30px; }
+.vr-ico--32 { width: 32px; height: 32px; }
+.vr-ico--40 { width: 40px; height: 40px; }
+.vr-cabeca { display: flex; align-items: center; gap: 12px; width: 1214px; height: 52px; flex: none; }
+.vr-badge { width: 52px; height: 52px; border-radius: 999px; background: #CBEB32; display: grid; place-items: center; flex: none; }
+.vr-titulo { margin: 0; font: 700 40px/50px "Space Mono", monospace; color: #26030A; white-space: nowrap; flex: none; }
+.vr-espaco { flex: 1 1 24px; min-width: 24px; height: 1px; }
+.vr-pilula { box-sizing: border-box; display: inline-flex; align-items: center; height: 39px; padding: 8px 16px; border: 1.5px solid #26030A; border-radius: 999px; font: 700 16px/20px "Urbanist", sans-serif; white-space: nowrap; flex: none; }
+.vr-pilula--cena { height: 36px; border: 0; background: #870A45; color: #FFFFFF; font-weight: 400; }
+.vr-botao { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 10px 20px; border: 0; border-radius: 999px; background: #CBEB32; color: #1A3A06; font: 700 16px/20px "Urbanist", sans-serif; cursor: pointer; white-space: nowrap; flex: none; }
+.vr-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+.vr-subtitulo { margin: 0; width: 1214px; height: 30px; font: 600 24px/30px "Urbanist", sans-serif; color: #26030A; flex: none; }
+.vr-sessao { display: flex; gap: 12px; height: 414px; flex: none; }
+.vr-cena { box-sizing: border-box; width: 340px; height: 379px; align-self: flex-start; padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #D1D7F2; border-radius: 20px; }
+.vr-ao-vivo { box-sizing: border-box; position: relative; width: 506px; height: 410px; padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #9BA8EF; border-radius: 20px; }
+.vr-condicoes { box-sizing: border-box; width: 344px; height: 414px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: #F3E7DF; border-radius: 20px; }
+.vr-cartao-cab { display: flex; align-items: flex-start; gap: 12px; }
+.vr-texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.vr-cartao-titulo { margin: 0; font: 700 26px/32px "Urbanist", sans-serif; color: #26030A; }
+.vr-cartao-sub { margin: 0; font: 400 15px/19px "Urbanist", sans-serif; color: #26030A; }
+.vr-rotulo { margin: 0; font: 700 17px/21px "Urbanist", sans-serif; color: #26030A; }
+.vr-select { box-sizing: border-box; display: flex; align-items: center; gap: 14px; height: 64px; padding: 10px 12px; background: #FFFFFF; border-radius: 14px; }
+.vr-select--alto { height: 96px; }
+.vr-select-texto { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vr-select-texto strong { font: 700 18px/23px "Urbanist", sans-serif; color: #26030A; }
+.vr-select-texto span { font: 400 15px/19px "Urbanist", sans-serif; color: #26030A; }
+.vr-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: #D1D7F2; flex: none; }
+.vr-tile--azul-claro { background: #D1D7F2; }
+.vr-tile--rosa { width: 60px; height: 76px; background: #FF0A4E; }
+.vr-visao { box-sizing: border-box; width: 466px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #425399; border-radius: 16px; }
+.vr-visao-rotulo { font: 600 16px/20px "Urbanist", sans-serif; color: #D1D7F2; }
+.vr-condicoes-ativas { position: absolute; left: 8.5px; top: 248px; box-sizing: border-box; width: 449px; height: 38px; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #1A3A06; border-radius: 999px; }
+.vr-chip { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/18px "Urbanist", sans-serif; color: #F3E7DF; white-space: nowrap; }
+.vr-chip--ativo { font-weight: 700; color: #CBEB32; }
+.vr-linha-condicao { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 47px; padding: 8px 12px; background: #FFFFFF; border-radius: 14px; }
+.vr-linha-rotulo { flex: 1; font: 700 16px/20px "Urbanist", sans-serif; color: #26030A; }
+.vr-select-pequeno { display: inline-flex; align-items: center; gap: 6px; height: 31px; padding: 6px 10px; box-sizing: border-box; background: #D1D7F2; border-radius: 10px; font: 700 15px/19px "Urbanist", sans-serif; color: #26030A; }
+.vr-calibracao { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 82px; padding: 12px 14px; background: #CBEB32; border-radius: 14px; color: #1A3A06; }
+.vr-calibracao-texto { display: flex; flex-direction: column; gap: 2px; width: 110px; font: 700 15px/19px "Urbanist", sans-serif; color: #1A3A06; }
+.vr-calibracao-texto span { font: 400 14px/18px "Urbanist", sans-serif; }
+.vr-calibracao-nota { width: 75px; font: 400 13px/16px "Urbanist", sans-serif; color: #1A3A06; }
+.vr-divisor { display: block; width: 1.5px; height: 36px; background: #1A3A06; flex: none; }
+.vr-divisor--amarelo { background: #CBEB32; }
+.vr-divisor--alto { height: 120px; align-self: center; }
+.vr-caminho { box-sizing: border-box; width: 1214px; height: 267px; padding: 22px; display: flex; flex-direction: column; gap: 18px; background: #1A3A06; border: 1.5px solid #CBEB32; border-radius: 20px; flex: none; }
+.vr-caminho-cab { display: flex; align-items: center; gap: 14px; height: 40px; }
+.vr-caminho-titulo { margin: 0; font: 700 32px/40px "Space Mono", monospace; color: #CBEB32; white-space: nowrap; }
+.vr-caminho-texto { flex: 1; margin: 0; font: 400 17px/21px "Urbanist", sans-serif; color: #F3E7DF; }
+.vr-etapas { display: flex; align-items: stretch; gap: 6px; height: 162px; }
+.vr-etapa { box-sizing: border-box; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #F3E7DF; border-radius: 16px; }
+.vr-etapa-cab { display: flex; align-items: flex-start; gap: 10px; }
+.vr-etapa-icone { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; flex: none; }
+.vr-etapa-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; color: #26030A; }
+.vr-etapa-texto strong { font: 700 16px/20px "Urbanist", sans-serif; }
+.vr-etapa-texto span { font: 400 14px/18px "Urbanist", sans-serif; }
+.vr-resposta { box-sizing: border-box; margin-top: auto; height: 64px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #26030A; border-radius: 10px; font: 400 14px/18px "Urbanist", sans-serif; color: #6B5A5E; }
+.vr-mensagem { box-sizing: border-box; width: 220px; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #CBEB32; border-radius: 16px; color: #1A3A06; }
+.vr-mensagem-cab { display: flex; align-items: flex-start; gap: 10px; }
+.vr-mensagem-cab .vr-etapa-texto strong { font: 700 17px/21px "Urbanist", sans-serif; color: #1A3A06; }
+.vr-mensagem-cab .vr-etapa-texto span { color: #1A3A06; }
+.vr-mensagem-caixa { box-sizing: border-box; flex: 1; padding: 12px 14px; background: #FFFFFF; border-radius: 12px; font: 700 15px/19px "Urbanist", sans-serif; color: #26030A; }
+@media (max-width: 1099px) {
+  .vr-caixa { width: 100%; height: auto; }
+  .vr-cabeca { width: 100%; height: auto; flex-wrap: wrap; }
+  .vr-subtitulo { width: 100%; height: auto; }
+  .vr-sessao { flex-direction: column; height: auto; }
+  .vr-cena, .vr-ao-vivo, .vr-condicoes { width: 100%; height: auto; }
+  .vr-condicoes-ativas { position: static; width: auto; flex-wrap: wrap; }
+  .vr-caminho { width: 100%; height: auto; }
+  .vr-etapas { flex-wrap: wrap; height: auto; }
+  .vr-etapa, .vr-mensagem { width: 100%; }
+  .vr-divisor--alto { display: none; }
+}
