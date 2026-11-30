@@ -142,10 +142,10 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
     left: 0;
     width: 640px;
     height: calc(100vh / var(--z, 1));
-    overflow-y: auto;
-    scrollbar-width: thin;
+    overflow: hidden;
     z-index: 2;
   }
+  .tcc-modulo { transform: scale(var(--ms, 1)); transform-origin: top left; }
   .tcc-galeria { width: 1280px; margin-left: -1px; }
   .tcc-barra { margin-left: -2px; }
   .tcc-modulo { height: 100%; }

@@ -112,7 +112,7 @@ Observed scale:
 
 ### TCC
 
-- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 1065px tall, and its five chapter pills are 176px each, at fixed tops of 185, 361, 537, 713 and 889px. The canvas zoom is width/1920 (1920px at 100% on any window at least that wide). On a window shorter than the module, the sidebar scrolls inside itself.
+- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 1065px tall, and its five chapter pills are 176px each, at fixed tops of 185, 361, 537, 713 and 889px. The canvas zoom is width/1920 (1920px at 100% on any window at least that wide). The sidebar is static and never scrolls. On a window shorter than the module, `.tcc-modulo` is scaled down by `--ms` (window height / zoom / 1065) so the five pills stay visible; the canvas width is unchanged.
 - **Gallery.** `.tcc-galeria` is 1280px wide and scrolls. Section cards are 1250px wide, with 20px radius, 36px/28px padding and a 16px top margin.
 - **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
 - **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
