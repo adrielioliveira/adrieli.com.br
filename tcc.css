@@ -548,3 +548,16 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-paleta .pp-olho.baixo { bottom: 64px; }
   .tcc-paleta .pp-legenda { margin-top: 24px; font-size: 18px; line-height: 27px; max-width: 80ch; }
 }
+
+/* Paleta (TCC): texto branco; filtros em contorno, o selecionado pintado; legenda usa a largura toda */
+.tcc-paleta .paleta-pilulas,
+.tcc-paleta .pp-rotulo,
+.tcc-paleta .pp-rotulo b,
+.tcc-paleta .pp-rotulo .pp-nota,
+.tcc-paleta .pp-legenda,
+.tcc-paleta .pp-topo h3 { color: #fff; }
+.tcc-paleta .pp-rotulo .pp-nota i { background: #fff; color: #5e012e; }
+.tcc-paleta .pp-rotulo .pp-nota i.falha { background: transparent; color: #fff; border-color: #fff; }
+.tcc-paleta .pp-sims button { color: #fff; background: transparent; border: 1.5px solid #fff; }
+.tcc-paleta .pp-sims button[aria-pressed="true"] { background: #fff; color: #5e012e; border-color: #fff; }
+.tcc-paleta .pp-legenda { max-width: none; width: 100%; }
