@@ -469,9 +469,34 @@
     }
     if(tema){ aplicaTema(document.documentElement.dataset.tema==='escuro'); tema.addEventListener('click',function(){ aplicaTema(document.documentElement.dataset.tema!=='escuro'); }); }
   })();
-  (function(){var sec=document.querySelector('.tcc-paleta'); if(!sec) return; var painel=sec.querySelector('.tcc-pal-painel'); var cartoes=[...sec.querySelectorAll('.pder .pder-item')]; var botoes=[...sec.querySelectorAll('.tcc-pal-pilula')];
-    function abrir(i){ if(!painel.hidden && painel.dataset.i===String(i)){ painel.hidden=true; botoes[i].setAttribute('aria-expanded','false'); return; } painel.innerHTML=cartoes[i].innerHTML; painel.dataset.i=String(i); botoes[i].classList.add('animar'); painel.hidden=false; botoes.forEach(function(b,k){ b.setAttribute('aria-expanded', String(k===i)); }); }
-    botoes.forEach(function(b,i){ b.addEventListener('click', function(){ abrir(i); }); }); })();
+  (function(){
+    var sec=document.querySelector('.tcc-paleta'); if(!sec) return;
+    var painel=sec.querySelector('.tcc-pal-painel'), tray=sec.querySelector('.paleta-pilulas');
+    var cartoes=[...sec.querySelectorAll('.pder .pder-item')], botoes=[...sec.querySelectorAll('.tcc-pal-pilula')];
+    var desk=window.matchMedia('(min-width: 1100px)');
+    // Desktop: cada pílula guarda o próprio texto e abre no lugar, como a caixa Objective do contexto
+    botoes.forEach(function(b,i){
+      var nome=b.firstChild; if(nome && nome.nodeType===3){ var r=document.createElement('span'); r.className='tcc-pal-rotulo'; r.textContent=nome.textContent.trim(); b.replaceChild(r,nome); }
+      var t=document.createElement('span'); t.className='tcc-pal-texto'; t.innerHTML=cartoes[i].querySelector('p').innerHTML;
+      b.insertBefore(t, b.querySelector('.tcc-seta-abre')||null);
+    });
+    function layout(){
+      var aberta=botoes.find(function(b){ return b.getAttribute('aria-expanded')==='true'; });
+      if(!desk.matches || !aberta){ sec.style.height=''; tray.style.top=''; return; }
+      var base=aberta.offsetTop + 80 + aberta.querySelector('.tcc-pal-texto').offsetHeight + 18;
+      tray.style.top=base+'px'; sec.style.height=(base+892+18)+'px';
+    }
+    function abrirNoLugar(i){
+      var b=botoes[i], jaAberta=b.getAttribute('aria-expanded')==='true';
+      botoes.forEach(function(o){ o.setAttribute('aria-expanded','false'); o.style.height=''; });
+      b.classList.add('animar');
+      if(!jaAberta){ b.setAttribute('aria-expanded','true'); b.style.height=(80+b.querySelector('.tcc-pal-texto').offsetHeight)+'px'; }
+      layout();
+    }
+    function abrirNoPainel(i){ if(!painel.hidden && painel.dataset.i===String(i)){ painel.hidden=true; botoes[i].setAttribute('aria-expanded','false'); return; } painel.innerHTML=cartoes[i].innerHTML; painel.dataset.i=String(i); botoes[i].classList.add('animar'); painel.hidden=false; botoes.forEach(function(b,k){ b.setAttribute('aria-expanded', String(k===i)); }); }
+    botoes.forEach(function(b,i){ b.addEventListener('click', function(){ if(desk.matches) abrirNoLugar(i); else abrirNoPainel(i); }); });
+    window.addEventListener('resize', function(){ botoes.forEach(function(b){ if(b.getAttribute('aria-expanded')==='true' && desk.matches) b.style.height=(80+b.querySelector('.tcc-pal-texto').offsetHeight)+'px'; else b.style.height=''; }); layout(); });
+  })();
   (function(){var sec=document.querySelector('.tcc-contexto'); if(!sec) return; var caixas=[...sec.querySelectorAll('.tcc-etapa-abre')];
     caixas.forEach(function(b){ b.addEventListener('click', function(ev){ if(ev.target.closest('.tcc-etapa-texto')) return; var n=b.dataset.caixa; b.classList.add('animar'); var abrir=b.getAttribute('aria-expanded')!=='true';
       caixas.forEach(function(o){ o.setAttribute('aria-expanded','false'); var tx=o.querySelector('.tcc-etapa-texto'); if(tx) tx.style.height=''; }); ['--a1','--a2','--a3'].forEach(function(v){ sec.style.setProperty(v,'0px'); });

@@ -618,3 +618,13 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p,
   .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { margin-top: -2px; }
 }
+
+/* Pílulas da paleta (desktop): abrem no próprio lugar, com o mesmo mecanismo da caixa Objective */
+@media (min-width: 1100px) {
+  .tcc-paleta .tcc-pal-pilula { padding: 0; overflow: hidden; transition: height 320ms ease; }
+  .tcc-paleta .tcc-pal-rotulo { display: flex; align-items: center; height: 80px; padding-left: 25px; font: inherit; white-space: nowrap; }
+  .tcc-paleta .tcc-pal-texto { display: block; box-sizing: border-box; padding: 0 25px 22px; font: 600 18px/26px "Urbanist", sans-serif; color: inherit; white-space: normal; opacity: 0; transition: opacity 240ms ease; }
+  .tcc-paleta .tcc-pal-pilula[aria-expanded="true"] .tcc-pal-texto { opacity: 1; }
+  .tcc-paleta .tcc-pal-pilula .tcc-seta-abre { position: absolute !important; top: 4px !important; right: 16px !important; left: auto !important; }
+}
+@media (max-width: 1099px) { .tcc-pal-texto { display: none; } }
