@@ -437,7 +437,7 @@
   (function(){
     var pct=document.getElementById('tcc-percepcao');
     if(pct) pct.addEventListener('click',function(){var b=document.querySelector('.sim-botao'); if(b) b.click();});
-    function zoomCanvas(){ var z=Math.min(1, window.innerWidth/1920, window.innerHeight/1065); document.documentElement.style.setProperty('--z', z); }
+    function zoomCanvas(){ var z=Math.min(1, window.innerWidth/1920); document.documentElement.style.setProperty('--z', z); }
     zoomCanvas(); window.addEventListener('resize', zoomCanvas);
     function corteDasPilulas(){
       document.querySelectorAll('.caixa-info .case-meta > div').forEach(function(p){

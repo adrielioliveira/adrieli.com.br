@@ -142,7 +142,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
     left: 0;
     width: 640px;
     height: calc(100vh / var(--z, 1));
-    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
     z-index: 2;
   }
   .tcc-galeria { width: 1280px; margin-left: -1px; }
