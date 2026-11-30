@@ -247,3 +247,7 @@ body.tcc-sistema .pder-item.aberto .pder-texto { grid-template-rows: 1fr; }
 body.tcc-sistema .caso-caixa-texto p { opacity: 0; transition: opacity 240ms ease; }
 body.tcc-sistema .variavel.aberto .caso-caixa-texto p { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto p { transition: none; } }
+
+/* Hierarquia do cabeçalho (título → 10px → subtítulo) nas páginas de caso */
+body.tcc-sistema .case-miolo > h1 { margin-bottom: 0; }
+body.tcc-sistema .case-lead { margin-top: -4px; }

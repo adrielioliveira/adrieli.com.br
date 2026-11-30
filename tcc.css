@@ -301,7 +301,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
   /* Caixa de informação (71:107): 1250 x 405 */
   .caixa-info h1 { position: absolute; left: 18px; top: 36px; margin: 0; font: 700 60px/68px "Space Mono", monospace; color: #10121b; white-space: nowrap; }
-  .caixa-info .titulo-formal { position: absolute; left: 18px; top: 149px; width: 841px; height: 151px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #000; }
+  .caixa-info .titulo-formal { position: absolute; left: 18px; top: 123px; width: 841px; height: 151px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #000; }
   .ci-pilula { position: absolute; margin: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; background: #cbee2f; color: #10121b; font-family: "Space Grotesk", sans-serif; }
   .ci-1 { left: 947.88px; top: 18px; width: 284.16px; height: 48.39px; border-radius: 175.95px; padding-left: 18.47px; font-size: 21.11px; }
   .ci-2 { left: 983.08px; top: 70.55px; width: 249.33px; height: 42.45px; border-radius: 154.38px; padding-left: 16.21px; font-size: 18.53px; }
@@ -628,3 +628,42 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-paleta .tcc-pal-pilula .tcc-seta-abre { position: absolute !important; top: 4px !important; right: 16px !important; left: auto !important; }
 }
 @media (max-width: 1099px) { .tcc-pal-texto { display: none; } }
+
+/* Alinhamento do texto corrido (desktop): mesma distância do subtítulo nas seções 04 e 07 */
+@media (min-width: 1100px) {
+  .tcc-paleta .cap-corpo > p { top: 131px; }
+  .tcc-novo .capitulo--foto .cap-corpo { margin-top: -198px; }
+}
+
+/* Hierarquia das boxes (desktop): título → 10px → subtítulo → 10px → explicação, alinhados à margem de 18px */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa .cap-cabeca > p { top: 81px; }
+  .tcc-novo .capitulo.caixa .cap-corpo > p:first-child { top: 145px; }
+  .tcc-contexto-sub { top: 99px !important; }
+  .tcc-contexto-texto:not(.tcc-texto--2) { top: 145px !important; }
+  .tcc-novo .caixa-diagnostico .cap-cabeca > p { top: 81px !important; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p { top: 181px !important; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo { top: 127px; }
+}
+body.tcc-sistema .capitulo .cap-cabeca { margin-bottom: 0; }
+body.tcc-sistema .capitulo .cap-cabeca > p { margin: 10px 0 0; }
+body.tcc-sistema .capitulo .cap-corpo { padding-top: 0; margin-top: 0; }
+body.tcc-sistema .capitulo .cap-corpo > :first-child { margin-top: 10px; }
+/* Hierarquia das boxes: título → 10px → subtítulo → 10px → explicação (fluxo e posições travadas) */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta) .cap-cabeca > p { margin-top: 4px; }
+  .tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta) .cap-corpo > p:first-child { margin-top: 10px; }
+  .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { top: 83px !important; }
+  .tcc-novo .capitulo.caixa.tcc-paleta .cap-corpo > p:first-child { top: 145px !important; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-cabeca > p { top: 81px !important; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p:first-child { top: 181px !important; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p:not(.metodo-escopo) { top: 77px !important; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo { top: 123px !important; }
+}
+body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
+@media (min-width: 1100px) {
+  .caixa-info .titulo-formal { top: 123px; }
+}
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1240px !important; }
+}
