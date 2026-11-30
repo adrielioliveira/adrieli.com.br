@@ -1675,3 +1675,8 @@ html.carregando .loader {
 /* Pílulas de título e premiações (bloco da tese e demais): quebram linha e crescem com o texto */
 .thesis-labels { flex-wrap: wrap; right: 10px; max-width: calc(100% - 20px); }
 .project-name, .project-meta { height: auto; min-height: 37px; padding: 6px 14px; line-height: 1.2; }
+
+/* Premiações: pílulas menores, em lima, no topo do bloco (tese e demais blocos da galeria) */
+.premios { position: absolute; top: 46px; left: 10px; right: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+.premios .project-meta { height: auto; min-height: 0; padding: 4px 10px; font-size: 13px; line-height: 1.2; background: #cbee2f; color: #26030a; }
+:root[data-tema="escuro"] .premios .project-meta { background: #cbee2f; color: #26030a; }
