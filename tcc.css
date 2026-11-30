@@ -593,3 +593,7 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   html body.tcc-sistema .capitulo p,
   html body.tcc-sistema .capitulo .cap-corpo > p { max-width: none; }
 }
+
+/* Capa do guia (seção 07): imagem inteira, sem recorte */
+.tcc-novo .capitulo--foto .slot--lado .capa-guia { position: static; aspect-ratio: auto; height: auto; background: none; overflow: visible; }
+.tcc-novo .capitulo--foto .slot--lado .capa-guia img { position: static; display: block; width: 100%; height: auto; }
