@@ -1432,16 +1432,16 @@ html.carregando .loader {
 
 :root[data-tema="escuro"] .site-footer {
   background: #9ba8ef;
-  color: #425399;
+  color: #26030A;
 }
 
 :root[data-tema="escuro"] .pause-button {
-  border-color: #425399;
-  color: #425399;
+  border-color: #26030A;
+  color: #26030A;
 }
 
 :root[data-tema="escuro"] .top-button {
-  color: #425399;
+  color: #26030A;
 }
 
 /* Marcas deslizando para a direita sem fim: dois grupos iguais lado a lado */

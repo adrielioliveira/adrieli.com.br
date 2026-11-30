@@ -208,6 +208,8 @@ body.tcc-sistema .caso-caixa-botao {
   padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 4px; }
+/* cartão magenta (bg-roxo): título em branco, o texto em tinta ficava ilegível */
+body.tcc-sistema .variavel.bg-roxo .caso-caixa-botao { color: #fff; }
 body.tcc-sistema .caso-caixa-botao .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
 body.tcc-sistema .caso-caixa-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
 body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
