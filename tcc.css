@@ -600,3 +600,8 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 /* Capa do guia (seção 07): imagem inteira, sem recorte */
 .tcc-novo .capitulo--foto .slot--lado .capa-guia { position: static; aspect-ratio: auto; height: auto; background: none; overflow: visible; }
 .tcc-novo .capitulo--foto .slot--lado .capa-guia img { position: static; display: block; width: 100%; height: auto; }
+
+/* Escopo do estudo: linha de leitura abaixo do cabeçalho do método (desktop) */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .metodo-escopo { position: absolute; left: 0; top: 140px; width: 1214px; margin: 0; font: 400 16px/22px "Urbanist", sans-serif; color: #26030a; }
+}
