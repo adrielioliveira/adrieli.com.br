@@ -199,7 +199,7 @@ img {
 
 .outline-button--berry {
   width: 112px;
-  color: #425399;
+  color: #26030A;
   background: #9ba8ef;
   border-color: #9ba8ef;
 }
@@ -391,7 +391,7 @@ img {
   height: 37px;
   border-radius: 999px;
   padding: 0 15px;
-  color: #fff;
+  color: #26030A;
   background: #feb3d2;
 }
 
@@ -1362,6 +1362,10 @@ html.carregando .loader {
 :root[data-tema="escuro"] .project-name,
 :root[data-tema="escuro"] .project-meta {
   color: #5e012e;
+}
+
+:root:not([data-tema="escuro"]) .card-hover-label {
+  color: #26030A;
 }
 
 :root[data-tema="escuro"] .presentation-copy,

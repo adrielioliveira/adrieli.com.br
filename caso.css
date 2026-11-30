@@ -107,6 +107,8 @@ body.tcc-sistema .cap-cabeca p {
 body.tcc-sistema .cap-corpo > * + * { margin-top: 22px; }
 body.tcc-sistema .cap-corpo > p { font: 400 18px/25px "Urbanist", sans-serif; max-width: 72ch; color: var(--t-ink); }
 body.tcc-sistema .cap-corpo h3 { font: 700 22px/27px "Space Mono", monospace; letter-spacing: -.02em; color: var(--t-ink); }
+/* títulos das pílulas de paleta: creme fixo sobre o vinho (tinta dava 1,2:1) */
+body.tcc-sistema .paleta-pilulas h3 { color: var(--branco); }
 
 /* Cartões de diagnóstico: cabeçalho verde-limão e corpo verde-floresta, como no TCC */
 body.tcc-sistema .pder { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
