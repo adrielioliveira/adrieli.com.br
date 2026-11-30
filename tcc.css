@@ -375,7 +375,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-paleta .cap-cabeca h2 { position: absolute; left: 67px; top: 0; margin: 0; font: 700 40px/71px "Space Mono", monospace; color: #26030a; white-space: nowrap; }
   .tcc-paleta .cap-cabeca > p { position: absolute; left: 0; top: 79px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
   .tcc-paleta .cap-corpo { position: static; }
-  .tcc-paleta .cap-corpo > p { position: absolute; left: 18px; top: 134px; width: 1214px; max-width: none; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
+  .tcc-paleta .cap-corpo > p { position: absolute; left: 18px; top: 134px; width: 1214px; max-width: none; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #26030a; }
   .tcc-paleta .pder { display: none; }
   .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
