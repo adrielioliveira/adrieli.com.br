@@ -133,6 +133,10 @@ topButton?.addEventListener("click", () => {
   document.body.appendChild(defs);
 
   const pagina = document.querySelector("main.site-shell");
+  // canvas de 1920px escalado à largura da janela (desktop), como nas páginas do TCC
+  const zoomCanvas = () => document.documentElement.style.setProperty("--z", document.documentElement.clientWidth / 1920);
+  zoomCanvas();
+  window.addEventListener("resize", zoomCanvas);
   const aba = document.querySelector(".tab-percepcao");
   const painel = document.createElement("div");
   painel.className = "sim-painel";

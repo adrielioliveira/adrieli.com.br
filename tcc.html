@@ -364,11 +364,11 @@
         </header>
         <div class="cap-corpo">
           <p>I planned the launch for the first half of 2025. It took place in 2026, at Mix PP, during my main talk.</p>
-          <blockquote>
-            <p class="citacao">“Creative (Re)Vision: Accessibility as Method in Inclusive Brand Design”</p>
-            <p class="citacao-autor">Main talk, Mix PP 2026</p>
-          </blockquote>
-          <div class="galeria" role="region" aria-label="Photos from the Mix PP launch" tabindex="0">
+          <div class="galeria" role="region" aria-label="Photos from the Mix PP launch">
+            <div class="g-item g-citacao">
+              <p class="citacao">“Creative (Re)Vision: Accessibility as Method in Inclusive Brand Design”</p>
+              <p class="citacao-autor">Main talk, Mix PP 2026</p>
+            </div>
             <div class="g-row">
             <figure class="g-item g-palestra">
               <div class="slot-img"><img src="tcc/mixpp-palestra.jpg" alt="The speaker on stage at the university auditorium, holding a microphone, beside the Brazilian and Rio Grande do Sul flags. The screen behind her shows the rooster mascot in orange and white and the outline version of the symbol."></div>
@@ -426,10 +426,6 @@
     </section>
 
     <a class="proximo" href="sensa.html"><div><span>next project</span><br><strong>Sensa<em>!</em></strong></div><i aria-hidden="true">→</i></a>
-      <footer class="rodape-simples">
-    <p>© <span class="ano"></span> Adrieli Both de Oliveira</p>
-    <a href="#conteudo">back to top ↑</a>
-  </footer>
     </main>
   </div>
 
@@ -437,7 +433,7 @@
   (function(){
     var pct=document.getElementById('tcc-percepcao');
     if(pct) pct.addEventListener('click',function(){var b=document.querySelector('.sim-botao'); if(b) b.click();});
-    function zoomCanvas(){ var z=Math.min(1, window.innerWidth/1920); document.documentElement.style.setProperty('--z', z); }
+    function zoomCanvas(){ var z=document.documentElement.clientWidth/1920; document.documentElement.style.setProperty('--z', z); }
     zoomCanvas(); window.addEventListener('resize', zoomCanvas);
     function corteDasPilulas(){
       document.querySelectorAll('.caixa-info .case-meta > div').forEach(function(p){
