@@ -516,3 +516,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (min-width: 1100px) {
   .tcc-novo .proximo { width: 100%; margin-left: 0; margin-right: 0; box-sizing: border-box; }
 }
+
+/* Caixas de fluxo (capítulos, capa do caso, próximo projeto): 18px de margem interna nos dois lados.
+   O contêiner interno (1200px centralizados) é zerado para o texto começar exatamente a 18px da borda. As caixas da Figma (informações, contexto, diagnóstico, método, paleta) ficam como estão. */
+body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]),
+body.tcc-novo.tcc-sistema .case-hero,
+body.tcc-novo.tcc-sistema .proximo { padding-left: 18px; padding-right: 18px; }
+body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) > .container,
+body.tcc-novo.tcc-sistema .case-hero > .container { width: auto; max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+
+/* Rodapé dentro da galeria: mesma margem interna de 18px nos dois lados */
+body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
