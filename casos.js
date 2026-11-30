@@ -38,6 +38,7 @@
       b.addEventListener("click", function () {
         var abrir = item.classList.contains("aberto") === false;
         caixas.forEach(function (c) { c.item.classList.remove("aberto"); c.botao.setAttribute("aria-expanded", "false"); });
+        b.classList.add("animar");
         if (abrir) { item.classList.add("aberto"); b.setAttribute("aria-expanded", "true"); }
       });
     });
