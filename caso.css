@@ -242,3 +242,8 @@ body.tcc-sistema .pder-texto { display: grid; grid-template-rows: 0fr; transitio
 body.tcc-sistema .pder-texto-dentro { overflow: hidden; min-height: 0; }
 body.tcc-sistema .pder-item.aberto .pder-texto { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) { body.tcc-sistema .pder-texto { transition: none; } }
+
+/* Cartões das variáveis: o texto aparece aos poucos ao abrir, como o Objective */
+body.tcc-sistema .caso-caixa-texto p { opacity: 0; transition: opacity 240ms ease; }
+body.tcc-sistema .variavel.aberto .caso-caixa-texto p { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto p { transition: none; } }
