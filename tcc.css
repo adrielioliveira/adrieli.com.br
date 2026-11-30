@@ -147,6 +147,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   }
   .tcc-modulo { transform: scale(var(--ms, 1)); transform-origin: top right; }
   .tcc-lateral { background: var(--lat-bg, transparent); }
+  :root[data-tema="escuro"] .tcc-lateral { background: #26030a; }
   .tcc-galeria { width: 1280px; margin-left: -1px; }
   .tcc-barra { margin-left: -2px; }
   .tcc-modulo { height: 100%; }
