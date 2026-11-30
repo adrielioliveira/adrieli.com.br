@@ -9,7 +9,7 @@
   });
 
   function zoomCanvas() {
-    var z = Math.min(1, window.innerWidth / 1920);
+    var z = document.documentElement.clientWidth / 1920;
     document.documentElement.style.setProperty('--z', z);
   }
   zoomCanvas();
