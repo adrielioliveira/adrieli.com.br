@@ -47,29 +47,27 @@ topButton?.addEventListener("click", () => {
   });
 });
 
-/* Tela de carregamento: fica no mínimo 1,5 s, sai quando a página termina
-   de carregar (no máximo 3,5 s) ou no primeiro clique/tecla. Marca a visita. */
+/* Tela de carregamento: fica na tela até o site carregar por completo (página, imagens e fontes).
+   Fica no mínimo 8 s e sai só depois disso. Aparece em toda visita. */
 (function () {
   const raiz = document.documentElement;
   const loader = document.getElementById("loader");
   if (!loader || !raiz.classList.contains("carregando")) return;
-  try { sessionStorage.setItem("intro", "1"); } catch (e) {}
-  const inicio = performance.now();
-  let saiu = false;
   function sair() {
-    if (saiu) return;
-    saiu = true;
     loader.classList.add("saindo");
     const status = document.getElementById("loader-status");
     if (status) status.textContent = "";
     setTimeout(() => { raiz.classList.remove("carregando"); loader.remove(); }, 950);
   }
-  const quandoPronto = () => setTimeout(sair, Math.max(0, 1700 - (performance.now() - inicio)));
-  if (document.readyState === "complete") quandoPronto();
-  else addEventListener("load", quandoPronto, { once: true });
-  setTimeout(sair, 3500);
-  loader.addEventListener("click", sair);
-  addEventListener("keydown", sair, { once: true });
+  const paginaCarregada = document.readyState === "complete"
+    ? Promise.resolve()
+    : new Promise((ok) => addEventListener("load", ok, { once: true }));
+  const imagens = Promise.all([...document.images].map((img) => img.complete ? null : new Promise((ok) => {
+    img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
+  })));
+  const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
+  const minimo = new Promise((ok) => setTimeout(ok, 8000));
+  Promise.all([paginaCarregada, imagens, fontes, minimo]).then(sair);
 })();
 
 /* Olho do cartão de apresentação: a pupila acompanha o mouse, dentro da esclera */
