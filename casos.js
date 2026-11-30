@@ -1,5 +1,5 @@
 /* Mecanismo do TCC nas páginas de caso:
-   - grupos de diagnóstico (Problem, Decision, Evidence, Result) viram pílulas com seta e painel, como na paleta;
+   - grupos de diagnóstico (Problem, Decision, Evidence, Result) abrem no próprio cartão, como o Objective do TCC;
    - cartões de conteúdo expansível (ex.: as variáveis da pesquisa) abrem como as caixas do contexto, uma de cada vez. */
 (function () {
   var MASCARA = { claro: 'assets/tcc/seta-paleta.svg', escuro: 'assets/tcc/seta-contexto-2.svg' };
@@ -17,37 +17,30 @@
     return s;
   }
 
-  // 1) Diagnóstico: pílulas + painel
-  document.querySelectorAll('.pder').forEach(function (grupo, gi) {
-    var itens = Array.prototype.filter.call(grupo.children, function (c) { return c.classList.contains('pder-item'); });
-    if (!itens.length) return;
-    var linha = document.createElement('div'); linha.className = 'caso-pilulas';
-    var painel = document.createElement('div'); painel.className = 'caso-painel'; painel.hidden = true;
-    painel.id = 'caso-painel-' + gi;
-    var botoes = [];
+  // 1) Diagnóstico: cada cartão abre no próprio lugar, como o Objective do TCC (uma caixa aberta por vez)
+  document.querySelectorAll(".pder").forEach(function (grupo, gi) {
+    var itens = Array.prototype.filter.call(grupo.children, function (c) { return c.classList.contains("pder-item"); });
+    var caixas = [];
     itens.forEach(function (item, i) {
-      var tag = item.querySelector('.pder-tag');
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'caso-pilula';
-      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', painel.id);
-      b.appendChild(document.createTextNode(tag ? tag.textContent.trim() : 'Item ' + (i + 1)));
+      var tag = item.querySelector(".pder-tag"), p = item.querySelector("p");
+      if (!tag || !p) return;
+      var id = "pder-" + gi + "-" + i;
+      var texto = document.createElement("div"); texto.className = "pder-texto";
+      var dentro = document.createElement("div"); dentro.className = "pder-texto-dentro";
+      p.id = id; p.parentNode.insertBefore(texto, p); dentro.appendChild(p); texto.appendChild(dentro);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pder-tag pder-cabeca";
+      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
+      b.appendChild(document.createTextNode(tag.textContent.trim()));
       b.appendChild(seta(MASCARA.claro));
-      linha.appendChild(b); botoes.push(b);
-      b.addEventListener('click', function () { abrir(i); });
+      tag.replaceWith(b);
+      caixas.push({ item: item, botao: b });
+      b.addEventListener("click", function () {
+        var abrir = item.classList.contains("aberto") === false;
+        caixas.forEach(function (c) { c.item.classList.remove("aberto"); c.botao.setAttribute("aria-expanded", "false"); });
+        if (abrir) { item.classList.add("aberto"); b.setAttribute("aria-expanded", "true"); }
+      });
     });
-    function abrir(i) {
-      if (!painel.hidden && painel.dataset.i === String(i)) {
-        painel.hidden = true; botoes[i].setAttribute('aria-expanded', 'false'); return;
-      }
-      painel.innerHTML = itens[i].innerHTML;
-      painel.dataset.i = String(i);
-      painel.hidden = false;
-      botoes[i].classList.add('animar');
-      botoes.forEach(function (b, k) { b.setAttribute('aria-expanded', String(k === i)); });
-    }
-    grupo.parentNode.insertBefore(linha, grupo);
-    grupo.parentNode.insertBefore(painel, grupo.nextSibling);
-    grupo.hidden = true;
   });
 
   // 2) Conteúdo expansível: cartões com título e texto, uma caixa aberta por vez
