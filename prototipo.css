@@ -1671,3 +1671,7 @@ html.carregando .loader {
 /* Botão Research: fundo #183900 e texto #CBEE2F, nos dois temas */
 .work-tabs > button:first-child,
 :root[data-tema="escuro"] .work-tabs > button:first-child { background: #183900; color: #CBEE2F; }
+
+/* Pílulas de título e premiações (bloco da tese e demais): quebram linha e crescem com o texto */
+.thesis-labels { flex-wrap: wrap; right: 10px; max-width: calc(100% - 20px); }
+.project-name, .project-meta { height: auto; min-height: 37px; padding: 6px 14px; line-height: 1.2; }
