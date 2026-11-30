@@ -48,12 +48,11 @@ topButton?.addEventListener("click", () => {
 });
 
 /* Tela de carregamento: fica na tela até o site carregar por completo (página, imagens e fontes).
-   Fica no mínimo 8 s e sai só depois disso. Marca a visita. */
+   Fica no mínimo 8 s e sai só depois disso. Aparece em toda visita. */
 (function () {
   const raiz = document.documentElement;
   const loader = document.getElementById("loader");
   if (!loader || !raiz.classList.contains("carregando")) return;
-  try { sessionStorage.setItem("intro", "1"); } catch (e) {}
   function sair() {
     loader.classList.add("saindo");
     const status = document.getElementById("loader-status");
