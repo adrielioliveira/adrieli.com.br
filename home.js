@@ -48,7 +48,7 @@ topButton?.addEventListener("click", () => {
 });
 
 /* Tela de carregamento: fica na tela até o site carregar por completo (página, imagens e fontes).
-   Não sai por tempo nem por clique. Marca a visita. */
+   Fica no mínimo 8 s e sai só depois disso. Marca a visita. */
 (function () {
   const raiz = document.documentElement;
   const loader = document.getElementById("loader");
@@ -67,7 +67,8 @@ topButton?.addEventListener("click", () => {
     img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
   })));
   const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.all([paginaCarregada, imagens, fontes]).then(sair);
+  const minimo = new Promise((ok) => setTimeout(ok, 8000));
+  Promise.all([paginaCarregada, imagens, fontes, minimo]).then(sair);
 })();
 
 /* Olho do cartão de apresentação: a pupila acompanha o mouse, dentro da esclera */
