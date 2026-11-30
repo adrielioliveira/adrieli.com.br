@@ -605,3 +605,10 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 @media (min-width: 1100px) {
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .metodo-escopo { position: absolute; left: 0; top: 140px; width: 1214px; margin: 0; font: 400 16px/22px "Urbanist", sans-serif; color: #26030a; }
 }
+
+/* Piece vs. simulations (desktop): textos e cartões ocupam a largura toda da caixa, com 18px de margem */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p,
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > .leitura-tecnica,
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p.nota { width: 1214px; max-width: none; }
+}
