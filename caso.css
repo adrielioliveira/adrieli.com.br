@@ -174,3 +174,41 @@ body.tcc-sistema .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
   body.tcc-sistema .tcc-shell--sem-lateral { padding-left: 0; }
   body.tcc-sistema .tcc-shell--sem-lateral .tcc-galeria { margin-left: auto; margin-right: auto; }
 }
+
+/* Mecanismo da paleta do TCC nos cartões de diagnóstico: pílula com seta + painel.
+   Os assets (seta-paleta.svg, seta-setinha.svg) e a animação (seta-abre/seta-fecha) vêm do tcc.css. */
+body.tcc-sistema .pder[hidden] { display: none !important; }
+body.tcc-sistema .caso-pilulas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+body.tcc-sistema .caso-pilula {
+  position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px;
+  height: 80px; box-sizing: border-box; padding: 0 0 0 25px; border: 0; border-radius: 25px;
+  background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left;
+  white-space: nowrap; cursor: pointer; --seta-cor: #26030a;
+}
+body.tcc-sistema .caso-pilula .caso-seta { position: relative; left: auto; top: auto; flex: none; margin-right: 4px; }
+body.tcc-sistema .caso-pilula:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+body.tcc-sistema .caso-painel {
+  margin-top: 16px; padding: 26px 32px 30px; border-radius: 30px; box-sizing: border-box;
+  background: var(--t-forest); color: var(--t-lime);
+}
+body.tcc-sistema .caso-painel[hidden] { display: none; }
+body.tcc-sistema .caso-painel .pder-tag {
+  display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; color: var(--t-lime);
+  font: 800 26px/31px "Urbanist", sans-serif; text-transform: uppercase; letter-spacing: 0;
+}
+body.tcc-sistema .caso-painel .pder-tag i { display: none; }
+body.tcc-sistema .caso-painel p { margin: 0; font: 400 20px/26px "Urbanist", sans-serif; color: var(--t-lime); }
+
+/* Caixas de conteúdo expansível (mecanismo do contexto do TCC): título com seta; o texto abre na própria caixa */
+body.tcc-sistema .caso-caixa-h { margin: 0; }
+body.tcc-sistema .caso-caixa-botao {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 4px; }
+body.tcc-sistema .caso-caixa-botao .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
+body.tcc-sistema .caso-caixa-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
+body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
+body.tcc-sistema .caso-caixa-texto p { margin: 12px 0 0; }
+body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto { transition: none; } }
