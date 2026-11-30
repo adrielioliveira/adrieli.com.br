@@ -288,7 +288,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico { position: relative; }
-  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 453px; top: 1300px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: #26030a; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1300px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: #26030a; }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
 }
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: #fff; }
@@ -334,8 +334,10 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .caixa-diagnostico .pder-item > p { position: absolute; left: 22px; top: 57px; z-index: 1; width: 247.25px; height: 361px; margin: 0; font: 400 14px/20.1px "Urbanist", sans-serif; color: #cbee2f; }
   .tcc-novo .caixa-diagnostico .pder-item strong { font-weight: 600; }
   .tcc-novo .caixa-diagnostico .rng-grade { position: absolute; left: 28px; top: 774px; width: 1188px; margin: 0; display: grid; grid-template-columns: 369.02px 369.02px 369.02px; column-gap: 40.6px; }
-  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 36px; top: 1060px; width: 1173px; height: 282px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
-  .tcc-novo .caixa-diagnostico .amostra-texto { max-width: 530px; }
+  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 18px; top: 1060px; width: 1214px; height: 282px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
+  .tcc-novo .caixa-diagnostico .amostra-texto { max-width: none; }
+  .tcc-novo .caixa-diagnostico .amostra-destaque { font-size: 70px; line-height: 84px; }
+  .tcc-novo .caixa-diagnostico .amostra-texto p:not(.amostra-rotulo):not(.amostra-destaque) { font: 400 20px/26px "Urbanist", sans-serif; }
   .tcc-novo .caixa-diagnostico .amostra-texto strong { font-weight: 600; }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { height: 36px; }
   .tcc-linha-diag { position: absolute; left: 326px; width: 598px; }
