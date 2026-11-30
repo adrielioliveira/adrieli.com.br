@@ -1687,3 +1687,19 @@ html.carregando .loader {
 /* Nenhum bloco da galeria tem traçado de seleção */
 .research-card.is-selected,
 .research-card.is-selected:hover { box-shadow: none; }
+
+/* Estrelinha nas pílulas de premiação */
+.premios .project-meta::before {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Galeria da Home (desktop): tese 904px e Master's 550px; os demais blocos mantêm as larguras anteriores (300, 850 e 300) */
+@media (min-width: 1100px) {
+  .work-grid { grid-template-columns: 300px 599px 246px 299px; justify-content: start; }
+  .work-tile--archive { grid-column: 1; }
+  .work-tile--experiments { grid-column: 2 / 4; }
+  .work-tile--portrait { grid-column: 3 / 5; }
+  .work-tile--editorial { grid-column: 4; }
+}
