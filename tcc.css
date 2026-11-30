@@ -13,7 +13,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
 /* Módulo de projetos: não rola com a página */
 .tcc-lateral { position: static; }
-.tcc-modulo { position: relative; width: 640px; height: 935px; margin-top: 0; background: #fff; border-radius: 20px; box-sizing: border-box; }
+.tcc-modulo { position: relative; width: 640px; height: 1065px; margin-top: 0; background: #fff; border-radius: 20px; box-sizing: border-box; }
 .tcc-voltar {
   position: absolute; left: 486px; top: 16px; width: 141px; height: 43px;
   display: grid; place-items: center; border-radius: 10000px; background: #ff6533;
@@ -21,14 +21,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 }
 .tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
-.tcc-item { position: absolute; left: 53px; width: 587px; height: 150px; }
+.tcc-item { position: absolute; left: 53px; width: 587px; height: 176px; }
 .tcc-pilula { position: absolute; inset: 0; background: #d2f049; border-radius: 100px 0 0 100px; }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
-.tcc-ano { position: absolute; left: 38px; top: 61px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
-.tcc-linha { position: absolute; left: 113px; top: 45px; height: 60px; border-left: 1px solid #000; }
+.tcc-ano { position: absolute; left: 38px; top: 74px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
+.tcc-linha { position: absolute; left: 113px; top: 58px; height: 60px; border-left: 1px solid #000; }
 .tcc-item { overflow: hidden; border-radius: 100px 0 0 100px; }
 .tcc-titulo {
-  position: absolute; left: 133px; right: 16px; top: 54px; height: 43px; overflow: hidden;
+  position: absolute; left: 133px; right: 16px; top: 67px; height: 43px; overflow: hidden;
   font: 400 30px/38px "Space Grotesk", sans-serif; color: #000;
 }
 .tcc-texto { display: block; white-space: nowrap; transform: translateX(0); transition: transform var(--dur, 2s) ease-in-out; }
@@ -299,8 +299,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 
 /* ===== Figma 71:101 — posições exatas (desktop, ≥1100px). Coordenadas do próprio nó. ===== */
 @media (min-width: 1100px) {
-  /* Módulo (71:328): 640 x 935, branco, sem raio */
-  .tcc-modulo { height: 935px; border-radius: 0; }
+  /* Módulo (71:328, ajustado): 640 x 1065, branco, sem raio. Os cinco projetos ocupam a altura toda */
+  .tcc-modulo { height: 1065px; border-radius: 0; }
 
   /* Caixa de informação (71:107): 1250 x 405 */
   .caixa-info h1 { position: absolute; left: 38px; top: 36px; margin: 0; font: 700 60px/68px "Space Mono", monospace; color: #10121b; white-space: nowrap; }
