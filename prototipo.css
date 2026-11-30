@@ -1706,3 +1706,10 @@ html.carregando .loader {
 
 /* A tela de carregamento não pode criar rolagem lateral: o conteúdo dela fica cortado dentro da própria tela */
 .loader { overflow: hidden; }
+
+/* Capa da Sensa! (Home): imagem de fundo do bloco estreito; as pílulas ficam por cima */
+.research-card[data-project="archive"] {
+  background-image: url("assets/home/sensa-capa.webp");
+  background-size: cover;
+  background-position: center;
+}
