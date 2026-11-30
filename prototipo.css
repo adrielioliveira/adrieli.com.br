@@ -1687,3 +1687,10 @@ html.carregando .loader {
 /* Nenhum bloco da galeria tem traçado de seleção */
 .research-card.is-selected,
 .research-card.is-selected:hover { box-shadow: none; }
+
+/* Estrelinha nas pílulas de premiação */
+.premios .project-meta::before {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
