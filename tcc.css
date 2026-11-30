@@ -161,6 +161,22 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #fff; color: #fff; }
 :root[data-tema="escuro"] .tcc-pilula { background: #870842; }
 
+/* Tema escuro: texto sobre os cartões escuros é branco; as cores fixas em tinta ficavam ilegíveis */
+:root[data-tema="escuro"] .tcc-novo .rng figcaption,
+:root[data-tema="escuro"] .tcc-novo .rng-escala span,
+:root[data-tema="escuro"] .tcc-novo .amostra-texto p,
+:root[data-tema="escuro"] .tcc-novo .amostra-texto p strong,
+:root[data-tema="escuro"] .tcc-novo .citacao,
+:root[data-tema="escuro"] .tcc-novo .pder-tag,
+:root[data-tema="escuro"] .tcc-novo .checagens li,
+:root[data-tema="escuro"] .tcc-novo .especime p,
+:root[data-tema="escuro"] .tcc-novo .btn-escuro,
+:root[data-tema="escuro"] .pular { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .capitulo .cap-corpo,
+:root[data-tema="escuro"] .tcc-novo .capitulo .sim-grade figcaption,
+:root[data-tema="escuro"] .tcc-novo .capitulo .leitura-tecnica strong,
+:root[data-tema="escuro"] .tcc-novo .capitulo .g-item figcaption strong { color: #fff; }
+
 /* Celular e telas menores que a galeria */
 @media (max-width: 1099px) {
   .caixa-info .case-lead { position: static; width: auto; }
@@ -480,3 +496,14 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-novo .acess-texto[hidden] { display: none; }
 :root[data-tema="escuro"] .tcc-novo .acess-texto { color: #fff; }
 :root[data-tema="escuro"] .tcc-novo .ler-acess { background: #f4e7dc; color: #26030a; }
+
+/* Seção 07 (desktop): a foto fica na coluna da direita, no espaço que estava vazio; no celular segue embaixo do texto */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo--foto .cap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 500px; column-gap: 40px; align-items: start; }
+  .tcc-novo .capitulo--foto .cap-cabeca { grid-column: 1; grid-row: 1; }
+  .tcc-novo .capitulo--foto .cap-corpo { grid-column: 1; grid-row: 2; }
+  .tcc-novo .capitulo--foto .slot--lado { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+@media (max-width: 1099px) {
+  .tcc-novo .capitulo--foto .slot--lado { margin-top: 16px; }
+}
