@@ -667,3 +667,6 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 @media (min-width: 1100px) {
   .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1240px !important; }
 }
+
+/* Porcentagens da survey (Diagnosis): o % tem o mesmo tamanho, peso e cor do número, Urbanist 700 80px #26030A */
+.tcc-novo .rng-num small { font-size: inherit; font-weight: inherit; color: inherit; }
