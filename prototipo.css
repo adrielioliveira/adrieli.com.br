@@ -1680,3 +1680,6 @@ html.carregando .loader {
 .premios { position: absolute; top: 12px; left: 10px; right: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
 .premios .project-meta { height: auto; min-height: 0; padding: 4px 10px; font-size: 13px; line-height: 1.2; background: #cbee2f; color: #26030a; }
 :root[data-tema="escuro"] .premios .project-meta { background: #cbee2f; color: #26030a; }
+
+/* Bloco da undergrad thesis: sem o traçado rosa de seleção */
+.research-card--thesis.is-selected { box-shadow: none; }
