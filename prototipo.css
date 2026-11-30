@@ -1667,3 +1667,7 @@ html.carregando .loader {
 }
 .work-tabs > button:first-child:hover { filter: brightness(.9); }
 .work-tabs > button:first-child:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+
+/* Botão Research: fundo #183900 e texto #CBEE2F, nos dois temas */
+.work-tabs > button:first-child,
+:root[data-tema="escuro"] .work-tabs > button:first-child { background: #183900; color: #CBEE2F; }
