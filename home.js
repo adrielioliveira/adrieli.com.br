@@ -52,7 +52,8 @@ topButton?.addEventListener("click", () => {
 (function () {
   const raiz = document.documentElement;
   const loader = document.getElementById("loader");
-  if (!loader || !raiz.classList.contains("carregando")) return;
+  if (!loader) return;
+  if (!raiz.classList.contains("carregando")) { loader.remove(); return; }
   function sair() {
     loader.classList.add("saindo");
     const status = document.getElementById("loader-status");

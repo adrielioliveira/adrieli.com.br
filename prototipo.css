@@ -1703,3 +1703,6 @@ html.carregando .loader {
   .work-tile--portrait { grid-column: 3 / 5; }
   .work-tile--editorial { grid-column: 4; }
 }
+
+/* A tela de carregamento não pode criar rolagem lateral: o conteúdo dela fica cortado dentro da própria tela */
+.loader { overflow: hidden; }
