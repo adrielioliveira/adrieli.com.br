@@ -628,3 +628,9 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-paleta .tcc-pal-pilula .tcc-seta-abre { position: absolute !important; top: 4px !important; right: 16px !important; left: auto !important; }
 }
 @media (max-width: 1099px) { .tcc-pal-texto { display: none; } }
+
+/* Alinhamento do texto corrido (desktop): mesma distância do subtítulo nas seções 04 e 07 */
+@media (min-width: 1100px) {
+  .tcc-paleta .cap-corpo > p { top: 131px; }
+  .tcc-novo .capitulo--foto .cap-corpo { margin-top: -201px; }
+}
