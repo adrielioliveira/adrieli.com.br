@@ -38,7 +38,15 @@
   g.innerHTML=f;g.style.gridTemplateColumns="repeat("+cols+","+c+"px)";g.style.gridAutoRows=c+"px";document.getElementById("loader-status").textContent="Loading portfolio";})();</script>
     <a class="pular" href="#conteudo">Skip to content</a>
     <div class="tcc-shell">
-    <aside class="tcc-lateral" aria-label="Projetos de pesquisa">
+
+    <main id="conteudo" class="tcc-galeria">
+      <nav class="tcc-barra" aria-label="Página">
+        <a class="tcc-barra-info" href="index.html#info">Info</a>
+        <a class="tcc-barra-contato" href="index.html#contact">Contact</a>
+        <button type="button" class="tcc-barra-percepcao" id="tcc-percepcao" aria-controls="sim-painel" aria-expanded="false"><img src="assets/prototipo/olho-aba.svg" alt="">Color Perception</button>
+        <button type="button" class="tcc-barra-tema" aria-label="Dark / light" aria-pressed="false"><img src="assets/prototipo/lua.svg" alt="" class="tcc-tema-lua" data-escuro="assets/prototipo/sol-clara.svg"><span class="tcc-tema-bola"><img src="assets/prototipo/sol.svg" alt="" data-escuro="assets/prototipo/lua-escura.svg"></span></button>
+      </nav>
+      <aside class="tcc-lateral" aria-label="Projetos de pesquisa">
       <div class="tcc-modulo">
         <a class="tcc-voltar" href="index.html#work">← BACK</a>
         <svg class="tcc-olho" role="img" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="81.2" viewBox="0 0 56 81.2" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -63,14 +71,6 @@
         </ul>
       </div>
     </aside>
-
-    <main id="conteudo" class="tcc-galeria">
-      <nav class="tcc-barra" aria-label="Página">
-        <a class="tcc-barra-info" href="index.html#info">Info</a>
-        <a class="tcc-barra-contato" href="index.html#contact">Contact</a>
-        <button type="button" class="tcc-barra-percepcao" id="tcc-percepcao" aria-controls="sim-painel" aria-expanded="false"><img src="assets/prototipo/olho-aba.svg" alt="">Color Perception</button>
-        <button type="button" class="tcc-barra-tema" aria-label="Dark / light" aria-pressed="false"><img src="assets/prototipo/lua.svg" alt="" class="tcc-tema-lua" data-escuro="assets/prototipo/sol-clara.svg"><span class="tcc-tema-bola"><img src="assets/prototipo/sol.svg" alt="" data-escuro="assets/prototipo/lua-escura.svg"></span></button>
-      </nav>
 
       <section class="caixa-info" aria-labelledby="titulo-caso">
         <h1 id="titulo-caso">Color first.</h1>
@@ -460,6 +460,9 @@
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(corteTudo); else corteTudo();
     window.addEventListener('resize', corteDosProjetos);
     window.addEventListener('resize', corteDasPilulas);
+    // celular: a faixa de projetos abre com a página atual à vista, com um pedaço do item anterior à esquerda
+    var lista=document.querySelector('.tcc-lista'), atual=document.querySelector('.tcc-item[aria-current]');
+    if(lista && atual && window.innerWidth<1100){ lista.scrollLeft += atual.getBoundingClientRect().left-lista.getBoundingClientRect().left-56; }
     var tema=document.querySelector('.tcc-barra-tema');
     function aplicaTema(escuro){
       var e=document.documentElement; e.dataset.tema=escuro?'escuro':'claro';

@@ -164,19 +164,37 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Celular e telas menores que a galeria */
 @media (max-width: 1099px) {
   .caixa-info .case-lead { position: static; width: auto; }
-  .tcc-shell { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
-  .tcc-lateral { position: static; height: auto; min-height: 0; }
-  .tcc-modulo { width: 100%; height: auto; padding: 16px; display: grid; gap: 12px; }
-  .tcc-voltar { position: static; justify-self: end; }
-  .tcc-olho { position: static; }
-  .tcc-item { position: relative; left: 0; top: auto !important; width: auto; height: 128px; }
-  .tcc-ano { left: 16px; top: 36px; }
-  .tcc-linha { left: 80px; top: 16px; height: 68px; }
-  .tcc-titulo { left: 100px; right: 16px; top: 20px; height: auto; overflow: visible; font-size: 26px; line-height: 30px; }
-  .tcc-texto { white-space: normal; transform: none; }
+  /* Ordem no celular: a barra de navegação já vem primeiro no HTML; depois o seletor de projetos, depois o caso */
   .tcc-galeria { width: 100%; padding: 8px 0 0; }
+  .tcc-shell { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
+  .tcc-lateral { position: static; width: 100%; height: auto; min-height: 0; }
+  .tcc-modulo { width: 100%; height: auto; padding: 12px 16px; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 12px 16px; }
+  .tcc-voltar { position: static; grid-column: 2; grid-row: 1; justify-self: end; }
+  .tcc-olho { position: static; grid-column: 1; grid-row: 1; width: 36px; height: 52px; }
+  /* Seletor horizontal: uma faixa de pílulas que desliza, a página atual em tinta */
+  .tcc-lista { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 8px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .tcc-item { position: relative; left: 0; top: auto !important; flex: 0 0 auto; width: auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 16px; border-radius: 100px; overflow: visible; background: #d2f049; scroll-snap-align: start; }
+  .tcc-item:nth-child(2) .tcc-titulo { left: auto; }
+  .tcc-pilula { display: none; }
+  .tcc-ano { position: static; font: 400 18px/24px "Space Grotesk", sans-serif; color: #000; }
+  .tcc-linha { position: static; height: 26px; border-left: 1px solid #000; }
+  .tcc-titulo { position: static; height: auto; overflow: visible; font: 400 20px/24px "Space Grotesk", sans-serif; color: #000; white-space: nowrap; }
+  .tcc-texto { white-space: nowrap; transform: none; }
+  .tcc-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .tcc-titulo a:focus { outline: none; }
+  .tcc-item:focus-within { outline: 3px solid #ff6533; outline-offset: 3px; }
+  .tcc-item[aria-current="page"] { background: #26030a; }
+  .tcc-item[aria-current="page"] .tcc-ano, .tcc-item[aria-current="page"] .tcc-titulo { color: #f4e7dc; }
+  .tcc-item[aria-current="page"] .tcc-linha { border-color: #f4e7dc; }
+  :root[data-tema="escuro"] .tcc-item { background: #870842; }
+  :root[data-tema="escuro"] .tcc-item .tcc-ano, :root[data-tema="escuro"] .tcc-item .tcc-titulo { color: #fff; }
+  :root[data-tema="escuro"] .tcc-item .tcc-linha { border-color: #fff; }
+  :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: #f4e7dc; }
+  :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-ano, :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-titulo { color: #26030a; }
+  :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-linha { border-color: #26030a; }
   .tcc-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: auto; padding: 6px; box-sizing: border-box; }
   .tcc-barra a, .tcc-barra button { position: relative; top: auto; left: auto !important; }
+  .tcc-barra-percepcao { flex: 1 1 auto; }
   .tcc-barra, .caixa-info, .tcc-novo .capitulo.caixa, .tcc-novo .rodape-simples { width: 100%; }
   .caixa-info { height: auto; padding: 24px; display: grid; gap: 16px; }
   .caixa-info h1, .caixa-info .titulo-formal, .caixa-info .case-meta { position: static; width: auto; }

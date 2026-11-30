@@ -28,6 +28,12 @@
   else corteDosProjetos();
   window.addEventListener('resize', corteDosProjetos);
 
+  // celular: a faixa de projetos abre com a página atual à vista, com um pedaço do item anterior à esquerda
+  var lista = document.querySelector('.tcc-lista'), atual = document.querySelector('.tcc-item[aria-current]');
+  if (lista && atual && window.innerWidth < 1100) {
+    lista.scrollLeft += atual.getBoundingClientRect().left - lista.getBoundingClientRect().left - 56;
+  }
+
   var tema = document.querySelector('.tcc-barra-tema');
   function aplicaTema(escuro) {
     var e = document.documentElement;
