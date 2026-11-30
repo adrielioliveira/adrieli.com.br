@@ -270,7 +270,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-contexto-cabeca { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 16px; }
 .tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: #bcf36c; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
 .tcc-contexto h2 { margin: 0; font: 700 40px/71px "Space Mono", monospace; color: #26030a; }
-.tcc-contexto-sub { position: absolute; left: 18px; top: 83px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
+.tcc-contexto-sub { position: absolute; left: 18px; top: 95px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
 .tcc-contexto-texto { position: absolute; left: 18px; width: 1214px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #000; }
 .tcc-etapa { position: absolute; width: 500px; height: 80px; box-sizing: border-box; padding: 0 25px; border-radius: 25px; display: flex; align-items: center; font: 600 34px/48px "Urbanist", sans-serif; }
 .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
@@ -288,7 +288,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico { position: relative; }
-  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1300px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: #26030a; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1240px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: #26030a; }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
 }
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: #fff; }
@@ -316,15 +316,15 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 
   /* Diagnosis (98:1821): 1250 x 1380 */
-  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: 1250px; height: 1360px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: 1250px; height: 1300px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
   .tcc-novo .caixa-diagnostico .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-novo .caixa-diagnostico .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-novo .caixa-diagnostico .cap-cabeca .cap-num { position: absolute; left: 0; top: 0; margin: 0; }
   .tcc-novo .caixa-diagnostico .cap-cabeca h2 { position: absolute; left: 67px; top: 0; margin: 0; font: 700 40px/71px "Space Mono", monospace; white-space: nowrap; }
-  .tcc-novo .caixa-diagnostico .cap-cabeca > p { position: absolute; left: 0; top: 91px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; }
+  .tcc-novo .caixa-diagnostico .cap-cabeca > p { position: absolute; left: 0; top: 76px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; }
   .tcc-novo .caixa-diagnostico .cap-corpo { position: static; }
-  .tcc-novo .caixa-diagnostico .cap-corpo > p { position: absolute; left: 18px; top: 202px; width: 1214px; height: 72px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; }
-  .tcc-novo .caixa-diagnostico .pder { position: absolute; left: 28px; top: 294px; width: 1200px; margin: 0; display: grid; grid-template-columns: repeat(4, 292.48px); gap: 6px; }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p { position: absolute; left: 18px; top: 179px; width: 1214px; height: 72px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; }
+  .tcc-novo .caixa-diagnostico .pder { position: absolute; left: 28px; top: 262px; width: 1200px; margin: 0; display: grid; grid-template-columns: repeat(4, 292.48px); gap: 6px; }
   .tcc-novo .caixa-diagnostico .pder-item { position: relative; height: 435px; margin: 0; padding: 0; border: 0; background: none; color: #cbee2f; }
   .tcc-novo .caixa-diagnostico .pder-item::before { content: ""; position: absolute; left: 0; top: 0; width: 292px; height: 394px; border-radius: 20px; background: #cbee2f; }
   .tcc-novo .caixa-diagnostico .pder-item::after { content: ""; position: absolute; left: 0; top: 40px; width: 292px; height: 395px; border-radius: 0; background: #183900; }
@@ -333,8 +333,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-novo .caixa-diagnostico .pder-tag i { display: none; }
   .tcc-novo .caixa-diagnostico .pder-item > p { position: absolute; left: 22px; top: 57px; z-index: 1; width: 247.25px; height: 361px; margin: 0; font: 400 14px/20.1px "Urbanist", sans-serif; color: #cbee2f; }
   .tcc-novo .caixa-diagnostico .pder-item strong { font-weight: 600; }
-  .tcc-novo .caixa-diagnostico .rng-grade { position: absolute; left: 28px; top: 774px; width: 1188px; margin: 0; display: grid; grid-template-columns: 369.02px 369.02px 369.02px; column-gap: 40.6px; }
-  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 18px; top: 1060px; width: 1214px; height: 282px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
+  .tcc-novo .caixa-diagnostico .rng-grade { position: absolute; left: 28px; top: 733px; width: 1188px; margin: 0; display: grid; grid-template-columns: 369.02px 369.02px 369.02px; column-gap: 40.6px; }
+  .tcc-novo .caixa-diagnostico .grade-pontos-wrap { position: absolute; left: 18px; top: 1000px; width: 1214px; height: 282px; margin: 0; display: grid; grid-template-columns: 575.19px minmax(0, 1fr); column-gap: 39px; align-items: start; }
   .tcc-novo .caixa-diagnostico .amostra-texto { max-width: none; }
   .tcc-novo .caixa-diagnostico .amostra-destaque { font-size: 70px; line-height: 84px; }
   .tcc-novo .caixa-diagnostico .amostra-texto p:not(.amostra-rotulo):not(.amostra-destaque) { font: 400 20px/26px "Urbanist", sans-serif; }
@@ -375,7 +375,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-paleta .cap-cabeca h2 { position: absolute; left: 67px; top: 0; margin: 0; font: 700 40px/71px "Space Mono", monospace; color: #26030a; white-space: nowrap; }
   .tcc-paleta .cap-cabeca > p { position: absolute; left: 0; top: 79px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
   .tcc-paleta .cap-corpo { position: static; }
-  .tcc-paleta .cap-corpo > p { position: absolute; left: 18px; top: 134px; width: 1214px; max-width: none; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
+  .tcc-paleta .cap-corpo > p { position: absolute; left: 18px; top: 134px; width: 1214px; max-width: none; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #26030a; }
   .tcc-paleta .pder { display: none; }
   .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
@@ -605,3 +605,26 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 @media (min-width: 1100px) {
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .metodo-escopo { position: absolute; left: 0; top: 140px; width: 1214px; margin: 0; font: 400 16px/22px "Urbanist", sans-serif; color: #26030a; }
 }
+
+/* Piece vs. simulations (desktop): textos e cartões ocupam a largura toda da caixa, com 18px de margem */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p,
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > .leitura-tecnica,
+  .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p.nota { width: 1214px; max-width: none; }
+}
+
+/* Subtítulos das seções: mesma distância do título em todas (95px), como nas seções 05 a 09 */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p,
+  .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { margin-top: -2px; }
+}
+
+/* Pílulas da paleta (desktop): abrem no próprio lugar, com o mesmo mecanismo da caixa Objective */
+@media (min-width: 1100px) {
+  .tcc-paleta .tcc-pal-pilula { padding: 0; overflow: hidden; transition: height 320ms ease; }
+  .tcc-paleta .tcc-pal-rotulo { display: flex; align-items: center; height: 80px; padding-left: 25px; font: inherit; white-space: nowrap; }
+  .tcc-paleta .tcc-pal-texto { display: block; box-sizing: border-box; padding: 0 25px 22px; font: 600 18px/26px "Urbanist", sans-serif; color: inherit; white-space: normal; opacity: 0; transition: opacity 240ms ease; }
+  .tcc-paleta .tcc-pal-pilula[aria-expanded="true"] .tcc-pal-texto { opacity: 1; }
+  .tcc-paleta .tcc-pal-pilula .tcc-seta-abre { position: absolute !important; top: 4px !important; right: 16px !important; left: auto !important; }
+}
+@media (max-width: 1099px) { .tcc-pal-texto { display: none; } }
