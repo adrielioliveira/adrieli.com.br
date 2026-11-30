@@ -270,7 +270,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-contexto-cabeca { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 16px; }
 .tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: #bcf36c; color: #26030a; font: 700 17.6px/21px "Urbanist", sans-serif; }
 .tcc-contexto h2 { margin: 0; font: 700 40px/71px "Space Mono", monospace; color: #26030a; }
-.tcc-contexto-sub { position: absolute; left: 18px; top: 83px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
+.tcc-contexto-sub { position: absolute; left: 18px; top: 95px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: #26030a; }
 .tcc-contexto-texto { position: absolute; left: 18px; width: 1214px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: #000; }
 .tcc-etapa { position: absolute; width: 500px; height: 80px; box-sizing: border-box; padding: 0 25px; border-radius: 25px; display: flex; align-items: center; font: 600 34px/48px "Urbanist", sans-serif; }
 .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
@@ -611,4 +611,10 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p,
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > .leitura-tecnica,
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p.nota { width: 1214px; max-width: none; }
+}
+
+/* Subtítulos das seções: mesma distância do título em todas (95px), como nas seções 05 a 09 */
+@media (min-width: 1100px) {
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p,
+  .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { margin-top: -2px; }
 }
