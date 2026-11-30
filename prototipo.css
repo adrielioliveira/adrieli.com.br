@@ -1683,3 +1683,7 @@ html.carregando .loader {
 
 /* Bloco da undergrad thesis: sem o traçado rosa de seleção */
 .research-card--thesis.is-selected { box-shadow: none; }
+
+/* Nenhum bloco da galeria tem traçado de seleção */
+.research-card.is-selected,
+.research-card.is-selected:hover { box-shadow: none; }
