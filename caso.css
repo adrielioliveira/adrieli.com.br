@@ -216,3 +216,11 @@ body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
 body.tcc-sistema .caso-caixa-texto p { margin: 12px 0 0; }
 body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) { body.tcc-sistema .caso-caixa-texto { transition: none; } }
+
+/* Tema escuro: texto sobre fundo claro é tinta (fichas em lima, números dos capítulos, títulos pastel, prêmios); o branco vale só sobre escuro */
+:root[data-tema="escuro"] body.tcc-sistema .case-meta dt,
+:root[data-tema="escuro"] body.tcc-sistema .case-meta dd,
+:root[data-tema="escuro"] body.tcc-sistema .cap-num,
+:root[data-tema="escuro"] body.tcc-sistema .case-num span,
+:root[data-tema="escuro"] body.tcc-sistema .variavel:not(.bg-roxo) .caso-caixa-botao,
+:root[data-tema="escuro"] body.tcc-sistema .premios li { color: #26030a; }
