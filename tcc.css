@@ -22,7 +22,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
 .tcc-item { position: absolute; left: 53px; width: 587px; height: 176px; }
-.tcc-pilula { position: absolute; inset: 0; background: #d2f049; border-radius: 100px 0 0 100px; }
+.tcc-pilula { position: absolute; inset: 0; background: #9ba8ef; border-radius: 100px 0 0 100px; }
+.tcc-item[aria-current="page"] .tcc-pilula { background: #ff6533; }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
 .tcc-ano { position: absolute; left: 38px; top: 74px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
 .tcc-linha { position: absolute; left: 113px; top: 58px; height: 60px; border-left: 1px solid #000; }
@@ -158,8 +159,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-corpo > p, :root[data-tema="escuro"] .tcc-novo .rng-num,
 :root[data-tema="escuro"] .tcc-novo .amostra-destaque, :root[data-tema="escuro"] .tcc-novo .amostra-rotulo { color: #fff; }
 :root[data-tema="escuro"] .caixa-info .case-meta dd { color: #10121b; }
-:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #fff; color: #fff; }
-:root[data-tema="escuro"] .tcc-pilula { background: #870842; }
+:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #26030a; color: #26030a; }
 
 /* Tema escuro: texto sobre os cartões escuros é branco; as cores fixas em tinta ficavam ilegíveis */
 :root[data-tema="escuro"] .tcc-novo .rng figcaption,
@@ -189,7 +189,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-olho { position: static; grid-column: 1; grid-row: 1; width: 36px; height: 52px; }
   /* Seletor horizontal: uma faixa de pílulas que desliza, a página atual em tinta */
   .tcc-lista { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 8px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-  .tcc-item { position: relative; left: 0; top: auto !important; flex: 0 0 auto; width: auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 16px; border-radius: 100px; overflow: visible; background: #d2f049; scroll-snap-align: start; }
+  .tcc-item { position: relative; left: 0; top: auto !important; flex: 0 0 auto; width: auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 16px; border-radius: 100px; overflow: visible; background: #9ba8ef; scroll-snap-align: start; }
   .tcc-item:nth-child(2) .tcc-titulo { left: auto; }
   .tcc-pilula { display: none; }
   .tcc-ano { position: static; font: 400 18px/24px "Space Grotesk", sans-serif; color: #000; }
@@ -199,15 +199,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
   .tcc-titulo a:focus { outline: none; }
   .tcc-item:focus-within { outline: 3px solid #ff6533; outline-offset: 3px; }
-  .tcc-item[aria-current="page"] { background: #26030a; }
-  .tcc-item[aria-current="page"] .tcc-ano, .tcc-item[aria-current="page"] .tcc-titulo { color: #f4e7dc; }
-  .tcc-item[aria-current="page"] .tcc-linha { border-color: #f4e7dc; }
-  :root[data-tema="escuro"] .tcc-item { background: #870842; }
-  :root[data-tema="escuro"] .tcc-item .tcc-ano, :root[data-tema="escuro"] .tcc-item .tcc-titulo { color: #fff; }
-  :root[data-tema="escuro"] .tcc-item .tcc-linha { border-color: #fff; }
-  :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: #f4e7dc; }
-  :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-ano, :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-titulo { color: #26030a; }
-  :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-linha { border-color: #26030a; }
+  .tcc-item[aria-current="page"] { background: #ff6533; }
   .tcc-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: auto; padding: 6px; box-sizing: border-box; }
   .tcc-barra a, .tcc-barra button { position: relative; top: auto; left: auto !important; }
   .tcc-barra-percepcao { flex: 1 1 auto; }
@@ -507,3 +499,6 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (max-width: 1099px) {
   .tcc-novo .capitulo--foto .slot--lado { margin-top: 16px; }
 }
+
+/* Páginas de pesquisa: o fundo da galeria (Left Box) é laranja; a 404 não tem projeto atual e fica como estava */
+.tcc-galeria:has(.tcc-item[aria-current="page"]) { background: #ff6533; }

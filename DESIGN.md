@@ -152,7 +152,7 @@ Observed scale:
 
 ### TCC
 
-- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill.
+- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill. The pill is Periwinkle `#9BA8EF` with Ink text; the current page's pill is Orange `#FF6533`. On research pages the gallery background (`.tcc-galeria`, the Left Box) is Orange `#FF6533`.
 - **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
 - **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
 - **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body. Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
