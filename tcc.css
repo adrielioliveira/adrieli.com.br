@@ -21,7 +21,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 }
 .tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
-.tcc-item { position: absolute; left: 53px; width: 587px; height: 176px; }
+.tcc-item { position: absolute; left: 53px; width: 575px; height: 176px; }
 .tcc-pilula { position: absolute; inset: 0; background: #9ba8ef; border-radius: 100px 0 0 100px; }
 .tcc-item[aria-current="page"] .tcc-pilula { background: #ff6533; }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
