@@ -510,15 +510,6 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-novo .acess-texto { color: #fff; }
 :root[data-tema="escuro"] .tcc-novo .ler-acess { background: #FFFFFF; color: #26030a; }
 
-/* Seção 07 (desktop): a foto fica na coluna da direita, no espaço que estava vazio; no celular segue embaixo do texto */
-@media (min-width: 1100px) {
-  .tcc-novo .capitulo--foto .cap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 500px; column-gap: 40px; align-items: start; }
-  .tcc-novo .capitulo--foto .cap-cabeca { grid-column: 1; grid-row: 1; }
-  .tcc-novo .capitulo--foto .cap-corpo { grid-column: 1; grid-row: 2; }
-  .tcc-novo .capitulo--foto .slot--lado { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-}
-@media (max-width: 1099px) {
-  .tcc-novo .capitulo--foto .slot--lado { margin-top: 16px; }
 }
 
 /* Páginas de pesquisa: o fundo da galeria (Left Box) é laranja no claro e tinta no escuro; a 404 não tem projeto atual */
@@ -611,9 +602,6 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   html body.tcc-sistema .capitulo .cap-corpo > p { max-width: none; }
 }
 
-/* Capa do guia (seção 07): imagem inteira, sem recorte */
-.tcc-novo .capitulo--foto .slot--lado .capa-guia { position: static; aspect-ratio: auto; height: auto; background: none; overflow: visible; }
-.tcc-novo .capitulo--foto .slot--lado .capa-guia img { position: static; display: block; width: 100%; height: auto; }
 
 /* Escopo do estudo: linha de leitura abaixo do cabeçalho do método (desktop) */
 @media (min-width: 1100px) {
@@ -646,7 +634,6 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 /* Alinhamento do texto corrido (desktop): mesma distância do subtítulo nas seções 04 e 07 */
 @media (min-width: 1100px) {
   .tcc-paleta .cap-corpo > p { top: 131px; }
-  .tcc-novo .capitulo--foto .cap-corpo { margin-top: -198px; }
 }
 
 /* Hierarquia das boxes (desktop): título → 10px → subtítulo → 10px → explicação, alinhados à margem de 18px */
@@ -733,3 +720,36 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .tcc-galeria .creditos-faixa .creditos { margin: 0 !important; }
   .tcc-galeria > .capa-case { width: 1250px; max-width: none; margin-left: 0; margin-right: 0; }
 }
+
+/* Seção 07, People at the center (redesenho): texto e capa lado a lado, fatos em faixa de quatro cartões */
+.tcc-novo .capitulo--pessoas .cap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 40px; row-gap: 24px; align-items: start; }
+.tcc-novo .capitulo--pessoas .cap-cabeca { grid-column: 1 / -1; grid-row: 1; }
+.tcc-novo .capitulo--pessoas .pessoas-coluna { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 24px; }
+.tcc-novo .capitulo--pessoas .pessoas-figura { grid-column: 2; grid-row: 2; margin: 0; justify-self: end; width: 360px; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos { grid-column: 1 / -1; grid-row: 3; }
+.tcc-novo .capitulo--pessoas .pessoas-lead { font: 600 24px/30px "Urbanist", sans-serif; color: #870842; margin: 0 0 12px; }
+.tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead) { font: 400 18px/25px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .capitulo--pessoas .pessoas-figura .slot-img { background: none; }
+.tcc-novo .capitulo--pessoas .pessoas-figura img { display: block; width: 100%; height: auto; }
+.tcc-novo .capitulo--pessoas .pessoas-figura figcaption { font: 400 14px/20px "Urbanist", sans-serif; color: #26030a; margin-top: 10px; }
+.tcc-novo .capitulo--pessoas .pessoas-guia p { font: 400 16px/24px "Urbanist", sans-serif; color: #26030a; margin: 0; }
+.tcc-novo .capitulo--pessoas .pessoas-guia a { color: #870842; text-decoration: underline; text-underline-offset: 3px; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 20px; color: #26030a; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(1) { background: #d1d7f2; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(2) { background: #ffd283; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(3) { background: #feb3d2; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(4) { background: #cbee2f; }
+.tcc-novo .capitulo--pessoas .fato-rotulo { font: 700 12px/16px "Space Grotesk", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.tcc-novo .capitulo--pessoas .fato-valor { font: 600 18px/25px "Urbanist", sans-serif; }
+@media (max-width: 1099px) {
+  .tcc-novo .capitulo--pessoas .cap-grid { grid-template-columns: minmax(0, 1fr); }
+  .tcc-novo .capitulo--pessoas .pessoas-coluna, .tcc-novo .capitulo--pessoas .pessoas-figura, .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-column: 1; grid-row: auto; }
+  .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tcc-novo .capitulo--pessoas .pessoas-figura { width: auto; justify-self: stretch; }
+}
+:root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-lead, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead), :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-guia p, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-figura figcaption { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-guia a { color: #cbee2f; }
+.tcc-novo .capitulo--pessoas .pessoas-figura .slot-img.capa-guia { position: static; aspect-ratio: auto; height: auto; overflow: visible; background: none; }
+.tcc-novo .capitulo--pessoas .pessoas-guia em { font-family: "Urbanist", sans-serif; font-style: normal; font-weight: 600; }
+.tcc-novo .capitulo--pessoas .pessoas-figura img { position: static; inset: auto; object-fit: initial; }
