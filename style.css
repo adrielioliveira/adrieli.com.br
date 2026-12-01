@@ -2105,3 +2105,9 @@ body.pagina-paineis #work { display: none; }
 .pagina-rudauana .pder-item p { font-size: 16px; line-height: 23px; }
 .pagina-rudauana .cap-corpo > .nome-destaque { padding: 18px !important; margin: 28px 0; }
 .pagina-rudauana .pder-item .pder-texto-dentro p, .pagina-sensa .pder-item .pder-texto-dentro p, .pagina-masters .pder-item .pder-texto-dentro p { font-size: 16px; line-height: 23px; }
+
+/* Rudauana (layout): textos da seção The brand em blocos, com a mesma apresentação das seções da Sensa! */
+.pagina-rudauana .cap-corpo .blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 8px; }
+.pagina-rudauana .cap-corpo .bloco { padding: 18px !important; }
+.pagina-rudauana .cap-corpo .bloco p { font-size: 18px; line-height: 25px; margin: 0; }
+@media (max-width: 760px) { .pagina-rudauana .cap-corpo .blocos { grid-template-columns: 1fr; } }
