@@ -799,3 +799,26 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 /* Títulos e textos dos cartões Mulberry (Masters) em rosa-claro, par permitido com #870842 */
 .variavel.bg-roxo h3, .variavel.bg-roxo p { color: #FEB3D2; }
 .capitulo .variavel.bg-roxo h3, .capitulo .variavel.bg-roxo p { color: #FEB3D2 !important; }
+
+/* Pessoas: sem a capa; dados ocupam a largura do bloco com 18px de margem */
+.tcc-novo .capitulo--pessoas .cap-grid { grid-template-columns: minmax(0, 1fr); }
+.tcc-novo .capitulo--pessoas .pessoas-coluna { grid-column: 1; grid-row: auto; }
+.tcc-novo .capitulo--pessoas .pessoas-fatos { grid-column: 1; grid-row: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+@media (max-width: 760px) { .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Galeria de vídeos e imagens: sem cortes, todas as peças dentro da caixa (colunas em alvenaria) */
+#videos .foto-caixa { display: block; columns: 3; column-gap: 8px; padding: 0; background: none; }
+#videos .foto-caixa > * { display: block; width: 100%; grid-column: auto !important; grid-row: auto !important; aspect-ratio: auto !important; break-inside: avoid; margin: 0 0 8px; border-radius: 12px; background: var(--peri-claro); }
+#videos .foto-caixa > * img, #videos .foto-caixa > * video { display: block; width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 1099px) { #videos .foto-caixa { columns: 2; } }
+@media (max-width: 600px) { #videos .foto-caixa { columns: 1; } }
+/* Cartões Problem / Decision / Evidence / Result fechados: distância até o painel da paleta (sem sobreposição) */
+.pagina-cor .pder { margin-bottom: 28px; }
+
+/* Cabeçalho da Color first: etiquetas em linha (com quebra) e pílulas com largura pelo texto; a fonte Space Mono é mais larga */
+@media (min-width: 1100px) {
+  .caixa-info .ci-laranjas { left: 38px !important; top: 270px !important; right: 40px; bottom: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .caixa-info .ci-laranjas li { position: relative !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-height: 44px; padding: 8px 18px !important; font-size: 16px !important; line-height: 22px !important; white-space: nowrap; }
+  .caixa-info .ci-1 { width: auto !important; right: 36px; left: auto !important; font-size: 17px !important; line-height: 24px !important; padding: 10px 20px !important; white-space: nowrap; }
+  .caixa-info .ci-2 { width: auto !important; right: 36px; left: auto !important; font-size: 13px !important; line-height: 18px !important; padding: 10px 20px !important; white-space: nowrap; }
+}

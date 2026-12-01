@@ -2197,3 +2197,7 @@ body.pagina-paineis #work { display: none; }
 /* About: foto da autora no topo da seção 01, na largura da caixa, com 18px de margem e cantos do padrão */
 .sobre-foto { margin: 0 0 28px; }
 .sobre-foto img { display: block; width: 100%; height: auto; border-radius: 20px; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Cabeçalho das seções: número e título centrados na mesma linha; subtítulo abaixo */
+.capitulo .cap-cabeca { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
+.capitulo .cap-cabeca > p { grid-column: 1 / -1; }
