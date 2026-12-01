@@ -2060,3 +2060,10 @@ body.pagina-paineis #work { display: none; }
 .colunas-texto { columns: 2; column-gap: 3rem; }
 .colunas-texto > p { break-inside: avoid; margin: 0 0 1.2rem; max-width: none; }
 @media (max-width: 760px) { .colunas-texto { columns: 1; } }
+
+/* Sensa! · The brand: textos agrupados em blocos (claro: superfície branca; escuro: superfície Mulberry) */
+.cap-corpo .blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin: 1.2rem 0 1.6rem; }
+.cap-corpo .bloco { background: var(--papel); border: 1.5px solid var(--linha); border-radius: 22px; padding: 1.4rem 1.5rem 1.5rem; color: #26030A; }
+.cap-corpo .bloco p { margin: 0; font: 400 1.12rem/1.5 "Urbanist", sans-serif; color: inherit; max-width: none; }
+.cap-corpo .bloco p + p { margin-top: .9rem; }
+:root[data-tema="escuro"] .cap-corpo .bloco { color: #FFFFFF; }
