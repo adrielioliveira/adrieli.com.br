@@ -674,11 +674,11 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 
 /* Caixa de fotos (Figma 176:159): grade de 3 colunas e 4 linhas, 8 células por módulo.
    A altura muda com --linha; mais módulos entram abaixo. Sem fotos, a célula fica azul. */
-.galeria-caixa { margin-top: 16px; }
+.galeria-caixa { margin: 5px 0; }
 .foto-caixa {
   --linha: 180px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: stretch;
-  gap: 5px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 16px;
+  gap: 5px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 5px;
 }
 .foto-caixa > .foto-celula { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: 20px; background: #9ba8ef; }
 .foto-caixa > .foto-celula img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -754,3 +754,6 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .tcc-novo .capitulo--pessoas .pessoas-guia em { font-family: "Urbanist", sans-serif; font-style: normal; font-weight: 600; }
 .tcc-novo .capitulo--pessoas .pessoas-figura img { position: static; inset: auto; object-fit: initial; }
 .ebook-link { font: 600 18px/25px "Urbanist", sans-serif; color: #870842; text-decoration: underline; text-underline-offset: 3px; }
+/* Galeria de fotos: 5px de distância em todos os lados, fora das caixas (acima, abaixo e entre as caixas) */
+body.tcc-sistema .cap-corpo > .galeria-caixa { margin: 5px 0; }
+body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top: 5px; }
