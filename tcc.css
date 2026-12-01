@@ -829,3 +829,6 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 
 /* Etapas da paleta (Problem, Decision, Evidence, Results): os botões não herdam a fonte por padrão e caíam em Arial abaixo de 1100px */
 .tcc-pal-rotulo, .tcc-pal-texto { font-family: "Urbanist", sans-serif; }
+
+/* Medida de leitura: parágrafos de corpo em fluxo normal ficam até 75 caracteres (blocos posicionados por coordenadas não mudam) */
+.tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: 75ch; }
