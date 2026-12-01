@@ -2362,3 +2362,7 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
 
 /* Masters: aviso de protótipo ocupa toda a largura do bloco de VR */
 .pagina-masters #secao-6 .cap-corpo > p.nota { width: 100%; max-width: none; box-sizing: border-box; }
+
+/* Sensa!: nota de referências teóricas ocupa toda a largura do bloco */
+.pagina-sensa .cap-corpo > p.nota { width: 100%; max-width: none; box-sizing: border-box; }
+body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-width: none !important; }
