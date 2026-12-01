@@ -196,11 +196,6 @@
             <div class="pder-item"><span class="pder-tag tag-e"><i></i>Measures</span><p>Four stages: perception, identification, interpretation and comprehension, each scored against a fixed criterion.</p></div>
             <div class="pder-item"><span class="pder-tag tag-r"><i></i>Outcome</span><p>The stage where each reading breaks, by condition. Comparison of breaks across conditions and participants.</p></div>
           </div>
-          <h3>Conditions</h3>
-          <div class="grade-2">
-            <figure class="slot"><div class="slot-img"><span><span class="preencher">[fill in: a table: each variable and its levels, e.g. distance 1 m, 3 m, 6 m]</span></span></div><figcaption>Four variables and the levels I plan to test.</figcaption></figure>
-            <figure class="slot"><div class="slot-img"><span><span class="preencher">[fill in: a table: the scoring rule for each of the four stages]</span></span></div><figcaption>What counts as a correct reading at each stage.</figcaption></figure>
-          </div>
           <h3>Participants</h3>
           <p>I want to recruit individuals with color vision deficiency, with the type and severity recorded for each participant. Target sample: <span class="preencher">[fill in: number of participants]</span>. Ethics approval: <span class="preencher">[fill in: committee and approval number, or "to be submitted"]</span>.</p>
           <p class="nota">The study has not started. No data has been collected.</p>
@@ -217,7 +212,7 @@
         </header>
         <div class="cap-corpo">
           <p>Before the master’s, I plan a minimal scene in A-Frame or Unity: one of my pieces placed at a distance in a virtual room. I will document it as an initial exploration of the setup.</p>
-          <figure class="slot"><div class="slot-img ar-wide"><span>[preencher quando existir: screenshot or short video of the test scene]</span></div><figcaption>Initial exploration. <span class="preencher">[fill in: date, tool, what you tested and what you noticed]</span></figcaption></figure>
+          <figure class="slot"><div class="slot-img"><img src="assets/research/cena-teste.webp" width="2000" height="1127" alt="Diagram of a minimal test scene: a virtual room with one communication piece on the wall, a participant viewpoint (VR headset) 5.0 m away, and labels for the virtual room, the single piece and the participant viewpoint." style="object-fit: cover"></div><figcaption>Initial exploration. <span class="preencher">[fill in: date, tool, what you tested and what you noticed]</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -230,6 +225,7 @@
           <p>Run a trial: choose the scene, set the conditions and record where the message held or was lost.</p>
         </header>
         <div class="cap-corpo">
+          <p class="nota">Study prototype, not tested yet. No participants have used it and no data has been collected. The controls are interactive for demonstration only; the session ID and exported protocol are not study records.</p>
           <div class="vr-estudo">
             <svg style="display:none" aria-hidden="true">
               <symbol id="vr-i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
@@ -335,21 +331,17 @@
               </div>
               <ol class="vr-etapas">
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#9BA8EF" aria-hidden="true"><svg><use href="#vr-i-eye"/></svg></span>
-                  <div><h4 id="vr-q1">1. Perception</h4><p>What did you notice first?</p></div></header>
-                  <textarea name="percepcao" aria-labelledby="vr-q1" placeholder="Type the participant's answer…"></textarea></li>
+                  <div><h4 id="vr-q1">1. Perception</h4><p>What did you notice first?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#FFB0D0" aria-hidden="true"><svg><use href="#vr-i-search"/></svg></span>
-                  <div><h4 id="vr-q2">2. Identification</h4><p>What is it (type of piece)?</p></div></header>
-                  <textarea name="identificacao" aria-labelledby="vr-q2" placeholder="Type the participant's answer…"></textarea></li>
+                  <div><h4 id="vr-q2">2. Identification</h4><p>What is it (type of piece)?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#FF0A4E;color:#FFFFFF" aria-hidden="true"><svg><use href="#vr-i-layers"/></svg></span>
-                  <div><h4 id="vr-q3">3. Interpretation</h4><p>What is it about (main idea)?</p></div></header>
-                  <textarea name="interpretacao" aria-labelledby="vr-q3" placeholder="Type the participant's answer…"></textarea></li>
+                  <div><h4 id="vr-q3">3. Interpretation</h4><p>What is it about (main idea)?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#CBEB32;color:#1A3A06" aria-hidden="true"><svg><use href="#vr-i-check"/></svg></span>
-                  <div><h4 id="vr-q4">4. Comprehension</h4><p>What should you do?</p></div></header>
-                  <textarea name="compreensao" aria-labelledby="vr-q4" placeholder="Type the participant's answer…"></textarea></li>
+                  <div><h4 id="vr-q4">4. Comprehension</h4><p>What should you do?</p></div></header></li>
                 <li class="vr-separador" aria-hidden="true"></li>
                 <li class="vr-pretendida"><header><svg aria-hidden="true"><use href="#vr-i-target"/></svg>
                   <div><h4>Intended message</h4><p>(independent panel)</p></div></header>
-                  <blockquote id="vr-pretendida-texto">Temporary service interruption on this platform.</blockquote></li>
+                  <blockquote id="vr-pretendida-texto">Not set yet. The researcher enters the intended message before each trial.</blockquote></li>
               </ol>
             </section>
           </div>
