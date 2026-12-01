@@ -772,3 +772,4 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .pagina-cor .pder-item p { font-size: 16px; line-height: 23px; }
 .pagina-cor .metodo-card, .pagina-cor .pder-item, .pagina-cor .tcc-pal-painel, .pagina-cor .g-citacao, .pagina-cor .pessoas-fatos li { padding: 18px !important; }
 .pagina-cor .pessoas-guia p { font-size: 18px; line-height: 25px; }
+.foto-caixa > .foto-celula video { display: block; width: 100%; height: 100%; object-fit: cover; }
