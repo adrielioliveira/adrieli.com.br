@@ -2230,3 +2230,37 @@ body.pagina-sobre.tcc-sistema .caixa-caso .case-lead { font-size: clamp(26px, 3v
 .pagina-sobre .creditos-faixa .creditos dt { color: #183900; }
 .pagina-sobre .sobre-foto img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
 .pagina-sobre #secao-1 .cap-cabeca h2 { font-size: clamp(48px, 6vw, 72px); line-height: 1.05; }
+
+/* About (layout): coluna de perfil (título, foto, contato) e coluna da biografia, com os blocos originais do site */
+.pagina-sobre .about-layout { display: grid; grid-template-columns: minmax(300px, .83fr) minmax(0, 1.6fr); gap: 9px; align-items: start; }
+.pagina-sobre .about-perfil { display: grid; gap: 9px; min-width: 0; }
+.pagina-sobre .about-bio { min-width: 0; }
+.pagina-sobre .about-perfil .caixa-caso { min-width: 0; }
+.pagina-sobre .about-perfil .creditos-faixa { padding: 0; }
+.pagina-sobre .about-perfil .creditos-faixa .creditos { display: grid; gap: 12px; }
+.pagina-sobre .about-perfil .sobre-foto { margin: 0; }
+.pagina-sobre .about-perfil h1 { font-size: clamp(48px, 5.4vw, 84px); line-height: .95; }
+.pagina-sobre .about-perfil .case-lead { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; }
+.pagina-sobre .about-perfil .cx-pilulas { align-items: flex-start; }
+@media (max-width: 1099px) { .pagina-sobre .about-layout { grid-template-columns: 1fr; } }
+.pagina-sobre .about-layout > * { position: static !important; width: auto !important; min-width: 0; }
+.pagina-sobre .about-perfil .caixa-caso, .pagina-sobre .about-bio .capitulo { position: relative !important; width: 100% !important; height: auto !important; max-width: none; }
+.pagina-sobre .about-perfil .caixa-caso { padding: 18px; }
+.pagina-sobre .about-perfil .sobre-foto, .pagina-sobre .about-perfil .creditos-faixa { width: 100% !important; }
+.pagina-sobre .about-bio .cap-grid, .pagina-sobre .about-bio .cap-corpo { width: 100%; }
+.pagina-sobre .about-bio .cap-corpo > p { max-width: none; }
+body.pagina-sobre .about-perfil > .caixa-caso, body.pagina-sobre .about-perfil > .sobre-foto, body.pagina-sobre .about-perfil > .creditos-faixa { width: 100% !important; max-width: 100% !important; left: auto !important; right: auto !important; }
+body.pagina-sobre .about-bio > .capitulo { width: 100% !important; max-width: 100% !important; left: auto !important; }
+body.pagina-sobre .about-perfil > *, body.pagina-sobre .about-bio > * { min-width: 0 !important; max-width: 100% !important; }
+body.pagina-sobre .about-perfil img, body.pagina-sobre .about-bio img { max-width: 100%; height: auto; }
+body.pagina-sobre .about-perfil .caixa-caso * { max-width: 100%; }
+body.pagina-sobre .about-perfil .caixa-caso .cx-cabeca { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+body.pagina-sobre .about-perfil .caixa-caso .cx-pilulas { position: static !important; display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 10px; max-width: 100%; }
+body.pagina-sobre .about-perfil .caixa-caso .cx-pilula { position: static !important; width: auto !important; font-size: 17px !important; line-height: 24px !important; padding: 10px 18px !important; min-height: 0 !important; white-space: normal !important; }
+body.pagina-sobre .about-perfil .caixa-caso .case-lead { max-width: 100% !important; font-size: clamp(20px, 2vw, 26px) !important; line-height: 1.25 !important; white-space: normal; position: static; margin-top: 18px; }
+body.pagina-sobre .about-perfil .creditos-faixa .creditos { grid-template-columns: 1fr !important; }
+body.pagina-sobre .about-perfil .creditos-faixa .creditos > div { width: 100%; }
+body.pagina-sobre .about-perfil .creditos-faixa .creditos dd a { font-size: clamp(14px, 1.1vw, 16px) !important; }
+body.pagina-sobre .about-perfil .caixa-caso h1 { position: static !important; top: auto !important; }
+body.pagina-sobre .about-perfil .creditos-faixa { position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 18px !important; }
+body.pagina-sobre .about-perfil .creditos-faixa .creditos { width: 100%; }
