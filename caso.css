@@ -357,3 +357,10 @@ body.tcc-sistema .caixa-caso .cx-pilula-2 { font-size: 15px !important; line-hei
   body.tcc-sistema .caixa-caso .cx-pilula, body.tcc-sistema .caixa-caso .cx-tags li { white-space: normal !important; max-width: 100%; }
   body.tcc-sistema .caixa-caso .cx-pilulas { max-width: 100%; }
 }
+
+/* Pílula de premiação em uma linha só: a caixa cresce para a esquerda, a partir da borda direita */
+body.tcc-sistema .caixa-caso .cx-pilula-2 { white-space: nowrap !important; width: auto !important; left: auto !important; right: 18px !important; height: 40px !important; }
+/* Celular: a frase não cabe em uma linha de 390px sem fonte abaixo de 11px, então a pílula quebra dentro da própria caixa */
+@media (max-width: 760px) {
+  body.tcc-sistema .caixa-caso .cx-pilula-2 { white-space: normal !important; max-width: 100% !important; }
+}

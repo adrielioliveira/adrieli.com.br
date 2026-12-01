@@ -296,7 +296,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 /* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico { position: relative; }
-  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1240px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: var(--red-escuro); }
+  .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1292px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: var(--red-escuro); }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
 }
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: #fff; }
@@ -324,7 +324,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 
   /* Diagnosis (98:1821): 1250 x 1380 */
-  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: 1250px; height: 1300px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: 1250px; height: 1320px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
   .tcc-novo .caixa-diagnostico .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-novo .caixa-diagnostico .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-novo .caixa-diagnostico .cap-cabeca .cap-num { position: absolute; left: 0; top: 0; margin: 0; }
@@ -657,7 +657,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .caixa-info .titulo-formal { top: 137px; }
 }
 @media (min-width: 1100px) {
-  .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1240px !important; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1292px !important; }
 }
 
 /* Porcentagens da survey (Diagnosis): o % tem o mesmo tamanho, peso e cor do número, Urbanist 700 80px #26030A */
@@ -822,3 +822,13 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
   .caixa-info .ci-1 { width: auto !important; right: 36px; left: auto !important; font-size: 17px !important; line-height: 24px !important; padding: 10px 20px !important; white-space: nowrap; }
   .caixa-info .ci-2 { width: auto !important; right: 36px; left: auto !important; font-size: 13px !important; line-height: 18px !important; padding: 10px 20px !important; white-space: nowrap; }
 }
+
+/* Paleta: os filtros de simulação ficam em uma linha só; a faixa rola na horizontal em vez de quebrar ou cortar os botões */
+.pp-sims { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
+.pp-sims > * { flex: 0 0 auto; white-space: nowrap; }
+
+/* Etapas da paleta (Problem, Decision, Evidence, Results): os botões não herdam a fonte por padrão e caíam em Arial abaixo de 1100px */
+.tcc-pal-rotulo, .tcc-pal-texto { font-family: "Urbanist", sans-serif; }
+
+/* Medida de leitura: parágrafos de corpo em fluxo normal ficam até 75 caracteres (blocos posicionados por coordenadas não mudam) */
+.tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: 75ch; }
