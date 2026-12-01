@@ -346,3 +346,8 @@ body.tcc-sistema .caixa-research h1 em { font-weight: 700; }
   body.tcc-sistema .caixa-rudauana .case-lead { position: absolute; left: 38px; top: 137px; width: 1166px; margin: 0; max-width: none; font: 400 30px/36px "Space Mono", monospace; color: inherit; }
 }
 :root[data-tema="escuro"] body.tcc-sistema .caixa-rudauana { color: #fff; }
+
+/* Etiquetas e pílulas do cabeçalho: Space Mono é mais larga que a fonte anterior; tamanho ajustado para caber nas caixas posicionadas */
+body.tcc-sistema .caixa-caso .cx-tags li { font-size: 16px !important; line-height: 22px !important; letter-spacing: -.01em; white-space: nowrap; }
+body.tcc-sistema .caixa-caso .cx-pilula { font-size: 17px !important; line-height: 24px !important; letter-spacing: -.01em; white-space: nowrap; }
+body.tcc-sistema .caixa-caso .cx-pilula-2 { font-size: 15px !important; line-height: 20px !important; white-space: normal !important; height: auto !important; min-height: 40px; padding: 9px 18px !important; }
