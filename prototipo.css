@@ -1129,7 +1129,7 @@ html.carregando .loader {
   border: 0;
   background: none;
   color: inherit;
-  font-family: "Urbanist:Regular", sans-serif;
+  font-family: "Urbanist:SemiBold", sans-serif;
   font-weight: 600;
   font-size: 15.6px;
   line-height: 19px;
@@ -1248,6 +1248,7 @@ html.carregando .loader {
 
 /* o aviso fica dentro da barra de abas: zera o estilo de botão de aba */
 .work-tabs .convite-texto {
+  font-family: "Urbanist:SemiBold", sans-serif;
   height: 76px;
   padding: 0;
   border: 0;
