@@ -2260,3 +2260,16 @@ body.pagina-sobre #secao-1 .cap-cabeca > p { font-size: 22px; line-height: 30px;
 body.pagina-sobre #secao-1 .cap-corpo > p { font-size: 16px; line-height: 24px; margin: 0 0 12px; }
 body.pagina-sobre #secao-1 .cap-corpo > p:last-child { margin-bottom: 0; }
 body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
+
+/* About: caixas alinhadas em topo, base e largura. No desktop a coluna de perfil e a caixa da biografia têm a mesma altura; a foto ocupa o que sobra. */
+@media (min-width: 1100px) {
+  body.pagina-sobre .about-layout { align-items: stretch; }
+  body.pagina-sobre .about-perfil { display: flex; flex-direction: column; gap: 9px; height: 100%; }
+  body.pagina-sobre .about-perfil .caixa-caso,
+  body.pagina-sobre .about-perfil .creditos-faixa,
+  body.pagina-sobre .about-perfil .sobre-foto { margin: 0 !important; }
+  body.pagina-sobre .about-perfil .sobre-foto { flex: 1 1 auto; min-height: 180px; display: flex; }
+  body.pagina-sobre .about-perfil .sobre-foto img { flex: 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; aspect-ratio: auto; }
+  body.pagina-sobre .about-bio { display: flex; flex-direction: column; }
+  body.pagina-sobre .about-bio .capitulo { flex: 1; margin: 0 !important; height: auto !important; }
+}
