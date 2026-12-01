@@ -79,6 +79,10 @@ body.tcc-sistema .creditos dt {
   font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--t-ink); opacity: .75;
 }
 body.tcc-sistema .creditos dd { margin: 4px 0 0; font-size: 17px; line-height: 1.35; color: var(--t-ink); }
+@media (min-width: 1100px) {
+  body.tcc-sistema .creditos-faixa { width: 1250px; max-width: none; margin: 0; }
+  body.tcc-sistema .creditos { width: 1250px; margin: 18px 0 0; padding: 18px; }
+}
 
 /* Seções: cartões brancos, número em círculo verde-limão, título em Space Mono */
 body.tcc-sistema .capitulo {
@@ -254,12 +258,12 @@ body.tcc-sistema .case-lead { margin-top: -4px; }
 
 /* Caixa de abertura dos cases: mesma base da First Box Info do TCC.
    Título, descrição em Space Mono, pílulas (categoria e reconhecimento) e palavras-chave. */
-.caixa-caso { display: grid; margin: 18px 18px 0; padding: 36px 18px 26px; box-sizing: border-box; background: #fff; border-radius: 20px; color: #10121b; }
+.caixa-caso { display: grid; width: 1250px; margin: 18px 0 0; padding: 18px; box-sizing: border-box; background: #fff; border-radius: 20px; color: #10121b; }
 .caixa-caso .voltar { justify-self: start; margin-bottom: 22px; }
 .caixa-caso .cx-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; }
-.caixa-caso h1 { margin: 0; font: 700 64px/77px "Space Mono", monospace; letter-spacing: 0; color: inherit; }
+.caixa-caso h1 { margin: 0; position: relative; top: -16px; font: 700 64px/77px "Space Mono", monospace; letter-spacing: 0; color: inherit; }
 .caixa-caso h1 em { font-style: normal; }
-.caixa-caso .cx-pilulas { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
+.caixa-caso .cx-pilulas { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; max-width: 480px; }
 .caixa-caso .cx-pilula { margin: 0; display: inline-flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; border-radius: 200px; background: #cbee2f; color: #10121b; font: 400 21px/30px "Space Grotesk", sans-serif; }
 body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; color: inherit; }
 .caixa-caso .case-lead strong { font-weight: 700; color: inherit; }
@@ -267,7 +271,7 @@ body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; fon
 .caixa-caso .cx-tags li { padding: 8px 18px; border-radius: 160px; background: #ff6533; color: #10121b; font: 400 19.2px/27.8px "Space Grotesk", sans-serif; }
 :root[data-tema="escuro"] .caixa-caso { background: #5e012e; color: #fff; }
 @media (max-width: 1099px) {
-  .caixa-caso { margin: 8px 8px 0; padding: 24px 20px; }
+  .caixa-caso { width: auto; margin: 8px 8px 0; padding: 24px 20px; }
   .caixa-caso .cx-cabeca { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .caixa-caso .cx-pilulas { align-items: flex-start; }
   .caixa-caso h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.05; }
