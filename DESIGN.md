@@ -93,7 +93,7 @@ Rules:
 Three families, all self-hosted from `fonts/`:
 
 - **Urbanist** (variable, `Urbanist-VF.woff2`): all UI and body text. The home loads it under alias names such as `"Urbanist:Regular"` and `"Urbanist:SemiBold"` (`prototipo.css` lines 1 to 6). Keep those aliases: they point at the same file.
-- **Space Mono** (Regular, Bold, Italic): titles, section headings and the TCC quote.
+- **Space Mono** (Regular, Bold): titles, section headings and the TCC quote.
 - **Space Grotesk** (variable, 300 to 700): the TCC sidebar titles and the case metadata in the info box.
 
 Observed scale:
