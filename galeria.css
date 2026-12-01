@@ -1,0 +1,44 @@
+/* Galerias de fotos: a foto abre ampliada sobre a página (ver galeria.js). */
+
+/* Área clicável sobre a foto (páginas do TCC). Fica abaixo do botão de texto de acessibilidade. */
+.foto-caixa > .foto-celula > .foto-ampliar {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in;
+}
+.foto-caixa > .foto-celula > .foto-ampliar:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+/* Foto que é link (páginas de caso). */
+.foto-caixa > a.foto-celula { cursor: zoom-in; }
+.foto-caixa > a.foto-celula:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Janela da foto ampliada. */
+.foto-ampliada {
+  box-sizing: border-box; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0;
+  width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto;
+  padding: 16px; border: 0; border-radius: 20px;
+  background: var(--red-escuro); color: var(--branco); font-family: var(--fonte);
+  flex-direction: column; gap: 12px;
+}
+.foto-ampliada[open] { display: flex; animation: foto-ampliada-entra .24s cubic-bezier(.2, .7, .2, 1); }
+.foto-ampliada::backdrop { background: rgb(38 3 10 / .85); }
+@keyframes foto-ampliada-entra {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@media (prefers-reduced-motion: reduce) { .foto-ampliada[open] { animation: none; } }
+
+.foto-ampliada-figura { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.foto-ampliada img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  max-width: 100%; max-height: calc(100vh - 200px); object-fit: contain; border-radius: 20px;
+}
+.foto-ampliada figcaption { max-width: 70ch; font: 400 15px/1.5 var(--fonte); color: var(--branco); }
+
+.foto-ampliada-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.foto-ampliada-contagem { font: 600 15px/22px var(--fonte); color: var(--branco); font-variant-numeric: tabular-nums; }
+.foto-ampliada-botao {
+  padding: 8px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--branco); color: var(--red-escuro); font: 600 15px/22px var(--fonte);
+}
+.foto-ampliada-botao:hover { background: var(--orange); }
+.foto-ampliada-botao:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
