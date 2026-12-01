@@ -2193,3 +2193,7 @@ body.pagina-paineis #work { display: none; }
 .lay-cabeca { line-height: 1.3; }
 .pagina-sensa .lay-titulo, .pagina-rudauana .lay-titulo { line-height: 1.3 !important; }
 .vr-cartao h3, .vr-cartao p { line-height: 1.4; }
+
+/* About: foto da autora no topo da seção 01, na largura da caixa, com 18px de margem e cantos do padrão */
+.sobre-foto { margin: 0 0 28px; }
+.sobre-foto img { display: block; width: 100%; height: auto; border-radius: 20px; aspect-ratio: 16 / 9; object-fit: cover; }
