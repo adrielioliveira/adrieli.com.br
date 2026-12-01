@@ -2067,3 +2067,6 @@ body.pagina-paineis #work { display: none; }
 .cap-corpo .bloco p { margin: 0; font: 400 1.12rem/1.5 "Urbanist", sans-serif; color: inherit; max-width: none; }
 .cap-corpo .bloco p + p { margin-top: .9rem; }
 :root[data-tema="escuro"] .cap-corpo .bloco { color: #FFFFFF; }
+
+/* Pergunta de pesquisa (Masters): tamanho menor, para caber na caixa com a mesma margem do texto */
+.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.15; max-width: none; }
