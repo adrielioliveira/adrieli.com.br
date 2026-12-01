@@ -24,8 +24,10 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tcc.css">
   <link rel="stylesheet" href="cores.css">
+  <link rel="stylesheet" href="dica.css">
   <link rel="stylesheet" href="galeria.css">
   <script src="iris.js"></script>
+  <script src="dica-percepcao.js" defer></script>
   <script src="galeria.js" defer></script>
 </head>
 <body class="tcc-novo">
@@ -461,8 +463,6 @@
 
   <script>
   (function(){
-    var pct=document.getElementById('tcc-percepcao');
-    if(pct) pct.addEventListener('click',function(){var b=document.querySelector('.sim-botao'); if(b) b.click();});
     function zoomCanvas(){ var z=document.documentElement.clientWidth/1920; document.documentElement.style.setProperty('--z', z); var ms=Math.min(1, (innerHeight / z) / 1065); document.documentElement.style.setProperty('--ms', ms); document.documentElement.style.setProperty('--lat-bg', ms < 1 ? '#fff' : 'transparent'); }
     zoomCanvas(); window.addEventListener('resize', zoomCanvas);
     function corteDasPilulas(){
