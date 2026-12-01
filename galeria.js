@@ -2,7 +2,7 @@
    navegação entre as fotos da galeria. Sem JavaScript, o link da foto (nas páginas de caso)
    ainda abre a imagem numa nova aba. */
 (function () {
-  var celulas = [].slice.call(document.querySelectorAll('.foto-caixa > .foto-celula'));
+  var celulas = [].slice.call(document.querySelectorAll('.foto-caixa > .foto-celula:not(:has(video))'));
   if (!celulas.length || !window.HTMLDialogElement) return;
 
   var dlg = document.createElement('dialog');
