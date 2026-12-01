@@ -489,14 +489,6 @@
     // celular: a faixa de projetos abre com a página atual à vista, com um pedaço do item anterior à esquerda
     var lista=document.querySelector('.tcc-lista'), atual=document.querySelector('.tcc-item[aria-current]');
     if(lista && atual && window.innerWidth<1100){ lista.scrollLeft += atual.getBoundingClientRect().left-lista.getBoundingClientRect().left-56; }
-    var tema=document.querySelector('.tcc-barra-tema');
-    function aplicaTema(escuro){
-      var e=document.documentElement; e.dataset.tema=escuro?'escuro':'claro';
-      if(tema) tema.setAttribute('aria-pressed',String(escuro));
-      document.querySelectorAll('.tcc-barra-tema img[data-escuro]').forEach(function(im){ if(!im.dataset.claro) im.dataset.claro=im.getAttribute('src'); im.setAttribute('src', escuro?im.dataset.escuro:im.dataset.claro); });
-      try{localStorage.setItem('tema',e.dataset.tema)}catch(x){}
-    }
-    if(tema){ aplicaTema(document.documentElement.dataset.tema==='escuro'); tema.addEventListener('click',function(){ aplicaTema(document.documentElement.dataset.tema!=='escuro'); }); }
   })();
   (function(){
     var sec=document.querySelector('.tcc-paleta'); if(!sec) return;
