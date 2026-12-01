@@ -22,12 +22,13 @@
     var itens = Array.prototype.filter.call(grupo.children, function (c) { return c.classList.contains("pder-item"); });
     var caixas = [];
     itens.forEach(function (item, i) {
-      var tag = item.querySelector(".pder-tag"), p = item.querySelector("p");
-      if (!tag || !p) return;
+      var tag = item.querySelector(".pder-tag"), paragrafos = Array.prototype.filter.call(item.children, function (c) { return c.tagName === "P"; });
+      if (!tag || !paragrafos.length) return;
       var id = "pder-" + gi + "-" + i;
       var texto = document.createElement("div"); texto.className = "pder-texto";
       var dentro = document.createElement("div"); dentro.className = "pder-texto-dentro";
-      p.id = id; p.parentNode.insertBefore(texto, p); dentro.appendChild(p); texto.appendChild(dentro);
+      paragrafos[0].id = id; paragrafos[0].parentNode.insertBefore(texto, paragrafos[0]);
+      paragrafos.forEach(function (pg) { dentro.appendChild(pg); }); texto.appendChild(dentro);
       var b = document.createElement("button");
       b.type = "button"; b.className = "pder-tag pder-cabeca";
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
