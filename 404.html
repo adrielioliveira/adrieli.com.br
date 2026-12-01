@@ -27,6 +27,11 @@
     @media (min-width: 1100px) {
       .erro { width: 1920px; max-width: none; padding-top: 96px; }
       .erro > .tcc-barra { width: 1920px; }
+      /* Itens da barra centralizados na área de 1250px das outras páginas (não nas bordas do canvas) */
+      .erro > .tcc-barra > .tcc-barra-info { left: calc(50% - 617px); }
+      .erro > .tcc-barra > .tcc-barra-contato { left: calc(50% - 543px); }
+      .erro > .tcc-barra > .tcc-barra-percepcao { left: calc(50% + 374px); }
+      .erro > .tcc-barra > .tcc-barra-tema { left: calc(50% + 563px); }
     }
   </style>
   <link rel="stylesheet" href="cores.css">
