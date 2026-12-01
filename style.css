@@ -2082,3 +2082,15 @@ body.pagina-paineis #work { display: none; }
 .pagina-masters .cena, .pagina-masters .passo, .pagina-masters .nota, .pagina-masters .vr-cartao, .pagina-masters .vr-caminho { padding: 18px !important; }
 .pagina-masters blockquote { padding: 18px; }
 .pagina-masters .caso-caixa-texto p, .pagina-masters .passo p { font-size: 16px; line-height: 23px; }
+
+/* Sensa! (typeset): mesmo ritmo entre textos, cartões com 16px e caixas com margem interna de 18px */
+.pagina-sensa .cap-cabeca > p { margin-top: 8px; }
+.pagina-sensa .cap-corpo > p + p { margin-top: 12px; }
+.pagina-sensa .cap-corpo > h3 { margin-top: 28px; }
+.pagina-sensa .cap-corpo h3 + .colunas-texto, .pagina-sensa .cap-corpo h3 + .blocos { margin-top: 12px; }
+.pagina-sensa .colunas-texto > p { margin-bottom: 12px; }
+.pagina-sensa .pder-item p { font-size: 16px; line-height: 23px; }
+.pagina-sensa .cap-corpo .bloco p { font-size: 18px; line-height: 25px; }
+.pagina-sensa .cap-corpo .bloco p + p { margin-top: 12px; }
+.pagina-sensa .cap-corpo .bloco { padding: 18px !important; }
+.pagina-sensa .cap-corpo > .nome-destaque { padding: 18px !important; }
