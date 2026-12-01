@@ -20,7 +20,7 @@
     .erro .fx-flor { width: 1.1em; height: 1.1em; }
     .erro p { max-width: 36ch; color: #FFFFFF; font-size: 1.3rem; }
     .erro .dino-jogo { display: grid; justify-items: center; gap: 12px; width: min(960px, 100%); }
-    .erro .dino-canvas { width: 100%; height: auto; aspect-ratio: 700 / 200; background: #fff; border-radius: 20px; display: block; touch-action: manipulation; cursor: pointer; }
+    .erro .dino-canvas { width: 100%; height: auto; aspect-ratio: 700 / 240; background: #fff; border-radius: 20px; display: block; touch-action: manipulation; cursor: pointer; }
     .erro .dino-info { font: 400 14px/20px "Space Mono", monospace; color: #26030a; }
     /* Desktop: canvas de 1920px com zoom, como as outras páginas; a barra fica no topo e o conteúdo, centralizado na área restante */
     .erro > .tcc-barra { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); margin: 0; width: calc(100% - 32px); }
@@ -66,7 +66,7 @@
       <span class="fx ticket bg-limao" aria-hidden="true">4</span>
     </h1>
     <div class="dino-jogo">
-      <canvas id="dino" class="dino-canvas" width="1400" height="400" role="img" aria-label="Dino runner game"></canvas>
+      <canvas id="dino" class="dino-canvas" width="1400" height="480" role="img" aria-label="Dino runner game"></canvas>
       <p class="dino-info" id="dino-info">Space / Up arrow / Tap to jump</p>
     </div>
     <p>This page does not exist. The link may have a typo, or the page moved.</p>
@@ -83,7 +83,7 @@
       var ctx = canvas.getContext("2d");
       ctx.setTransform(2, 0, 0, 2, 0, 0); // lógica em 700 x 200, bitmap em 2x para nitidez
       var info = document.getElementById("dino-info");
-      var INK = "#26030a", WINE = "#870842", GROUND = 185, W = 700, H = 200;
+      var INK = "#26030a", WINE = "#870842", GROUND = 225, W = 700, H = 240;
       var dino, obstacles, frame, score, speed, over, raf = 0;
       var trees = [];
       for (var t = 1; t <= 8; t++) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); }
@@ -93,7 +93,7 @@
       var capRest = new Image(); capRest.src = "/assets/capivara-rest.svg";
 
       function reset() {
-        dino = { x: 50, y: 150, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -12, grounded: true };
+        dino = { x: 50, y: 190, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -13.5, grounded: true };
         obstacles = []; frame = 0; score = 0; speed = 5; over = false;
         info.textContent = "Space / Up arrow / Tap to jump";
         cancelAnimationFrame(raf);
@@ -120,7 +120,7 @@
           if (frame % 6 === 0) score++;
           if (frame % 300 === 0) speed += 0.4;
           dino.vy += dino.gravity; dino.y += dino.vy;
-          if (dino.y >= 150) { dino.y = 150; dino.vy = 0; dino.grounded = true; }
+          if (dino.y >= GROUND - dino.h) { dino.y = GROUND - dino.h; dino.vy = 0; dino.grounded = true; }
           if (frame % 95 === 0) {
             var img = trees[Math.floor(Math.random() * trees.length)];
             var h = 50 + Math.floor(Math.random() * 30);
@@ -152,7 +152,7 @@
         ctx.fillText("SCORE " + String(score).padStart(5, "0"), W - 150, 28);
         if (over) {
           ctx.font = "bold 20px 'Space Mono', monospace";
-          ctx.fillText("GAME OVER", W / 2 - 80, 95);
+          ctx.fillText("GAME OVER", W / 2 - 80, 120);
           return;
         }
         raf = requestAnimationFrame(loop);
