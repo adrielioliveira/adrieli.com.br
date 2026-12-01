@@ -2251,3 +2251,12 @@ body.pagina-sobre .about-perfil .caixa-caso h1 { position: static !important; to
 body.pagina-sobre .about-perfil .creditos-faixa { position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
 body.pagina-sobre .about-perfil .creditos-faixa .creditos { width: 100%; }
 .pagina-sobre #secao-1 .cap-cabeca h2 { font-size: clamp(48px, 6vw, 72px); line-height: 1.05; }
+
+/* About (simples): títulos na escala de 40px, frase de apresentação em 22px, biografia em 16px com 12px entre parágrafos. Texto inalterado. */
+body.pagina-sobre .about-perfil h1 { font-size: 40px !important; line-height: 1.1 !important; letter-spacing: -.01em; }
+body.pagina-sobre .about-perfil .case-lead { font-size: 22px !important; line-height: 30px !important; max-width: 100% !important; }
+body.pagina-sobre #secao-1 .cap-cabeca h2 { font-size: 40px; line-height: 1.1; }
+body.pagina-sobre #secao-1 .cap-cabeca > p { font-size: 22px; line-height: 30px; margin-top: 8px; }
+body.pagina-sobre #secao-1 .cap-corpo > p { font-size: 16px; line-height: 24px; margin: 0 0 12px; }
+body.pagina-sobre #secao-1 .cap-corpo > p:last-child { margin-bottom: 0; }
+body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
