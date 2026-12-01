@@ -2277,3 +2277,20 @@ body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
 /* About: 8px entre as caixas (topo, base e colunas) */
 body.pagina-sobre .about-layout { gap: 8px; }
 body.pagina-sobre .about-perfil { gap: 8px; }
+
+/* About (desktop): perfil em três caixas lado a lado no topo; biografia em uma caixa de 1250px embaixo, texto em duas colunas. 8px entre tudo. Canvas de 1250px, com o mesmo zoom das páginas de caso. */
+@media (min-width: 1100px) {
+  body.pagina-sobre .about-layout { display: flex; flex-direction: column; gap: 8px; width: 1250px; max-width: none; }
+  body.pagina-sobre .about-perfil { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; height: auto; align-items: stretch; }
+  body.pagina-sobre .about-perfil .sobre-foto { display: block; min-height: 0; }
+  body.pagina-sobre .about-perfil .sobre-foto img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  body.pagina-sobre .about-bio { width: 100%; }
+  body.pagina-sobre .about-bio .capitulo { width: 100% !important; }
+  body.pagina-sobre #secao-1 .cap-corpo { columns: 2; column-gap: 40px; }
+  body.pagina-sobre #secao-1 .cap-corpo > p { break-inside: avoid; }
+}
+body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capitulo { margin-left: 0 !important; margin-right: 0 !important; }
+@media (min-width: 1100px) {
+  body.pagina-sobre .about-perfil .creditos-faixa { display: flex; }
+  body.pagina-sobre .about-perfil .creditos-faixa .creditos { flex: 1; height: 100%; align-content: center; }
+}
