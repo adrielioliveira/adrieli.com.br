@@ -2075,3 +2075,10 @@ body.pagina-paineis #work { display: none; }
 .pagina-masters .capitulo .cap-cabeca > p { margin-top: 12px; }
 .pagina-masters .capitulo .cap-corpo > p + p { margin-top: 16px; }
 .pagina-masters .capitulo .cap-corpo > blockquote.pergunta-pesquisa { margin-top: 32px; }
+
+/* Masters (typeset): caixas com 18px de margem interna em todos os lados; títulos e notas no mesmo ritmo dos parágrafos */
+.pagina-masters .cap-corpo > p + h3 { margin-top: 28px; }
+.pagina-masters .cap-corpo > p.nota { margin-top: 16px; }
+.pagina-masters .cena, .pagina-masters .passo, .pagina-masters .nota, .pagina-masters .vr-cartao, .pagina-masters .vr-caminho { padding: 18px !important; }
+.pagina-masters blockquote { padding: 18px; }
+.pagina-masters .caso-caixa-texto p, .pagina-masters .passo p { font-size: 16px; line-height: 23px; }
