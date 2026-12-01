@@ -2069,7 +2069,7 @@ body.pagina-paineis #work { display: none; }
 :root[data-tema="escuro"] .cap-corpo .bloco { color: #FFFFFF; }
 
 /* Pergunta de pesquisa (Masters): tamanho menor, para caber na caixa com a mesma margem do texto */
-.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.15; max-width: none; }
+.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.3; max-width: none; }
 
 /* Masters: ritmo vertical da seção The question (8/16/32 px): subtítulo, parágrafos e pergunta com distâncias proporcionais */
 .pagina-masters .capitulo .cap-cabeca > p { margin-top: 12px; }
@@ -2169,3 +2169,31 @@ body.pagina-paineis #work { display: none; }
 .pagina-rudauana .lay-texto p + p { margin-top: 12px; }
 @media (max-width: 760px) { .pagina-rudauana .lay-grid { grid-template-columns: 1fr; } .pagina-rudauana .lay-painel--faixa, .pagina-rudauana .lay-painel--fim { grid-column: 1; grid-template-columns: 1fr; gap: 10px; } }
 .pagina-rudauana .lay-painel--largo { grid-column: 1 / -1; }
+
+/* Texto de apoio: nunca abaixo de 11px */
+.pagina-cor p.nota-pequena { font-size: 12px; line-height: 16px; }
+
+
+/* Padrão do site (páginas de caso): caixas com 18px de margem interna em todos os lados */
+.capitulo .pder-item, .capitulo .metodo-card, .capitulo .bloco, .capitulo .lay-painel, .capitulo .nome-destaque, .capitulo .ev-card, .capitulo .passo, .capitulo .nota, .capitulo .vr-cartao, .capitulo .vr-caminho, .capitulo .g-citacao, .capitulo .pessoas-fatos li, .capitulo .cena, .capitulo .tcc-pal-painel { padding: 18px; }
+/* Padrão do site: distância entre textos iguais (12px entre parágrafos, 28px entre blocos) */
+.capitulo .cap-corpo > p + p { margin-top: 12px; }
+.capitulo .cap-corpo > * + * { margin-top: 28px; }
+.capitulo .cap-cabeca > p { margin-top: 8px; }
+
+/* Hierarquia do site (páginas de caso): título de seção 40px, subtítulo 24px, corpo 18px, título de bloco 22px, legenda 12px */
+.capitulo .cap-cabeca h2 { font-size: 40px; line-height: 1.3; }
+.capitulo .cap-cabeca > p { font-size: 24px; line-height: 31px; }
+.capitulo .cap-corpo > p:not(.nota):not(.nota-pequena) { font-size: 18px; line-height: 25px; }
+.capitulo .cap-corpo > h3 { font-size: 22px; line-height: 1.3; }
+.capitulo h3 { line-height: 1.3; }
+.lay-indice { line-height: 16px; }
+/* Leitura em texto corrido: entrelinha de 1,5 */
+.bio-card p, .footer-copy p { line-height: 1.5; }
+.lay-cabeca { line-height: 1.3; }
+.pagina-sensa .lay-titulo, .pagina-rudauana .lay-titulo { line-height: 1.3 !important; }
+.vr-cartao h3, .vr-cartao p { line-height: 1.4; }
+
+/* About: foto da autora no topo da seção 01, na largura da caixa, com 18px de margem e cantos do padrão */
+.sobre-foto { margin: 0 0 28px; }
+.sobre-foto img { display: block; width: 100%; height: auto; border-radius: 20px; aspect-ratio: 16 / 9; object-fit: cover; }
