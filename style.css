@@ -2127,11 +2127,15 @@ body.pagina-paineis #work { display: none; }
 .pagina-sensa .lay-painel p + p { margin-top: 12px; }
 .pagina-sensa .cap-corpo .lay-painel h3 { font-size: 22px; line-height: 27px; margin: 6px 0 10px; }
 .pagina-sensa .lay-legenda { display: block; font-size: 12px; line-height: 16px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
-.pagina-sensa .lay-painel--citacao { background: var(--lime-claro); color: #183900; border: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-.pagina-sensa .lay-painel--citacao p { font-family: "Space Mono", monospace; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; letter-spacing: -.02em; color: #183900; }
-.pagina-sensa .lay-painel--faixa { grid-column: 1 / -1; background: #D1D7F2; color: #26030A; border: 0; }
-.pagina-sensa .lay-painel--fim { grid-column: 1 / -1; background: var(--lime-claro); color: #183900; border: 0; }
+.pagina-sensa .lay-painel--citacao { background: #183900; color: #CBEE2F; border: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.pagina-sensa .lay-painel--citacao .lay-legenda { color: #CBEE2F; }
+.pagina-sensa .lay-painel--citacao p { font-family: "Space Mono", monospace; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; letter-spacing: -.02em; color: #CBEE2F; }
+.pagina-sensa .lay-painel--faixa { grid-column: 1 / -1; background: #D1D7F2; color: #26030A; border: 0; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pagina-sensa .lay-painel--faixa h3 { margin: 0; }
+.pagina-sensa .lay-painel--fim { grid-column: 1 / -1; background: var(--lime-claro); color: #183900; border: 0; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pagina-sensa .lay-painel--fim h3 { margin: 0; }
 .pagina-sensa .lay-painel--fim p { color: #183900; }
+.pagina-sensa .lay-texto p + p { margin-top: 12px; }
 :root[data-tema="escuro"] .pagina-sensa .lay-painel--base { background: var(--papel); color: #FFFFFF; }
 :root[data-tema="escuro"] .pagina-sensa .lay-painel--base p, :root[data-tema="escuro"] .pagina-sensa .lay-painel--base h3 { color: #FFFFFF; }
-@media (max-width: 760px) { .pagina-sensa .lay-grid { grid-template-columns: 1fr; } .pagina-sensa .lay-painel--faixa, .pagina-sensa .lay-painel--fim { grid-column: 1; } }
+@media (max-width: 760px) { .pagina-sensa .lay-grid { grid-template-columns: 1fr; } .pagina-sensa .lay-painel--faixa, .pagina-sensa .lay-painel--fim { grid-column: 1; grid-template-columns: 1fr; gap: 10px; } }
