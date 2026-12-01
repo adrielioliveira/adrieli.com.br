@@ -703,7 +703,9 @@ h2 em { font-size: 1.1em; }
 .tag-e { background: var(--limao); } .tag-e i { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .tag-r { background: var(--celeste); } .tag-r i { border-radius: 2px; }
 .pder-item p { font-size: 1rem; }
-.nome-destaque { margin: 1.4rem 0; padding: 1.4rem 1.6rem; border-radius: 22px; background: var(--celeste); color: var(--preto); font-size: 1.35rem; font-weight: 700; line-height: 1.4; }
+.cap-corpo > .nome-destaque { margin: 2.2rem 0; padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.4rem, 4.5vw, 3.2rem); border-radius: 28px 28px 28px 6px; background: var(--celeste); color: var(--preto); font-size: clamp(1.5rem, 3.4vw, 2.5rem) !important; font-weight: 600 !important; line-height: 1.32 !important; letter-spacing: -.01em; max-width: 34ch; }
+.cap-corpo > .nome-destaque strong { font-weight: 800; }
+.cap-corpo > .nome-destaque::before { content: ""; display: block; width: 2.4rem; height: .5rem; margin-bottom: 1.1rem; border-radius: 999px; background: var(--preto); }
 
 /* Espaços de imagem: troque o <span> por <img src="..." alt="..."> */
 .slot { margin: 0; }
@@ -2036,7 +2038,7 @@ body.pagina-paineis #work { display: none; }
 /* Tipografia (desktop, páginas de caso e demais páginas fora do Figma): texto um pouco menor e com mais respiro */
 @media (min-width: 1100px) {
   body:not(.tcc-novo) { font-size: 1rem; line-height: 1.62; }
-  body:not(.tcc-novo) .cap-corpo > p { font-size: 1.05rem; }
+  body:not(.tcc-novo) .cap-corpo > p:not(.nome-destaque) { font-size: 1.05rem; }
   body:not(.tcc-novo) .cap-cabeca h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
   body:not(.tcc-novo) .cap-cabeca p { font-size: 1rem; }
   body:not(.tcc-novo) .case-hero h1 { font-size: clamp(2.4rem, 5.2vw, 5rem); letter-spacing: -.04em; }
@@ -2047,3 +2049,7 @@ body.pagina-paineis #work { display: none; }
 @media (min-width: 1100px) {
   body:not(.tcc-novo) .nav-links a { font-size: 1.02rem; }
 }
+
+/* Destaque do nome (Rudauana): texto escuro sobre o fundo claro nos dois temas */
+.tcc-novo .cap-corpo > .nome-destaque,
+:root[data-tema="escuro"] .tcc-novo .cap-corpo > .nome-destaque { color: var(--preto) !important; background: var(--celeste) !important; font-family: "Urbanist", sans-serif; }
