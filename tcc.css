@@ -795,3 +795,7 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .variavel.bg-roxo svg * { stroke: #FEB3D2; }
 /* Nota de rodapé da seção de diagnóstico: 12px (piso de 11px) e largura para a quebra de linha */
 .pagina-cor .caixa-diagnostico .cap-corpo > p.nota-pequena { font: 400 12px/16px "Urbanist", sans-serif; width: 260px; }
+
+/* Títulos e textos dos cartões Mulberry (Masters) em rosa-claro, par permitido com #870842 */
+.variavel.bg-roxo h3, .variavel.bg-roxo p { color: #FEB3D2; }
+.capitulo .variavel.bg-roxo h3, .capitulo .variavel.bg-roxo p { color: #FEB3D2 !important; }

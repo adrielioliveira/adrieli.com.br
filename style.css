@@ -2069,7 +2069,7 @@ body.pagina-paineis #work { display: none; }
 :root[data-tema="escuro"] .cap-corpo .bloco { color: #FFFFFF; }
 
 /* Pergunta de pesquisa (Masters): tamanho menor, para caber na caixa com a mesma margem do texto */
-.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.15; max-width: none; }
+.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.3; max-width: none; }
 
 /* Masters: ritmo vertical da seção The question (8/16/32 px): subtítulo, parágrafos e pergunta com distâncias proporcionais */
 .pagina-masters .capitulo .cap-cabeca > p { margin-top: 12px; }
@@ -2180,3 +2180,16 @@ body.pagina-paineis #work { display: none; }
 .capitulo .cap-corpo > p + p { margin-top: 12px; }
 .capitulo .cap-corpo > * + * { margin-top: 28px; }
 .capitulo .cap-cabeca > p { margin-top: 8px; }
+
+/* Hierarquia do site (páginas de caso): título de seção 40px, subtítulo 24px, corpo 18px, título de bloco 22px, legenda 12px */
+.capitulo .cap-cabeca h2 { font-size: 40px; line-height: 1.3; }
+.capitulo .cap-cabeca > p { font-size: 24px; line-height: 31px; }
+.capitulo .cap-corpo > p:not(.nota):not(.nota-pequena) { font-size: 18px; line-height: 25px; }
+.capitulo .cap-corpo > h3 { font-size: 22px; line-height: 1.3; }
+.capitulo h3 { line-height: 1.3; }
+.lay-indice { line-height: 16px; }
+/* Leitura em texto corrido: entrelinha de 1,5 */
+.bio-card p, .footer-copy p { line-height: 1.5; }
+.lay-cabeca { line-height: 1.3; }
+.pagina-sensa .lay-titulo, .pagina-rudauana .lay-titulo { line-height: 1.3 !important; }
+.vr-cartao h3, .vr-cartao p { line-height: 1.4; }

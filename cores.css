@@ -32,7 +32,7 @@
 :root[data-tema="escuro"] .pular:focus, :root[data-tema="escuro"] .pular:focus-visible { color: #4C0610 !important; } /* antes #FFFFFF sobre Honey */
 
 /* Revisão: nenhum escuro sobre escuro nem claro sobre claro nos pares visíveis. */
-:root:not([data-tema="escuro"]) div.art-row > span.talk > b { color: #CBEE2F !important; } /* sobre a faixa Forest (#183900): lima, par permitido */
+:root:not([data-tema="escuro"]) div.art-row > span.talk > b { color: #4C0610 !important; } /* "talk" fica sobre a bolha branca (svg): vinho sobre branco */
 :root:not([data-tema="escuro"]) div.pder-texto > div.pder-texto-dentro > p { color: #CBEE2F !important; } /* antes #4C0610 sobre Forest */
 :root[data-tema="escuro"] .grade-pontos .pt.on, :root[data-tema="escuro"] .tcc-novo .pt.on { background: #CBEE2F; } /* antes Forest sobre Mulberry */
 :root[data-tema="escuro"] .grade-pontos .pt, :root[data-tema="escuro"] .tcc-novo .pt { border-color: #D1D7F2; } /* antes Forest sobre Mulberry */
