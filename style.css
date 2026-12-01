@@ -2324,3 +2324,4 @@ body.pagina-sobre .about-layout > .caixa-sobre { position: relative !important; 
 body.pagina-sobre #secao-1 { padding: 18px !important; box-sizing: border-box; }
 body.pagina-sobre #secao-1 .cap-corpo { columns: auto; column-count: 1; column-gap: normal; margin: 0; }
 body.pagina-sobre #secao-1 .container, body.pagina-sobre #secao-1 .cap-grid { padding: 0 !important; margin: 0 !important; max-width: none; }
+body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo > p:not([style]) { max-width: none !important; width: 100%; }
