@@ -826,3 +826,6 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 /* Paleta: os filtros de simulação ficam em uma linha só; a faixa rola na horizontal em vez de quebrar ou cortar os botões */
 .pp-sims { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
 .pp-sims > * { flex: 0 0 auto; white-space: nowrap; }
+
+/* Etapas da paleta (Problem, Decision, Evidence, Results): os botões não herdam a fonte por padrão e caíam em Arial abaixo de 1100px */
+.tcc-pal-rotulo, .tcc-pal-texto { font-family: "Urbanist", sans-serif; }
