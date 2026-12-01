@@ -2111,3 +2111,6 @@ body.pagina-paineis #work { display: none; }
 .pagina-rudauana .cap-corpo .bloco { padding: 18px !important; }
 .pagina-rudauana .cap-corpo .bloco p { font-size: 18px; line-height: 25px; margin: 0; }
 @media (max-width: 760px) { .pagina-rudauana .cap-corpo .blocos { grid-template-columns: 1fr; } }
+
+/* Masters: a pergunta de pesquisa não é uma caixa, então fica alinhada à mesma margem dos parágrafos da seção */
+.pagina-masters .cap-corpo > blockquote.pergunta-pesquisa { padding: 0; }
