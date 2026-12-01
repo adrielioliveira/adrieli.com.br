@@ -2273,3 +2273,7 @@ body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
   body.pagina-sobre .about-bio { display: flex; flex-direction: column; }
   body.pagina-sobre .about-bio .capitulo { flex: 1; margin: 0 !important; height: auto !important; }
 }
+
+/* About: 8px entre as caixas (topo, base e colunas) */
+body.pagina-sobre .about-layout { gap: 8px; }
+body.pagina-sobre .about-perfil { gap: 8px; }
