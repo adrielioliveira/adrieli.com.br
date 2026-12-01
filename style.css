@@ -2119,7 +2119,7 @@ body.pagina-paineis #work { display: none; }
 .pagina-sensa .lay-grupo { display: grid; gap: 14px; margin: 28px 0 0; }
 .pagina-sensa .lay-cabeca { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #26030a30; padding-bottom: 12px; }
 .pagina-sensa .lay-indice { background: var(--lime-claro); color: #183900; border-radius: 30px; padding: 4px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.pagina-sensa .cap-corpo .lay-titulo { font-size: 28px; line-height: 1.15; margin: 0; }
+.pagina-sensa .cap-corpo .lay-titulo { font-size: 28px; line-height: 1.3; margin: 0; }
 .pagina-sensa .lay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pagina-sensa .lay-painel { min-width: 0; border-radius: 20px; padding: 18px; margin: 0; }
 .pagina-sensa .lay-painel--base { background: var(--papel); border: 1.5px solid var(--linha); color: #26030A; }
