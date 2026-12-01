@@ -21,7 +21,6 @@ colors:
   mist: "#D1D7F2"
   periwinkle: "#9BA8EF"
   indigo: "#425399"
-  cream: "#F4E7DC"
   cream-soft: "#F9F2ED"
   canvas: "#F1F1F1"
   white: "#FFFFFF"
@@ -71,7 +70,7 @@ The palette comes from the `:root` comments in `style.css`. Each hue has three t
 | Orange | `#FF9173` Peach | `#FF6533` Tangerine | `#D33916` Rust |
 | Peri | `#D1D7F2` Mist | `#9BA8EF` Periwinkle | `#425399` Indigo |
 
-Neutrals: Cream `#F4E7DC`, Cream soft `#F9F2ED`, canvas `#F1F1F1`, white `#FFFFFF`.
+Neutrals: Cream soft `#F9F2ED`, canvas `#F1F1F1`, white `#FFFFFF`. The former cream `#F4E7DC` was removed from the site.
 
 Roles in use:
 
@@ -80,7 +79,7 @@ Roles in use:
 - **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
 - **Focus and motion accent.** Tangerine `#FF6533` is the focus ring and the loader colour.
 - **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
-- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with Cream `#F4E7DC` text on the tray. The panel is Forest `#183900`.
+- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with white `#FFFFFF` text on the tray. The panel is Forest `#183900`.
 - **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
 
 Rules:

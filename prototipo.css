@@ -943,7 +943,7 @@ html.carregando .loader {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
   display: flex; align-items: center; gap: .8rem;
   padding: .85rem 1.5rem .85rem 1rem; border-radius: 999px;
-  background: #26030A; color: #F4E7DC; white-space: nowrap;
+  background: #26030A; color: #FFFFFF; white-space: nowrap;
   box-shadow: 0 20px 50px rgb(38 3 10 / .35);
   font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 600; letter-spacing: -.02em;
 }
@@ -954,7 +954,7 @@ html.carregando .loader {
 @keyframes lc-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .loader-pular .toque { display: none; }
 @media (pointer: coarse) { .loader-pular .mouse { display: none; } .loader-pular .toque { display: inline; } }
-.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #F4E7DC; background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: 999px; }
+.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #FFFFFF; background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: 999px; }
 .loader-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* saída: os círculos encolhem em onda e a tela some */
 .loader.saindo { transition: opacity .55s ease .35s; opacity: 0; }
@@ -1222,7 +1222,7 @@ html.carregando .loader {
 }
 
 .sim-painel label:hover {
-  background: #f0e4da;
+  background: #FFFFFF;
 }
 
 .sim-painel input {
@@ -1367,11 +1367,11 @@ html.carregando .loader {
 }
 
 :root[data-tema="escuro"] .research-card {
-  background: #870842;
+  background-color: #870842;
 }
 
 :root[data-tema="escuro"] .research-card:hover {
-  background: #7a0a3b;
+  background-color: #7a0a3b;
 }
 
 :root[data-tema="escuro"] .project-name,
@@ -1555,7 +1555,7 @@ html.carregando .loader {
   z-index: -1;
   border-radius: inherit;
   padding: 2px;
-  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #f4e7dc 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
+  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #FFFFFF 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);

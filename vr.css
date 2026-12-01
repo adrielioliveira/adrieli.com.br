@@ -18,7 +18,7 @@
 .vr-cartao { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 20px; }
 .vr-cartao--cenario { width: 340px; background: #D1D7F2; }
 .vr-cartao--vista { flex: 1; min-width: 0; background: #9BA8EF; }
-.vr-cartao--condicoes { width: 344px; gap: 10px; background: #F3E7DF; }
+.vr-cartao--condicoes { width: 344px; gap: 10px; background: #FFFFFF; }
 .vr-cabeca { display: flex; gap: 12px; align-items: flex-start; }
 .vr-cabeca svg { width: 32px; height: 32px; }
 .vr-cabeca h3 { margin: 0; font-size: 26px; line-height: 1.25; }
@@ -38,7 +38,7 @@
 /* Vista ao vivo */
 .vr-vista { position: relative; min-height: 300px; display: grid; place-items: center; border-radius: 16px; background: #425399; color: #D1D7F2; text-align: center; font-weight: 600; font-size: 16px; overflow: hidden; }
 .vr-vista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vr-ativas { position: absolute; left: 8px; right: 8px; bottom: 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 999px; background: #1A3A06; color: #F3E7DF; font-size: 14px; font-weight: 600; }
+.vr-ativas { position: absolute; left: 8px; right: 8px; bottom: 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 999px; background: #1A3A06; color: #FFFFFF; font-size: 14px; font-weight: 600; }
 .vr-ativas span { display: inline-flex; align-items: center; gap: 6px; }
 .vr-ativas svg { width: 18px; height: 18px; }
 .vr-ativas .vr-ligado { color: #CBEB32; font-weight: 700; }
@@ -54,13 +54,13 @@
 .vr-divisor { width: 1.5px; align-self: stretch; background: #1A3A06; }
 
 /* Caminho da mensagem */
-.vr-caminho { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1.5px solid #CBEB32; border-radius: 20px; background: #1A3A06; color: #F3E7DF; }
+.vr-caminho { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1.5px solid #CBEB32; border-radius: 20px; background: #1A3A06; color: #FFFFFF; }
 .vr-caminho-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .vr-estudo .vr-caminho-topo h3 { margin: 0; font: 700 32px "Space Mono", monospace; color: #CBEB32; }
 .vr-caminho-topo svg { width: 32px; height: 32px; color: #CBEB32; }
 .vr-caminho-topo p { margin: 0; padding-left: 14px; border-left: 1.5px solid #CBEB32; font-size: 17px; }
 .vr-etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 1.5px 220px; gap: 6px; align-items: stretch; }
-.vr-etapa { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: #F3E7DF; color: #26030A; }
+.vr-etapa { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; color: #26030A; }
 .vr-etapa header { display: flex; gap: 10px; align-items: flex-start; }
 .vr-ponto { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 .vr-ponto svg { width: 20px; height: 20px; }

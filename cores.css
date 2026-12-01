@@ -11,10 +11,22 @@
 :root:not([data-tema="escuro"]) section.vr-caminho > div.vr-caminho-topo > h3 { color: #CBEE2F !important; } /* antes #26030A sobre #1A3A06 */
 
 /* escuro */
-:root[data-tema="escuro"] div.art-row > span.color > b { color: #1C3F01 !important; } /* antes #CBEE2F sobre #CBEE2F */
+:root[data-tema="escuro"] div.art-row > span.color > b { color: #FFFFFF !important; } /* antes #CBEE2F sobre #CBEE2F */
 :root[data-tema="escuro"] div.pder > div.pder-item > span.pder-tag { color: #1C3F01 !important; } /* antes #FFFFFF sobre #CBEE2F */
 :root[data-tema="escuro"] div.pder > div.pder-item > button.pder-tag { color: #1C3F01 !important; } /* antes #FFFFFF sobre #CBEE2F */
 :root[data-tema="escuro"] div.vr-estudo > div.vr-topo > span.vr-pilula { color: #FFD283 !important; } /* antes #26030A sobre #5E012E */
 :root[data-tema="escuro"] div.vr-topo > span.vr-pilula > b { color: #FFD283 !important; } /* antes #26030A sobre #5E012E */
 :root[data-tema="escuro"] div.vr-cabeca > div > h3 { color: #4C0610 !important; } /* antes #FFFFFF sobre #D1D7F2 */
 :root[data-tema="escuro"] h1.titulo-formas > span.fx-flor > b { color: #CBEE2F !important; } /* antes #870842 sobre #26030A */
+
+/* Painel de simulação no tema escuro: texto branco sobre a superfície Mulberry (nunca escuro sobre escuro). */
+:root[data-tema="escuro"] .sim-painel, :root[data-tema="escuro"] .sim-painel :is(legend, label, small, .sim-ajuda) { color: #FFFFFF !important; }
+:root[data-tema="escuro"] .aviso-desc { color: #FFFFFF; }
+
+/* Verificação completa: textos com contraste abaixo de AA. */
+:root[data-tema="escuro"] .tcc-item:not([aria-current="page"]) :is(.tcc-ano, .tcc-titulo, .tcc-texto, a) { color: #26030A !important; } /* antes #FFFFFF sobre laranja */
+:root[data-tema="escuro"] .tcc-item:not([aria-current="page"]) .tcc-linha { border-color: #26030A !important; }
+@media (max-width: 1099px) {
+  :root[data-tema="escuro"] .tcc-novo .btn-escuro { color: #4C0610 !important; } /* antes #FFFFFF sobre Honey */
+}
+:root[data-tema="escuro"] .pular:focus, :root[data-tema="escuro"] .pular:focus-visible { color: #4C0610 !important; } /* antes #FFFFFF sobre Honey */

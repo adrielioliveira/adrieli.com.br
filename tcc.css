@@ -238,7 +238,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 .tcc-voltar::before, .tcc-barra a::before, .tcc-barra button::before, .tcc-novo .btn-escuro::before,
 .tcc-voltar::after, .tcc-barra a::after, .tcc-barra button::after, .tcc-novo .btn-escuro::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px;
-  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #f4e7dc 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
+  background: conic-gradient(from var(--halo), transparent 0deg 120deg, #ff6533 160deg, #ff9173 190deg, #feb3d2 220deg, #FFFFFF 250deg, #d1d7f2 270deg, #9ba8ef 300deg, #feb3d2 330deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -399,8 +399,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Ajustes finos do Figma 71:101 (desktop) */
 @media (min-width: 1100px) {
   .tcc-novo .caixa-diagnostico .pder-tag { display: block; }
-  .tcc-paleta .paleta-pilulas { border: 0; color: #F4E7DC; }
-  .tcc-paleta .paleta-pilulas h3 { color: #F4E7DC; }
+  .tcc-paleta .paleta-pilulas { border: 0; color: #FFFFFF; }
+  .tcc-paleta .paleta-pilulas h3 { color: #FFFFFF; }
 }
 :root[data-tema="escuro"] .tcc-paleta .cap-cabeca > p, :root[data-tema="escuro"] .tcc-paleta .cap-corpo > p,
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: #fff; }
@@ -489,12 +489,12 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 @media (max-width: 1099px) { .tcc-novo .galeria .g-item .slot-img { height: auto; aspect-ratio: 4 / 3; } }
 .tcc-novo .galeria:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
 .tcc-novo .galeria .g-item figcaption { font: 400 14px/20px "Urbanist", sans-serif; }
-.tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: 999px; background: #26030a; color: #f4e7dc; font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
+.tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: 999px; background: #26030a; color: #FFFFFF; font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
 .tcc-novo .ler-acess:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
 .tcc-novo .acess-texto { margin-top: 8px; color: #26030a; font: 400 14px/20px "Urbanist", sans-serif; }
 .tcc-novo .acess-texto[hidden] { display: none; }
 :root[data-tema="escuro"] .tcc-novo .acess-texto { color: #fff; }
-:root[data-tema="escuro"] .tcc-novo .ler-acess { background: #f4e7dc; color: #26030a; }
+:root[data-tema="escuro"] .tcc-novo .ler-acess { background: #FFFFFF; color: #26030a; }
 
 /* Seção 07 (desktop): a foto fica na coluna da direita, no espaço que estava vazio; no celular segue embaixo do texto */
 @media (min-width: 1100px) {
