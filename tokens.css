@@ -1,0 +1,22 @@
+/* Tokens de cor do site (primitivos da paleta, ver DESIGN.md "Colours").
+   Carregado antes de style.css, prototipo.css e tcc.css em todas as páginas.
+   Só valores: nomes de cor, não de papel. Os papéis (fundo, texto, destaque) ficam nos
+   arquivos de cada layout, que referenciam estas variáveis. */
+:root {
+  /* Lime · Forest · Deep Forest */
+  --lime-claro: #CBEE2F; --lime: #183900; --lime-escuro: #0B1900;
+  /* Blossom · Magenta · Mulberry */
+  --pink-claro: #FEB3D2; --pink: #870842; --pink-escuro: #5E012E;
+  /* Ruby · Wine · Ink */
+  --red-claro: #FF0149; --red: #4C0610; --red-escuro: #26030A;
+  /* Honey · Amber · Ochre */
+  --amber-claro: #FFD283; --amber: #F7BB39; --amber-escuro: #D1900F;
+  /* Peach · Tangerine · Rust */
+  --orange-claro: #FF9173; --orange: #FF6533; --orange-escuro: #D33916;
+  /* Mist · Periwinkle · Indigo */
+  --peri-claro: #D1D7F2; --peri: #9BA8EF; --peri-escuro: #425399;
+  /* Branco e neutros */
+  --neutro-claro: #FFFFFF; --cream-soft: #F9F2ED; --canvas: #F1F1F1;
+  /* Textos e acentos usados em um só lugar */
+  --home-text: #212121; --case-text: #10121B; --palette-yellow: #F8D634; --section-badge: #BCF36C;
+}
