@@ -425,19 +425,19 @@ img {
   justify-content: flex-end;
   border: 2px solid var(--lime-claro);
   border-radius: 20px;
-  padding: 25px 25px 70px;
+  padding: 25px 25px 51px;
 }
 
 .contact-art {
   position: absolute;
-  top: 32px;
+  top: 51px;
   left: 50%;
   width: 910px;
   height: 210px;
   transform: translateX(-50%);
   transform-origin: top center;
   font-family: "Space Mono:Bold", monospace;
-  font-size: 57.71px;
+  font-size: 52px;
   font-weight: 700;
   line-height: 89px;
 }
@@ -541,7 +541,7 @@ img {
   padding: 3px 20px;
   color: var(--lime-claro);
   font-family: "Urbanist:Regular", sans-serif;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 21px;
   text-transform: uppercase;
 }
@@ -550,7 +550,7 @@ img {
   margin: 8px 0 17px;
   color: var(--lime-claro);
   font-family: "Space Mono:Regular", monospace;
-  font-size: 42px;
+  font-size: 37px;
   line-height: 1.2;
   text-decoration: underline;
 }
@@ -566,7 +566,7 @@ img {
   color: var(--pink-claro);
   background: var(--pink);
   font-family: "Urbanist:Regular", sans-serif;
-  font-size: 24px;
+  font-size: 21px;
   line-height: 27px;
   text-transform: uppercase;
   transition:
