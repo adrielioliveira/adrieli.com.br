@@ -24,6 +24,12 @@ document.querySelectorAll("[data-scroll-to]").forEach((button) => {
   });
 });
 
+document.querySelectorAll("[data-href]").forEach((button) => {
+  button.addEventListener("click", () => {
+    window.location.href = button.dataset.href;
+  });
+});
+
 document.querySelectorAll("[data-project]").forEach((button) => {
   button.addEventListener("click", () => {
     selectProject(button.dataset.project);
