@@ -1714,3 +1714,20 @@ html.carregando .loader {
   background-size: cover;
   background-position: center;
 }
+
+/* Capas da Undergrad Thesis, do Master's e da Rudauana (Home): mesmo padrão da Sensa! */
+.research-card[data-project="thesis"] {
+  background-image: url("assets/home/thesis-capa.webp");
+  background-size: cover;
+  background-position: center;
+}
+.research-card[data-project="portrait"] {
+  background-image: url("assets/home/portrait-capa.webp");
+  background-size: cover;
+  background-position: center;
+}
+.research-card[data-project="experiments"] {
+  background-image: url("assets/home/rudauana-capa.webp");
+  background-size: cover;
+  background-position: center;
+}
