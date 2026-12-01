@@ -18,7 +18,7 @@
     .erro .titulo-formas { font-size: clamp(4.2rem, 17vw, 10rem); gap: .2em; }
     .erro .titulo-formas .fx { padding: .1em .45em .16em; }
     .erro .fx-flor { width: 1.1em; height: 1.1em; }
-    .erro p { max-width: 36ch; color: var(--cinza); font-size: 1.3rem; }
+    .erro p { max-width: 36ch; color: #FFFFFF; font-size: 1.3rem; }
     .erro .dino-jogo { display: grid; justify-items: center; gap: 12px; width: min(960px, 100%); }
     .erro .dino-canvas { width: 100%; height: auto; aspect-ratio: 700 / 200; background: #fff; border-radius: 20px; display: block; touch-action: manipulation; cursor: pointer; }
     .erro .dino-info { font: 400 14px/20px "Space Mono", monospace; color: #26030a; }
@@ -26,12 +26,12 @@
     .erro > .tcc-barra { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); margin: 0; width: calc(100% - 32px); }
     @media (min-width: 1100px) {
       .erro { width: 1920px; max-width: none; padding-top: 96px; }
-      .erro > .tcc-barra { width: 1920px; }
-      /* Itens da barra centralizados na área de 1250px das outras páginas (não nas bordas do canvas) */
-      .erro > .tcc-barra > .tcc-barra-info { left: calc(50% - 617px); }
-      .erro > .tcc-barra > .tcc-barra-contato { left: calc(50% - 543px); }
-      .erro > .tcc-barra > .tcc-barra-percepcao { left: calc(50% + 374px); }
-      .erro > .tcc-barra > .tcc-barra-tema { left: calc(50% + 563px); }
+      .erro > .tcc-barra { width: 1900px; }
+      /* Itens da barra nas extremidades: Info e Contact à esquerda; Color Perception e claro/escuro à direita */
+      .erro > .tcc-barra > .tcc-barra-info { left: 8px; }
+      .erro > .tcc-barra > .tcc-barra-contato { left: 82px; }
+      .erro > .tcc-barra > .tcc-barra-percepcao { left: calc(100% - 252px); }
+      .erro > .tcc-barra > .tcc-barra-tema { left: calc(100% - 62px); }
     }
   </style>
   <link rel="stylesheet" href="cores.css">
@@ -85,6 +85,12 @@
       var info = document.getElementById("dino-info");
       var INK = "#26030a", WINE = "#870842", GROUND = 185, W = 700, H = 200;
       var dino, obstacles, frame, score, speed, over, raf = 0;
+      var trees = [];
+      for (var t = 1; t <= 8; t++) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); }
+      ctx.imageSmoothingEnabled = false;
+      var capStand = new Image(); capStand.src = "/assets/capivara-stand.svg";
+      var capJump = new Image(); capJump.src = "/assets/capivara-jump.svg";
+      var capRest = new Image(); capRest.src = "/assets/capivara-rest.svg";
 
       function reset() {
         dino = { x: 50, y: 150, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -12, grounded: true };
@@ -116,20 +122,26 @@
           dino.vy += dino.gravity; dino.y += dino.vy;
           if (dino.y >= 150) { dino.y = 150; dino.vy = 0; dino.grounded = true; }
           if (frame % 95 === 0) {
-            var h = 25 + Math.floor(Math.random() * 25);
-            obstacles.push({ x: W, y: GROUND - h, w: 18, h: h });
+            var img = trees[Math.floor(Math.random() * trees.length)];
+            var h = 50 + Math.floor(Math.random() * 30);
+            var w = Math.round(h * (img.naturalWidth / img.naturalHeight)) || h;
+            obstacles.push({ x: W, y: GROUND - h, w: w, h: h, img: img });
           }
         }
 
-        ctx.fillStyle = "#183900";
-        ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
+        // Capivara: pose em pé no chão, pulando no ar e descansando no game over; pés alinhados ao chão
+        var pose = over ? capRest : (dino.grounded ? capStand : capJump);
+        if (pose.complete && pose.naturalWidth) ctx.drawImage(pose, dino.x - 6, dino.y - 33, 79, 77);
+        else { ctx.fillStyle = "#183900"; ctx.fillRect(dino.x, dino.y, dino.w, dino.h); }
 
         for (var i = obstacles.length - 1; i >= 0; i--) {
           var o = obstacles[i];
           if (!over) o.x -= speed;
-          ctx.fillStyle = WINE;
-          ctx.fillRect(o.x, o.y, o.w, o.h);
-          if (!over && dino.x < o.x + o.w && dino.x + dino.w > o.x && dino.y < o.y + o.h && dino.y + dino.h > o.y) {
+          if (o.img && o.img.complete) ctx.drawImage(o.img, o.x, o.y, o.w, o.h);
+          else { ctx.fillStyle = WINE; ctx.fillRect(o.x, o.y, o.w, o.h); }
+          // colisão com área um pouco menor que a imagem (folhas nas bordas não contam)
+          var hx = o.x + o.w * 0.2, hw = o.w * 0.6, hy = o.y + o.h * 0.1, hh = o.h * 0.85;
+          if (!over && dino.x < hx + hw && dino.x + dino.w > hx && dino.y < hy + hh && dino.y + dino.h > hy) {
             over = true;
             info.textContent = "Game over. Tap or press Space to play again";
           }
