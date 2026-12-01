@@ -1696,7 +1696,7 @@ html.carregando .loader {
 }
 
 /* Box of Research Links (Figma 53:34): cartão da tese sem capa; título e resumo conforme o Figma; 408 x 140 */
-.research-link--tcc {
+.research-link--card {
   position: relative;
   display: block;
   height: 140px;
@@ -1705,14 +1705,14 @@ html.carregando .loader {
   background: var(--lime-claro);
   font-weight: 400;
 }
-.research-link--tcc .research-link-titulo {
+.research-link--card .research-link-titulo {
   position: absolute; left: 12px; top: 9px; width: 358px;
   font-family: "Urbanist:SemiBold", sans-serif; font-size: 12px; font-weight: 600; line-height: 14.4px;
   overflow-wrap: break-word; word-break: break-word;
 }
-.research-link--tcc .research-link-texto {
+.research-link--card .research-link-texto {
   position: absolute; left: 12px; top: 54px; width: 384px;
   font-family: "Inter", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
   text-align: justify; overflow-wrap: break-word; word-break: break-word;
 }
-:root[data-tema="escuro"] .research-link--tcc { color: #183900; background: var(--lime-claro); }
+:root[data-tema="escuro"] .research-link--card { color: #183900; background: var(--lime-claro); }
