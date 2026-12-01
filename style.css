@@ -2067,3 +2067,41 @@ body.pagina-paineis #work { display: none; }
 .cap-corpo .bloco p { margin: 0; font: 400 1.12rem/1.5 "Urbanist", sans-serif; color: inherit; max-width: none; }
 .cap-corpo .bloco p + p { margin-top: .9rem; }
 :root[data-tema="escuro"] .cap-corpo .bloco { color: #FFFFFF; }
+
+/* Pergunta de pesquisa (Masters): tamanho menor, para caber na caixa com a mesma margem do texto */
+.pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.15; max-width: none; }
+
+/* Masters: ritmo vertical da seção The question (8/16/32 px): subtítulo, parágrafos e pergunta com distâncias proporcionais */
+.pagina-masters .capitulo .cap-cabeca > p { margin-top: 12px; }
+.pagina-masters .capitulo .cap-corpo > p + p { margin-top: 16px; }
+.pagina-masters .capitulo .cap-corpo > blockquote.pergunta-pesquisa { margin-top: 32px; }
+
+/* Masters (typeset): caixas com 18px de margem interna em todos os lados; títulos e notas no mesmo ritmo dos parágrafos */
+.pagina-masters .cap-corpo > p + h3 { margin-top: 28px; }
+.pagina-masters .cap-corpo > p.nota { margin-top: 16px; }
+.pagina-masters .cena, .pagina-masters .passo, .pagina-masters .nota, .pagina-masters .vr-cartao, .pagina-masters .vr-caminho { padding: 18px !important; }
+.pagina-masters blockquote { padding: 18px; }
+.pagina-masters .caso-caixa-texto p, .pagina-masters .passo p { font-size: 16px; line-height: 23px; }
+
+/* Sensa! (typeset): mesmo ritmo entre textos, cartões com 16px e caixas com margem interna de 18px */
+.pagina-sensa .cap-cabeca > p { margin-top: 8px; }
+.pagina-sensa .cap-corpo > p + p { margin-top: 12px; }
+.pagina-sensa .cap-corpo > h3 { margin-top: 28px; }
+.pagina-sensa .cap-corpo h3 + .colunas-texto, .pagina-sensa .cap-corpo h3 + .blocos { margin-top: 12px; }
+.pagina-sensa .colunas-texto > p { margin-bottom: 12px; }
+.pagina-sensa .pder-item p { font-size: 16px; line-height: 23px; }
+.pagina-sensa .cap-corpo .bloco p { font-size: 18px; line-height: 25px; }
+.pagina-sensa .cap-corpo .bloco p + p { margin-top: 12px; }
+.pagina-sensa .cap-corpo .bloco { padding: 18px !important; }
+.pagina-sensa .cap-corpo > .nome-destaque { padding: 18px !important; }
+
+/* Rudauana (typeset): mesmo ritmo entre textos, corpo em 18px, cartões em 16px e caixas com margem interna de 18px */
+.pagina-rudauana .cap-cabeca > p { margin-top: 8px; }
+.pagina-rudauana .cap-corpo > p { font-size: 18px; line-height: 25px; margin: 0; }
+.pagina-rudauana .cap-corpo > p + p, .pagina-rudauana .cap-corpo > p + h3 { margin-top: 12px; }
+.pagina-rudauana .cap-corpo > h3 { margin: 28px 0 12px; }
+.pagina-rudauana .colunas-texto > p { font-size: 18px; line-height: 25px; margin: 0 0 12px; }
+.pagina-rudauana .colunas-texto { margin-top: 0; }
+.pagina-rudauana .pder-item p { font-size: 16px; line-height: 23px; }
+.pagina-rudauana .cap-corpo > .nome-destaque { padding: 18px !important; margin: 28px 0; }
+.pagina-rudauana .pder-item .pder-texto-dentro p, .pagina-sensa .pder-item .pder-texto-dentro p, .pagina-masters .pder-item .pder-texto-dentro p { font-size: 16px; line-height: 23px; }
