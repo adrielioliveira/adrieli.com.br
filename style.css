@@ -2318,3 +2318,4 @@ body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capit
   .caixa-sobre .cs-foto { position: static; width: 100%; height: auto; aspect-ratio: 393 / 325; }
 }
 body.pagina-sobre .about-layout > .caixa-sobre { position: relative !important; }
+.caixa-sobre .cs-pilula .cs-seta { width: 16px; height: 16px; margin-left: 10px; flex: none; }
