@@ -2294,3 +2294,27 @@ body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capit
   body.pagina-sobre .about-perfil .creditos-faixa { display: flex; }
   body.pagina-sobre .about-perfil .creditos-faixa .creditos { flex: 1; height: 100%; align-content: center; }
 }
+
+/* About: primeira caixa (Figma 231:106). 1250 x 351 no canvas; textos, pílulas e foto nas posições do Figma. */
+.caixa-sobre { position: relative; width: 100%; height: 351px; box-sizing: border-box; border-radius: 20px; background: #fff; color: #26030a; }
+.caixa-sobre .cs-texto { position: absolute; inset: 0; }
+.caixa-sobre h1 { position: absolute; left: 38px; top: 35px; margin: 0; font: 700 70px/77px "Space Mono", monospace; color: #26030a; white-space: nowrap; }
+.caixa-sobre .cs-lead { position: absolute; left: 38px; top: 137px; width: 809px; margin: 0; font: 400 28px/33.6px "Space Mono", monospace; color: #26030a; }
+.caixa-sobre .cs-pilulas { position: absolute; left: 38px; top: 270px; display: flex; gap: 12px; }
+.caixa-sobre .cs-pilula { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 175.953px; font: 700 20px/29px "Space Mono", monospace; white-space: nowrap; text-decoration: none; }
+.caixa-sobre .cs-pilula--lima { background: #cbee2f; color: #1a3a06; }
+.caixa-sobre .cs-pilula--escura { background: #1a3a06; color: #cbee2f; }
+.caixa-sobre .cs-foto { position: absolute; left: 844px; top: 13px; width: 393px; height: 325px; margin: 0; border-radius: 20px; overflow: hidden; }
+.caixa-sobre .cs-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+:root[data-tema="escuro"] .caixa-sobre { background: #5e012e; color: #fff; }
+:root[data-tema="escuro"] .caixa-sobre h1, :root[data-tema="escuro"] .caixa-sobre .cs-lead { color: #fff; }
+@media (max-width: 1099px) {
+  .caixa-sobre { height: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 20px; }
+  .caixa-sobre .cs-texto { position: static; display: grid; gap: 16px; }
+  .caixa-sobre h1 { position: static; font-size: 40px; line-height: 44px; white-space: normal; }
+  .caixa-sobre .cs-lead { position: static; width: auto; font-size: 22px; line-height: 30px; }
+  .caixa-sobre .cs-pilulas { position: static; flex-wrap: wrap; }
+  .caixa-sobre .cs-pilula { font-size: 16px; line-height: 24px; }
+  .caixa-sobre .cs-foto { position: static; width: 100%; height: auto; aspect-ratio: 393 / 325; }
+}
+body.pagina-sobre .about-layout > .caixa-sobre { position: relative !important; }
