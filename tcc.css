@@ -731,5 +731,5 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .tcc-galeria > .tcc-barra + * { margin-top: 0 !important; }
   .tcc-galeria > .container.creditos-faixa { margin-left: 0; margin-right: 0; }
   .tcc-galeria .creditos-faixa .creditos { margin: 0 !important; }
-  .tcc-galeria > .capa-case { margin-left: 0; margin-right: 0; }
+  .tcc-galeria > .capa-case { width: 1250px; max-width: none; margin-left: 0; margin-right: 0; }
 }
