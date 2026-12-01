@@ -1,6 +1,6 @@
 /* Dica única sobre a percepção de cor (ver dica-percepcao.js). Fundo lima com texto Forest: par da paleta. */
 .dica-percepcao {
-  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  position: fixed; top: 72px; right: 16px; z-index: 900;
   display: flex; align-items: center; gap: 8px;
   max-width: min(380px, calc(100vw - 40px));
   padding: 6px 6px 6px 18px;
@@ -9,6 +9,9 @@
   box-shadow: 0 8px 24px rgb(38 3 10 / .25);
 }
 .dica-percepcao[hidden] { display: none; }
+/* Tema escuro: o mesmo par lima e Forest, como pedido */
+:root[data-tema="escuro"] .dica-percepcao { background: #CBEE2F; color: #183900; }
+:root[data-tema="escuro"] .dica-fechar { background: #183900; color: #CBEE2F; }
 .dica-texto {
   flex: 1; padding: 10px 0; border: 0; background: none; color: inherit; cursor: pointer;
   font: 600 15px/21px var(--fonte); text-align: left; text-decoration: underline; text-underline-offset: 3px;

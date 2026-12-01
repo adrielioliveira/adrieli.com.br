@@ -1140,8 +1140,9 @@ html.carregando .loader {
 
 .sim-painel {
   position: fixed;
+  top: 72px;
   right: 16px;
-  bottom: 16px;
+  bottom: auto;
   z-index: 60;
   width: min(330px, calc(100vw - 32px));
   padding: 1rem 1.1rem;
@@ -1155,6 +1156,9 @@ html.carregando .loader {
 .sim-painel[hidden] {
   display: none;
 }
+
+/* Tema escuro: painel em Ink, com texto claro (antes ficava creme com texto branco) */
+:root[data-tema="escuro"] .sim-painel { background: #26030A; color: #FFFFFF; }
 
 .sim-painel legend {
   font-weight: 700;
