@@ -152,17 +152,18 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-lateral { background: var(--lat-bg, transparent); }
   :root[data-tema="escuro"] .tcc-lateral { background: #5e012e; }
   .tcc-galeria {
-    /* a galeria começa 6px antes da barra lateral (coberta por ela); o padding mantém as caixas no mesmo lugar e não deixa frestas brancas */
-    width: 1286px;
+    width: 1280px;
     height: calc(100vh / var(--z, 1));
-    margin-left: -7px;
-    padding-left: 21px;
+    margin-left: -1px;
+    position: relative;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: #870842 transparent;
   }
   .tcc-barra { margin-left: -2px; }
+  /* faixa da mesma cor da galeria sob a barra lateral: não deixa frestas brancas entre as colunas */
+  .tcc-galeria::before { content: ""; position: absolute; top: 0; bottom: 0; left: -8px; width: 8px; background: inherit; pointer-events: none; }
   .tcc-modulo { height: 100%; }
 }
 
