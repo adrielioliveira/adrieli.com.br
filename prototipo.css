@@ -1140,7 +1140,7 @@ html.carregando .loader {
 
 .sim-painel {
   position: fixed;
-  top: 72px;
+  top: calc(var(--topo-caixa, 64px) * var(--z, 1));
   right: 16px;
   bottom: auto;
   z-index: 60;

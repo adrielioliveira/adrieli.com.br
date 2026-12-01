@@ -1,6 +1,8 @@
-/* Dica única sobre a percepção de cor (ver dica-percepcao.js). Fundo lima com texto Forest: par da paleta. */
+/* Dica única sobre a percepção de cor (ver dica-percepcao.js). Fundo lima com texto Forest: par da paleta.
+   --topo-caixa é a linha de cima da caixa principal de cada página (canvas de 1920 px, escalado por --z). */
+:root { --topo-caixa: 64px; }
 .dica-percepcao {
-  position: fixed; top: 72px; right: 16px; z-index: 900;
+  position: fixed; top: calc(var(--topo-caixa) * var(--z, 1)); right: 16px; z-index: 900;
   display: flex; align-items: center; gap: 8px;
   max-width: min(380px, calc(100vw - 40px));
   padding: 6px 6px 6px 18px;
