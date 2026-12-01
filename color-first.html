@@ -543,7 +543,7 @@
     function layout(){
       var aberta=botoes.find(function(b){ return b.getAttribute('aria-expanded')==='true'; });
       if(!desk.matches || !aberta){ sec.style.height=''; tray.style.top=''; return; }
-      var base=aberta.offsetTop + 80 + aberta.querySelector('.tcc-pal-texto').offsetHeight + 18;
+      var base=aberta.parentElement.offsetTop + aberta.offsetTop + 80 + aberta.querySelector('.tcc-pal-texto').offsetHeight + 18;
       tray.style.top=base+'px'; sec.style.height=(base+892+18)+'px';
     }
     function abrirNoLugar(i){

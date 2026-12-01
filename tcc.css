@@ -832,3 +832,9 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 
 /* Medida de leitura: parágrafos de corpo em fluxo normal ficam até 75 caracteres (blocos posicionados por coordenadas não mudam) */
 .tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: 75ch; }
+
+/* Paleta (desktop): as quatro etapas formam uma fileira que ocupa a largura do painel, com 16px até o painel; a posição inline de cada uma não entra */
+@media (min-width: 1100px) {
+  .tcc-paleta .tcc-pilulas-pal { top: 223px; left: 18px; width: 1214px; height: auto; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .tcc-paleta .tcc-pal-pilula { position: relative !important; left: auto !important; top: auto !important; width: auto !important; }
+}
