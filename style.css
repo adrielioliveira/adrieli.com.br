@@ -703,6 +703,7 @@ h2 em { font-size: 1.1em; }
 .tag-e { background: var(--limao); } .tag-e i { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .tag-r { background: var(--celeste); } .tag-r i { border-radius: 2px; }
 .pder-item p { font-size: 1rem; }
+.nome-destaque { margin: 1.4rem 0; padding: 1.4rem 1.6rem; border-radius: 22px; background: var(--celeste); color: var(--preto); font-size: 1.35rem; font-weight: 700; line-height: 1.4; }
 
 /* Espaços de imagem: troque o <span> por <img src="..." alt="..."> */
 .slot { margin: 0; }
