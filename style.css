@@ -2359,3 +2359,6 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
 .pr-cabeca { margin: 0 0 18px; font: 700 40px/44px "Space Mono", monospace; color: inherit; }
 :root[data-tema="escuro"] .caixa-premios { color: #fff; }
 .premio--span4 .pr-titulo, .premio--span4 .pr-projeto { flex: 1 1 100%; }
+
+/* Masters: aviso de protótipo ocupa toda a largura do bloco de VR */
+.pagina-masters #secao-6 .cap-corpo > p.nota { width: 100%; max-width: none; box-sizing: border-box; }
