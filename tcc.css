@@ -753,3 +753,4 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .tcc-novo .capitulo--pessoas .pessoas-figura .slot-img.capa-guia { position: static; aspect-ratio: auto; height: auto; overflow: visible; background: none; }
 .tcc-novo .capitulo--pessoas .pessoas-guia em { font-family: "Urbanist", sans-serif; font-style: normal; font-weight: 600; }
 .tcc-novo .capitulo--pessoas .pessoas-figura img { position: static; inset: auto; object-fit: initial; }
+.ebook-link { font: 600 18px/25px "Urbanist", sans-serif; color: #870842; text-decoration: underline; text-underline-offset: 3px; }
