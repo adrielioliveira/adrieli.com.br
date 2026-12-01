@@ -88,6 +88,9 @@
       var trees = [];
       for (var t = 1; t <= 8; t++) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); }
       ctx.imageSmoothingEnabled = false;
+      var capStand = new Image(); capStand.src = "/assets/capivara-stand.svg";
+      var capJump = new Image(); capJump.src = "/assets/capivara-jump.svg";
+      var capRest = new Image(); capRest.src = "/assets/capivara-rest.svg";
 
       function reset() {
         dino = { x: 50, y: 150, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -12, grounded: true };
@@ -126,8 +129,10 @@
           }
         }
 
-        ctx.fillStyle = "#183900";
-        ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
+        // Capivara: pose em pé no chão, pulando no ar e descansando no game over; pés alinhados ao chão
+        var pose = over ? capRest : (dino.grounded ? capStand : capJump);
+        if (pose.complete && pose.naturalWidth) ctx.drawImage(pose, dino.x - 6, dino.y - 33, 79, 77);
+        else { ctx.fillStyle = "#183900"; ctx.fillRect(dino.x, dino.y, dino.w, dino.h); }
 
         for (var i = obstacles.length - 1; i >= 0; i--) {
           var o = obstacles[i];
