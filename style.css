@@ -703,9 +703,9 @@ h2 em { font-size: 1.1em; }
 .tag-e { background: var(--limao); } .tag-e i { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .tag-r { background: var(--celeste); } .tag-r i { border-radius: 2px; }
 .pder-item p { font-size: 1rem; }
-.cap-corpo > .nome-destaque { margin: 2.2rem 0; padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.4rem, 4.5vw, 3.2rem); border-radius: 28px 28px 28px 6px; background: var(--celeste); color: var(--preto); font-size: clamp(1.5rem, 3.4vw, 2.5rem) !important; font-weight: 600 !important; line-height: 1.32 !important; letter-spacing: -.01em; max-width: 34ch; }
+.cap-corpo > .nome-destaque { margin: 1.6rem 0; padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.4rem, 4.5vw, 3.2rem); border-radius: 28px 28px 28px 6px; background: var(--celeste); color: var(--preto); font-size: clamp(1.2rem, 2vw, 1.6rem) !important; font-weight: 600 !important; line-height: 1.36 !important; letter-spacing: -.01em; max-width: 60ch; }
 .cap-corpo > .nome-destaque strong { font-weight: 800; }
-.cap-corpo > .nome-destaque h3 { font-family: "Urbanist", sans-serif !important; font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; font-weight: 800 !important; letter-spacing: -.02em !important; line-height: 1.1 !important; text-transform: none !important; margin: 0 0 .8rem !important; }
+.cap-corpo > .nome-destaque h3 { font-family: "Urbanist", sans-serif !important; font-size: clamp(1.4rem, 2.2vw, 1.8rem) !important; font-weight: 800 !important; letter-spacing: -.02em !important; line-height: 1.1 !important; text-transform: none !important; margin: 0 0 .8rem !important; }
 .cap-corpo > .nome-destaque p { margin: 0; font-size: 1em; line-height: inherit; }
 .cap-corpo > .nome-destaque::before { content: ""; display: block; width: 2.4rem; height: .5rem; margin-bottom: 1.1rem; border-radius: 999px; background: var(--preto); }
 
@@ -2055,3 +2055,8 @@ body.pagina-paineis #work { display: none; }
 /* Destaque do nome (Rudauana): texto escuro sobre o fundo claro nos dois temas */
 .tcc-novo .cap-corpo > .nome-destaque,
 :root[data-tema="escuro"] .tcc-novo .cap-corpo > .nome-destaque { color: var(--preto) !important; background: var(--celeste) !important; font-family: "Urbanist", sans-serif; }
+
+/* Textos longos da seção The brand (Rudauana): duas colunas no desktop, uma no celular */
+.colunas-texto { columns: 2; column-gap: 3rem; }
+.colunas-texto > p { break-inside: avoid; margin: 0 0 1.2rem; max-width: none; }
+@media (max-width: 760px) { .colunas-texto { columns: 1; } }
