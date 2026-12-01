@@ -1733,4 +1733,4 @@ html.carregando .loader {
 .research-links .research-link--card { display: block; position: relative; height: 140px; min-height: 0; padding: 0; overflow: hidden; border-radius: 15px; background: #CBEE2F; color: #183900; }
 .research-links .research-link--card::after { content: ""; position: absolute; left: 370px; top: 10px; width: 26px; height: 24.24px; background: #183900; }
 .research-links .research-link--card .research-link-titulo { position: absolute; left: 12px; top: 9px; width: 345px; margin: 0; font: 600 12px/14.4px "Urbanist", sans-serif; word-wrap: break-word; }
-.research-links .research-link--card .research-link-texto { position: absolute; left: 12px; top: 54px; width: 384px; margin: 0; font: 400 9px/normal "Urbanist", sans-serif; text-align: justify; word-wrap: break-word; }
+.research-links .research-link--card .research-link-texto { position: absolute; left: 12px; top: 61px; width: 384px; margin: 0; font: 400 9.5px/normal "Urbanist", sans-serif; text-align: justify; word-wrap: break-word; }
