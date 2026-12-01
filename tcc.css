@@ -56,7 +56,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 :root[data-tema="escuro"] .tcc-tema-lua { left: 31px; }
 
 /* Caixa de informações do caso */
-.caixa-info { position: relative; width: 1250px; height: 405px; box-sizing: border-box; background: #fff; border-radius: 20px; }
+.caixa-info { position: relative; width: 1250px; height: 350px; box-sizing: border-box; background: #fff; border-radius: 20px; }
 .caixa-info h1 { position: absolute; left: 18px; top: 36px; width: 544px; margin: 0; font: 700 64px/77px "Space Mono", monospace; color: #10121b; letter-spacing: 0; }
 .caixa-info h1 em { font-style: normal; }
 .caixa-info .titulo-formal { position: absolute; left: 18px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; font-style: normal; color: #000; }
@@ -313,18 +313,18 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   /* Módulo (71:328, ajustado): 640 x 1065, branco, sem raio. Os cinco projetos ocupam a altura toda */
   .tcc-modulo { height: 1065px; border-radius: 0; }
 
-  /* Caixa de informação (71:107): 1250 x 405 */
-  .caixa-info h1 { position: absolute; left: 18px; top: 36px; margin: 0; font: 700 60px/68px "Space Mono", monospace; color: #10121b; white-space: nowrap; }
-  .caixa-info .titulo-formal { position: absolute; left: 18px; top: 123px; width: 841px; height: 151px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #000; }
+  /* Caixa de informação (181:189): 1250 x 350 */
+  .caixa-info h1 { position: absolute; left: 38px; top: 35px; margin: 0; font: 700 70px/77px "Space Mono", monospace; color: #26030a; white-space: nowrap; }
+  .caixa-info .titulo-formal { position: absolute; left: 38px; top: 137px; width: 1051px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: #26030a; }
   .ci-pilula { position: absolute; margin: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; background: #cbee2f; color: #10121b; font-family: "Space Grotesk", sans-serif; }
-  .ci-1 { left: 947.88px; top: 18px; width: 284.16px; height: 48.39px; border-radius: 175.95px; padding-left: 18.47px; font-size: 21.11px; }
-  .ci-2 { left: 983.08px; top: 70.55px; width: 249.33px; height: 42.45px; border-radius: 154.38px; padding-left: 16.21px; font-size: 18.53px; }
+  .ci-1 { left: 961px; top: 16px; width: 276px; height: 49px; border-radius: 175.95px; padding: 10px 20px; font: 700 20px/29px "Space Grotesk", sans-serif; background: #cbee2f; color: #26030a; }
+  .ci-2 { left: 1034px; top: 74px; width: 203px; height: 40px; border-radius: 138.85px 138.3px 138.3px 138.3px; padding: 10px 20px; font: 400 14px/20.3px "Space Grotesk", sans-serif; background: #1a3a06; color: #cbee2f; }
   .ci-laranjas { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-  .ci-laranjas li { position: absolute; top: 343px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #10121b; font: 400 19.2px/1 "Space Grotesk", sans-serif; white-space: nowrap; }
-  .ci-laranjas li:nth-child(1) { left: 18px; width: 204px; }
-  .ci-laranjas li:nth-child(2) { left: 232px; width: 104px; }
-  .ci-laranjas li:nth-child(3) { left: 346px; width: 270.4px; }
-  .ci-laranjas li:nth-child(4) { left: 626px; width: 249px; }
+  .ci-laranjas li { position: absolute; top: 270px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #26030a; font: 400 19.2px/27.84px "Space Grotesk", sans-serif; white-space: nowrap; }
+  .ci-laranjas li:nth-child(1) { left: 38px; width: 204px; padding: 8px 18px; }
+  .ci-laranjas li:nth-child(2) { left: 252px; width: 104px; padding: 8px 14px; }
+  .ci-laranjas li:nth-child(3) { left: 366px; width: 270.4px; padding: 8px 19px; }
+  .ci-laranjas li:nth-child(4) { left: 646.4px; width: 249px; padding: 8px 16px; }
 
   /* Contexto (98:2490): setas do Figma */
   .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
@@ -676,7 +676,7 @@ body.tcc-sistema .capitulo .cap-corpo > :first-child { margin-top: 10px; }
 }
 body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 @media (min-width: 1100px) {
-  .caixa-info .titulo-formal { top: 123px; }
+  .caixa-info .titulo-formal { top: 137px; }
 }
 @media (min-width: 1100px) {
   .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1240px !important; }
