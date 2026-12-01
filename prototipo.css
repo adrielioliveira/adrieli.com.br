@@ -231,12 +231,10 @@ img {
     filter 240ms ease;
 }
 
+/* Os nomes dos links ficam sempre visíveis: sem eles, o visitante vê caixas vazias e não sabe para onde ir */
 .research-link span {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 240ms ease,
-    transform 240ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .research-link:hover,
@@ -1142,8 +1140,9 @@ html.carregando .loader {
 
 .sim-painel {
   position: fixed;
+  top: calc(var(--topo-caixa, 64px) * var(--z, 1));
   right: 16px;
-  bottom: 16px;
+  bottom: auto;
   z-index: 60;
   width: min(330px, calc(100vw - 32px));
   padding: 1rem 1.1rem;
@@ -1157,6 +1156,9 @@ html.carregando .loader {
 .sim-painel[hidden] {
   display: none;
 }
+
+/* Tema escuro: painel em Ink, com texto claro (antes ficava creme com texto branco) */
+:root[data-tema="escuro"] .sim-painel { background: #26030A; color: #FFFFFF; }
 
 .sim-painel legend {
   font-weight: 700;
