@@ -6,7 +6,7 @@
 :root:not([data-tema="escuro"]) div.art-row > span.talk > b { color: #CBEE2F !important; } /* antes #870842 sobre #183900 */
 :root:not([data-tema="escuro"]) div.art-row > span.accessible > b { color: #CBEE2F !important; } /* antes #26030A sobre #183900 */
 :root:not([data-tema="escuro"]) div.art-row > span.bang > b { color: #CBEE2F !important; } /* antes #870842 sobre #183900 */
-:root:not([data-tema="escuro"]) div.art-row > span.color > b { color: #CBEE2F !important; } /* antes #183900 sobre #183900 */
+:root:not([data-tema="escuro"]) div.art-row > span.color > b { color: #183900 !important; } /* a forma da faixa é lima no claro: texto Forest (par CBEE2F|183900); lima sobre lima sumia */
 :root:not([data-tema="escuro"]) div.pder-texto > div.pder-texto-dentro > p { color: #4C0610 !important; } /* antes #CBEE2F sobre #FFFFFF */
 :root:not([data-tema="escuro"]) section.vr-caminho > div.vr-caminho-topo > h3 { color: #CBEE2F !important; } /* antes #26030A sobre #1A3A06 */
 
