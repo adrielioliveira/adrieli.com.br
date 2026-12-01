@@ -1695,7 +1695,7 @@ html.carregando .loader {
   background-position: center;
 }
 
-/* Box of Research Links (Figma 53:34): cartão da tese sem capa, com título e resumo alinhados à esquerda; 408 x 140 */
+/* Box of Research Links (Figma 53:34): cartão da tese sem capa; título e resumo conforme o Figma; 408 x 140 */
 .research-link--tcc {
   position: relative;
   display: block;
@@ -1706,13 +1706,13 @@ html.carregando .loader {
   font-weight: 400;
 }
 .research-link--tcc .research-link-titulo {
-  position: absolute; left: 12px; top: 12px; right: 12px;
-  font-family: "Urbanist:SemiBold", sans-serif; font-size: 10px; font-weight: 600; line-height: 1.2;
+  position: absolute; left: 12px; top: 9px; width: 358px;
+  font-family: "Urbanist:SemiBold", sans-serif; font-size: 12px; font-weight: 600; line-height: 14.4px;
   overflow-wrap: break-word; word-break: break-word;
 }
 .research-link--tcc .research-link-texto {
-  position: absolute; left: 12px; top: 50px; right: 12px;
-  font-family: "Inter", sans-serif; font-size: 8px; font-weight: 400; line-height: normal;
-  text-align: left; overflow-wrap: break-word; word-break: break-word;
+  position: absolute; left: 12px; top: 54px; width: 384px;
+  font-family: "Inter", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
+  text-align: justify; overflow-wrap: break-word; word-break: break-word;
 }
 :root[data-tema="escuro"] .research-link--tcc { color: #183900; background: var(--lime-claro); }
