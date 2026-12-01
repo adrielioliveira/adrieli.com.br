@@ -99,14 +99,14 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .rng figcaption { font: 400 16px/19px "Urbanist", sans-serif; color: var(--red-escuro); }
 
 /* Pontos (47 respondentes): 30 preenchidos, 17 vazados, em 10 colunas */
-.tcc-novo .grade-pontos-wrap { display: grid; grid-template-columns: 575px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 46px; }
+.tcc-novo .grade-pontos-wrap { display: grid; grid-template-columns: 575px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 46px; }
 .tcc-novo .pontos-lista { display: grid; grid-template-columns: repeat(10, 48.84px); gap: 9.5px 9.6px; list-style: none; margin: 0; padding: 0; }
 .tcc-novo .pt { width: 48.84px; height: 48.84px; border-radius: 50%; border: 1px solid var(--lime); background: transparent; }
 .tcc-novo .pt.on { background: var(--lime); }
 .tcc-novo .amostra-rotulo { font: 400 18px/22px "Urbanist", sans-serif; color: var(--red-escuro); margin: 0; }
-.tcc-novo .amostra-destaque { font: 700 80px/96px "Urbanist", sans-serif; color: var(--red-escuro); margin: -15px 0 0; }
+.tcc-novo .amostra-destaque { font: 700 80px/96px "Urbanist", sans-serif; color: var(--red-escuro); margin: 2px 0 0; }
 .tcc-novo .amostra-texto { gap: 0; }
-.tcc-novo .amostra-texto .amostra-destaque + p:not(.amostra-rotulo):not(.amostra-destaque) { margin-top: 3px; }
+.tcc-novo .amostra-texto .amostra-destaque + p:not(.amostra-rotulo):not(.amostra-destaque) { margin-top: 14px; }
 .tcc-novo .amostra-texto p:not(.amostra-rotulo):not(.amostra-destaque) { font: 400 18px/25px "Urbanist", sans-serif; color: var(--red-escuro); margin: 0; }
 
 /* Cartões do diagnóstico: Problem, Decision, Data Evidence, Result */
@@ -754,3 +754,13 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 /* Galeria de fotos: 5px de distância em todos os lados, fora das caixas (acima, abaixo e entre as caixas) */
 body.tcc-sistema .cap-corpo > .galeria-caixa { margin: 5px 0; }
 body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top: 5px; }
+
+/* Color First (ajustes de layout): textos da caixa preenchem a largura com margem de 18px; cartões do diagnóstico do tamanho do texto; citação da galeria ocupa a caixa; pessoas: dados ao lado do texto, sem vazios */
+.pagina-cor .capitulo.caixa .cap-corpo > p:not(.nota) { max-width: none; }
+.pagina-cor .pder { align-items: start; }
+.pagina-cor .galeria-caixa .g-citacao .citacao { max-width: none; }
+.tcc-novo.pagina-cor .capitulo--pessoas .pessoas-coluna { gap: 22px; }
+.tcc-novo.pagina-cor .capitulo--pessoas .pessoas-figura { align-self: start; }
+.tcc-novo.pagina-cor .capitulo--pessoas .pessoas-fatos { grid-column: 1; grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tcc-novo.pagina-cor .capitulo--pessoas .pessoas-fatos li { padding: 14px 16px; }
+.pagina-cor .pder:has(> :nth-child(2):last-child) .pder-item { min-height: 0; padding-bottom: 26px; }

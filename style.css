@@ -1604,7 +1604,7 @@ html.pausado *, html.pausado *::before, html.pausado *::after { animation-play-s
 .rng-barra { position: relative; display: flex; gap: 4px; height: 56px; }
 .rng-a, .rng-b { display: block; height: 100%; border-radius: 999px; }
 .rng-a { width: var(--v); background: linear-gradient(90deg, var(--g1), var(--g2)); }
-.rng-b { flex: 1; background: linear-gradient(90deg, var(--g3), var(--g4)); }
+.rng-b { flex: 1; background: var(--g3); }
 .rng-marca { position: absolute; top: -12px; bottom: -12px; left: calc(var(--v) + 2px); width: 1.5px; background: var(--tinta); transform: translateX(-50%); }
 .rng-marca::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--tinta); }
 .rng-num { font-size: clamp(3.2rem, 7vw, 5rem); line-height: .9; letter-spacing: -.05em; color: var(--tinta); margin: 1.8rem 0 .9rem; font-weight: 400; }
