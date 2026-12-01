@@ -261,47 +261,14 @@ img {
   object-fit: contain;
 }
 
-.brand--disney {
-  position: absolute;
-  left: 16px;
-  top: 11px;
-  width: 66px;
-  height: 28px;
-}
-
-.chevrolet-crop {
-  position: absolute;
-  left: 92px;
-  top: 15px;
-  display: block;
-  width: 150px;
-  height: 20px;
-  overflow: hidden;
-}
-
-.brand--chevrolet {
-  position: absolute;
-  top: -82px;
-  left: 0;
-  width: 150px;
-  height: 150px;
-}
-
-.brand--peanuts {
-  position: absolute;
-  left: 252px;
-  top: 14px;
-  width: 84px;
-  height: 22px;
-}
-
-.brand--renner {
-  position: absolute;
-  left: 349px;
-  top: 14px;
-  width: 121px;
-  height: 22px;
-}
+/* Marcas na posição do Figma (nó 53:14, 420 × 50): cada logo tem a sua caixa exata */
+.brand--disney { position: absolute; left: 8px; top: 12px; width: 65.953px; height: 28px; }
+.brand--chevrolet { position: absolute; left: 83.95px; top: 15px; width: 172px; height: 23.053px; }
+.brand--peanuts { position: absolute; left: 265.95px; top: 15px; width: 83.935px; height: 22.267px; }
+.brand--renner { position: absolute; left: 359.89px; top: 15px; width: 121px; height: 22.285px; }
+.brand--camicado { position: absolute; left: 490.89px; top: 14px; width: 110px; height: 23.725px; }
+.brand--engie { position: absolute; left: 610.89px; top: 9px; width: 78.124px; height: 28.208px; }
+.brand--phyto { position: absolute; left: 699.01px; top: 14px; width: 149.209px; height: 24.723px; }
 
 .work-panel {
   min-width: 0;
@@ -710,9 +677,6 @@ img {
     padding-inline: 10px;
   }
 
-  .chevrolet-crop {
-    width: 120px;
-  }
 
   .work-grid {
     grid-template-columns: minmax(100px, 0.7fr) minmax(170px, 1.7fr) minmax(100px, 0.7fr);
@@ -1451,20 +1415,21 @@ html.carregando .loader {
   left: 0;
   top: 0;
   display: flex;
-  width: 960px;
+  width: 1696px;
   height: 50px;
-  animation: marcas-desliza 18s linear infinite;
+  animation: marcas-desliza 32s linear infinite;
 }
 
+/* Um ciclo = 848 px: da primeira marca (Disney, 8 px da borda) até depois da última (Phyto Parfums) */
 .marcas-grupo {
   position: relative;
   flex: none;
-  width: 480px;
+  width: 848px;
   height: 50px;
 }
 
 @keyframes marcas-desliza {
-  from { transform: translateX(-480px); }
+  from { transform: translateX(-848px); }
   to { transform: translateX(0); }
 }
 
