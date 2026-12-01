@@ -22,7 +22,7 @@ Inferred from `ROTEIRO.md`, not yet confirmed by the user: the site applies the 
 
 ## Operating Context
 
-- Pages: `index.html` (home), `tcc.html` (central case study, "Color first."), `sensa.html`, `research.html`, `paim.html`, `campaigns.html`, `ebook.html`, `colophon.html`.
+- Pages: `index.html` (home), `tcc.html` (central case study, "Color first."), `sensa.html`, `research.html`, `colophon.html`.
 - Hosting: GitHub Pages, domain `adrieli.com.br` (`CNAME`).
 - Application deadlines (from `ROTEIRO.md`): NYU Tandon M.S. IDM, priority deadline 01/12/2026, final 15/02/2027. Cornell 03/01/2027 (up to 20 pages). Notre Dame 01/02/2027 (20 images on SlideRoom). Harvard and Miami deadlines are marked "[verify]" in the roteiro and are unknown.
 - Portfolio formats the work must fit: a 20-page PDF-style sequence (Cornell) and a 20-image set (Notre Dame).
