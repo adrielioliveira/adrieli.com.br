@@ -2139,3 +2139,9 @@ body.pagina-paineis #work { display: none; }
 :root[data-tema="escuro"] .pagina-sensa .lay-painel--base { background: var(--papel); color: #FFFFFF; }
 :root[data-tema="escuro"] .pagina-sensa .lay-painel--base p, :root[data-tema="escuro"] .pagina-sensa .lay-painel--base h3 { color: #FFFFFF; }
 @media (max-width: 760px) { .pagina-sensa .lay-grid { grid-template-columns: 1fr; } .pagina-sensa .lay-painel--faixa, .pagina-sensa .lay-painel--fim { grid-column: 1; grid-template-columns: 1fr; gap: 10px; } }
+
+/* Sensa! (typeset): mesmo espaçamento vertical entre blocos (28px), parágrafos seguidos (12px) e primeiro bloco (12px) */
+.pagina-sensa .capitulo .cap-corpo > :first-child { margin-top: 12px !important; }
+.pagina-sensa .capitulo .cap-corpo > * + * { margin-top: 28px !important; }
+.pagina-sensa .capitulo .cap-corpo > p + p { margin-top: 12px !important; }
+.pagina-sensa .capitulo .cap-corpo > .nome-destaque { margin-bottom: 0 !important; }
