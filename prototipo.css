@@ -1739,3 +1739,28 @@ html.carregando .loader {
 @media (min-width: 1101px) {
   .bio-card > p { line-height: 20px !important; }
 }
+
+/* Caixa de pesquisa: seta no bloco verde do canto (cor lima) e animação de hover/foco como antes */
+.research-links .research-link--card::after {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24' fill='none' stroke='%23183900' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17 L18 7 M10 7 H18 V15'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 26px 24px;
+  transition: transform 240ms ease;
+}
+.research-links .research-link--card {
+  transition: border-radius 240ms ease, filter 240ms ease, transform 240ms ease;
+  cursor: pointer;
+}
+.research-links .research-link--card:hover,
+.research-links .research-link--card:focus-visible { border-radius: 36px 15px 15px; filter: saturate(1.15); transform: translateY(-1px); }
+.research-links .research-link--card:hover::after,
+.research-links .research-link--card:focus-visible::after { transform: translate(2px, -2px); }
+.research-links .research-link--card:active { transform: translateY(1px); }
+.research-links .research-link--card:focus-visible { outline: 3px solid #FF6533; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .research-links .research-link--card, .research-links .research-link--card::after { transition: none; }
+  .research-links .research-link--card:hover, .research-links .research-link--card:focus-visible, .research-links .research-link--card:active { transform: none; }
+  .research-links .research-link--card:hover::after, .research-links .research-link--card:focus-visible::after { transform: none; }
+}
