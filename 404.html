@@ -85,6 +85,9 @@
       var info = document.getElementById("dino-info");
       var INK = "#26030a", WINE = "#870842", GROUND = 185, W = 700, H = 200;
       var dino, obstacles, frame, score, speed, over, raf = 0;
+      var trees = [];
+      for (var t = 1; t <= 8; t++) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); }
+      ctx.imageSmoothingEnabled = false;
 
       function reset() {
         dino = { x: 50, y: 150, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -12, grounded: true };
@@ -116,8 +119,10 @@
           dino.vy += dino.gravity; dino.y += dino.vy;
           if (dino.y >= 150) { dino.y = 150; dino.vy = 0; dino.grounded = true; }
           if (frame % 95 === 0) {
-            var h = 25 + Math.floor(Math.random() * 25);
-            obstacles.push({ x: W, y: GROUND - h, w: 18, h: h });
+            var img = trees[Math.floor(Math.random() * trees.length)];
+            var h = 50 + Math.floor(Math.random() * 30);
+            var w = Math.round(h * (img.naturalWidth / img.naturalHeight)) || h;
+            obstacles.push({ x: W, y: GROUND - h, w: w, h: h, img: img });
           }
         }
 
@@ -127,9 +132,11 @@
         for (var i = obstacles.length - 1; i >= 0; i--) {
           var o = obstacles[i];
           if (!over) o.x -= speed;
-          ctx.fillStyle = WINE;
-          ctx.fillRect(o.x, o.y, o.w, o.h);
-          if (!over && dino.x < o.x + o.w && dino.x + dino.w > o.x && dino.y < o.y + o.h && dino.y + dino.h > o.y) {
+          if (o.img && o.img.complete) ctx.drawImage(o.img, o.x, o.y, o.w, o.h);
+          else { ctx.fillStyle = WINE; ctx.fillRect(o.x, o.y, o.w, o.h); }
+          // colisão com área um pouco menor que a imagem (folhas nas bordas não contam)
+          var hx = o.x + o.w * 0.2, hw = o.w * 0.6, hy = o.y + o.h * 0.1, hh = o.h * 0.85;
+          if (!over && dino.x < hx + hw && dino.x + dino.w > hx && dino.y < hy + hh && dino.y + dino.h > hy) {
             over = true;
             info.textContent = "Game over. Tap or press Space to play again";
           }
