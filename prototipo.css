@@ -231,12 +231,10 @@ img {
     filter 240ms ease;
 }
 
+/* Os nomes dos links ficam sempre visíveis: sem eles, o visitante vê caixas vazias e não sabe para onde ir */
 .research-link span {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 240ms ease,
-    transform 240ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .research-link:hover,
