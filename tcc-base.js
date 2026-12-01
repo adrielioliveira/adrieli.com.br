@@ -1,5 +1,5 @@
 /* Base compartilhada das páginas com a lateral e o cabeçalho do TCC.
-   Faz o mesmo que o script embutido em tcc.html: zoom do canvas, deslize dos projetos
+   Faz o mesmo que o script embutido em color-first.html: zoom do canvas, deslize dos projetos
    na lateral, botão Color Perception do cabeçalho e alternância de tema. */
 (function () {
   var pct = document.getElementById('tcc-percepcao');

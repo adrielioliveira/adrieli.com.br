@@ -14,7 +14,7 @@ function selectProject(projectId) {
   projectCards.forEach((card) => {
     const selected = card.dataset.project === projectId;
     card.classList.toggle("is-selected", selected);
-    card.setAttribute("aria-pressed", String(selected));
+    if (card.tagName === "BUTTON") card.setAttribute("aria-pressed", String(selected));
   });
 }
 

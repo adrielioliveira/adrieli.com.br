@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How this site was built • adrieli • portfolio</title>
-  <meta name="description" content="The palette, type and accessibility checks behind this portfolio.">
+  <title>About me • adrieli • portfolio</title>
+  <meta name="description" content="About me: [to be completed].">
   <!-- RASCUNHO: apague a linha "robots" abaixo quando o site estiver pronto para os programas -->
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://adrieli.com.br/colophon.html">
+  <link rel="canonical" href="https://adrieli.com.br/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Adrieli Both de Oliveira">
-  <meta property="og:title" content="How this site was built • adrieli • portfolio">
-  <meta property="og:description" content="The palette, type and accessibility checks behind this portfolio.">
-  <meta property="og:url" content="https://adrieli.com.br/colophon.html">
+  <meta property="og:title" content="About me • adrieli • portfolio">
+  <meta property="og:description" content="About me: [to be completed].">
+  <meta property="og:url" content="https://adrieli.com.br/about.html">
   <meta property="og:image" content="https://adrieli.com.br/og-image.png">
   <meta property="og:image:alt" content="color for every way of seeing. Portfolio of Adrieli Both de Oliveira.">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,13 +26,6 @@
   <link rel="stylesheet" href="caso.css">
   <link rel="stylesheet" href="cores.css">
   <link rel="stylesheet" href="dica.css">
-  <style>
-    .paleta-site{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px;padding:0;list-style:none}
-    .paleta-site li{background:var(--fundo);color:var(--texto);border-radius:18px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-    .paleta-site b{font-family:"Space Mono",monospace;font-size:44px;line-height:1}
-    .paleta-site span{font-size:18px;line-height:1.35}
-    .paleta-site small{font-size:16px;font-weight:600}
-  </style>
   <script src="iris.js"></script>
   <script src="dica-percepcao.js" defer></script>
 </head>
@@ -53,7 +46,7 @@
   <div class="tcc-shell">
     <main id="conteudo" class="tcc-galeria">
       <nav class="tcc-barra" aria-label="Página">
-        <a class="tcc-barra-info" href="info.html">Info</a>
+        <a class="tcc-barra-info" href="about.html">Info</a>
         <a class="tcc-barra-contato" href="index.html#contact">Contact</a>
         <button type="button" class="tcc-barra-percepcao" id="tcc-percepcao" aria-controls="sim-painel" aria-expanded="false"><img src="assets/prototipo/olho-aba.svg" alt="">Color Perception</button>
         <button type="button" class="tcc-barra-tema" aria-label="Dark / light" aria-pressed="false"><img src="assets/prototipo/lua.svg" alt="" class="tcc-tema-lua" data-escuro="assets/prototipo/sol-clara.svg"><span class="tcc-tema-bola"><img src="assets/prototipo/sol.svg" alt="" data-escuro="assets/prototipo/lua-escura.svg"></span></button>
@@ -75,9 +68,9 @@
 </defs>
 </svg>
         <ul class="tcc-lista">
-          <li class="tcc-item" style="top:185px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="research.html" style="color:inherit">Master’s Research Proposal</a></span></span></li>
-          <li class="tcc-item" style="top:361px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="tcc.html" style="color:inherit">Undergrad Thesis: Color First</a></span></span></li>
-          <li class="tcc-item" style="top:537px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="territories.html" style="color:inherit">Territories Connected by Sisterhood</a></span></span></li>
+          <li class="tcc-item" style="top:185px"><span class="tcc-pilula"></span><span class="tcc-ano">2026</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="about.html" style="color:inherit">Master’s Research Proposal</a></span></span></li>
+          <li class="tcc-item" style="top:361px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="color-first.html" style="color:inherit">Undergrad Thesis: Color First</a></span></span></li>
+          <li class="tcc-item" style="top:537px"><span class="tcc-pilula"></span><span class="tcc-ano">2024</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="territories-connected-by-sisterhood.html" style="color:inherit">Territories Connected by Sisterhood</a></span></span></li>
           <li class="tcc-item" style="top:713px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="sensa.html" style="color:inherit">Sensa!</a></span></span></li>
           <li class="tcc-item" style="top:889px"><span class="tcc-pilula"></span><span class="tcc-ano">2022</span><span class="tcc-linha"></span><span class="tcc-titulo"><span class="tcc-texto"><a href="rudauana.html" style="color:inherit">Rudauana</a></span></span></li>
         </ul>
@@ -88,75 +81,33 @@
   
     <section class="caixa-caso" id="inicio" aria-labelledby="titulo-caso">
       <div class="cx-cabeca">
-        <h1 id="titulo-caso">How this site was <em>built</em>.</h1>
-        <div class="cx-pilulas"><p class="cx-pilula">Colophon</p><p class="cx-pilula">WCAG 2.2 AA checked</p></div>
+        <h1 id="titulo-caso">About <em>me</em>.</h1>
+        <div class="cx-pilulas"><p class="cx-pilula"><span class="preencher">[fill in: current role]</span></p><p class="cx-pilula"><span class="preencher">[fill in: course and institution]</span></p></div>
       </div>
-      <p class="case-lead">I built this portfolio with the method it describes: a small palette, two themes, and a contrast rule for every text pair.</p>
-      <ul class="cx-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>Space Mono</li><li>Urbanist</li></ul>
+      <p class="case-lead"><span class="preencher">[fill in: one or two sentences about who you are]</span></p>
     </section>
+    <div class="container creditos-faixa"><dl class="creditos" aria-label="Project details"><div><dt>Contact</dt><dd><span class="preencher">[fill in: email and social links]</span></dd></div></dl></div>
+
     <section class="capitulo" id="secao-1">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-limao">01</span>
-          <h2>Colour rule</h2>
-          <p>Seven colours and six text pairs, used across the whole site.</p>
+          <h2>About</h2>
+          <p>Who I am and what I study.</p>
         </header>
         <div class="cap-corpo">
-          <ul class="paleta-site">
-            <li style="--fundo:#CBEE2F;--texto:#1C3F01"><b>Aa</b><span>Text #1C3F01 on Lime #CBEE2F</span><small>8.98:1 AAA</small></li>
-            <li style="--fundo:#1C3F01;--texto:#CBEE2F"><b>Aa</b><span>Text #CBEE2F on Dark green #1C3F01</span><small>8.98:1 AAA</small></li>
-            <li style="--fundo:#4C0610;--texto:#FED12E"><b>Aa</b><span>Text #FED12E on Wine #4C0610</span><small>10.72:1 AAA</small></li>
-            <li style="--fundo:#FFD283;--texto:#4C0610"><b>Aa</b><span>Text #4C0610 on Honey #FFD283</span><small>11.04:1 AAA</small></li>
-            <li style="--fundo:#870842;--texto:#FEB3D2"><b>Aa</b><span>Text #FEB3D2 on Magenta #870842</span><small>5.87:1 AA</small></li>
-            <li style="--fundo:#FEB3D2;--texto:#870842"><b>Aa</b><span>Text #870842 on Blossom #FEB3D2</span><small>5.87:1 AA</small></li>
-          </ul>
-          <p class="nota"><span>Light theme: text is Wine #4C0610 on white, 15.66:1 AAA. Dark theme: text is white on dark backgrounds, 11.93:1 AAA on Dark green #1C3F01. Never dark text on dark, or light text on light.</span></p>
+          <p><span class="preencher">[fill in: your text]</span></p>
         </div>
       </div>
     </section>
-    <section class="capitulo" id="secao-2">
-      <div class="container cap-grid">
-        <header class="cap-cabeca">
-          <span class="cap-num bg-laranja">02</span>
-          <h2>Typography</h2>
-          <p>One family for titles, one for text, and one for the sidebar and case data.</p>
-        </header>
-        <div class="cap-corpo">
-          <ul class="checagens">
-            <li>Titles and section headings: Space Mono Bold.</li>
-            <li>Text and interface: Urbanist.</li>
-            <li>Sidebar titles and case data: Space Grotesk.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section class="capitulo" id="secao-3">
-      <div class="container cap-grid">
-        <header class="cap-cabeca">
-          <span class="cap-num bg-azul">03</span>
-          <h2>Accessibility checks</h2>
-          <p>What the site does for keyboard use, motion and colour vision.</p>
-        </header>
-        <div class="cap-corpo">
-          <ul class="checagens">
-            <li>Every colour pair in the rule passes WCAG 2.2 AA (4.5:1). The lowest is 5.87:1.</li>
-            <li>Colour never carries meaning alone: Problem, Decision, Evidence and Result also have a shape and a word.</li>
-            <li>The Color Perception button shows the page through several types of colour vision deficiency, including protanopia, deuteranopia, tritanopia and monochromacy.</li>
-            <li>A skip link and a visible focus ring support keyboard navigation.</li>
-            <li>Animations and transitions switch off when the system asks for reduced motion.</li>
-            <li>The loading screen leaves within 3.5 seconds, a click or any key skips it, and it shows once per browser tab session.</li>
-            <li>The dark and light control is a toggle button with a pressed state, so screen readers announce the current theme.</li>
-          </ul>
-          <p class="nota"><span>Tools and credits: designed in Figma and built with HTML, CSS, JavaScript and SVG. Fonts: Space Mono by Colophon Foundry, Urbanist by Corey Hu, Space Grotesk by Florian Karsten, all under the SIL Open Font License.</span></p>
-        </div>
-      </div>
-    </section>
-    <a class="proximo" href="index.html#work"><div><span>back to</span><br><strong>selected <em>work</em></strong></div><i aria-hidden="true">→</i></a>
-  
+
+    <a class="proximo" href="index.html"><div><span>back to</span><br><strong>Home</strong></div><i aria-hidden="true">→</i></a>
+
   </main>
   </div>
 
   <script src="script.js"></script>
   <script src="tcc-base.js"></script>
+  <script src="casos.js"></script>
 </body>
 </html>
