@@ -15,10 +15,24 @@
   <link rel="stylesheet" href="/caso.css">
   <style>
     .erro { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.6rem; text-align: center; padding: 120px 16px 80px; }
-    .erro .titulo-formas { font-size: clamp(3.4rem, 14vw, 8rem); gap: .2em; }
+    .erro .titulo-formas { font-size: clamp(4.2rem, 17vw, 10rem); gap: .2em; }
     .erro .titulo-formas .fx { padding: .1em .45em .16em; }
     .erro .fx-flor { width: 1.1em; height: 1.1em; }
-    .erro p { max-width: 36ch; color: var(--cinza); font-size: 1.15rem; }
+    .erro p { max-width: 36ch; color: var(--cinza); font-size: 1.3rem; }
+    .erro .dino-jogo { display: grid; justify-items: center; gap: 12px; width: min(960px, 100%); }
+    .erro .dino-canvas { width: 100%; height: auto; aspect-ratio: 700 / 200; background: #fff; border-radius: 20px; display: block; touch-action: manipulation; cursor: pointer; }
+    .erro .dino-info { font: 400 14px/20px "Space Mono", monospace; color: #26030a; }
+    /* Desktop: canvas de 1920px com zoom, como as outras páginas; a barra fica no topo e o conteúdo, centralizado na área restante */
+    .erro > .tcc-barra { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); margin: 0; width: calc(100% - 32px); }
+    @media (min-width: 1100px) {
+      .erro { width: 1920px; max-width: none; padding-top: 96px; }
+      .erro > .tcc-barra { width: 1920px; }
+      /* Itens da barra centralizados na área de 1250px das outras páginas (não nas bordas do canvas) */
+      .erro > .tcc-barra > .tcc-barra-info { left: calc(50% - 617px); }
+      .erro > .tcc-barra > .tcc-barra-contato { left: calc(50% - 543px); }
+      .erro > .tcc-barra > .tcc-barra-percepcao { left: calc(50% + 374px); }
+      .erro > .tcc-barra > .tcc-barra-tema { left: calc(50% + 563px); }
+    }
   </style>
   <link rel="stylesheet" href="cores.css">
 </head>
@@ -51,6 +65,10 @@
       <span class="fx-flor" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="c-branco"><circle cx="80" cy="50" r="17"/><circle cx="71.2" cy="71.2" r="17"/><circle cx="50" cy="80" r="17"/><circle cx="28.8" cy="71.2" r="17"/><circle cx="20" cy="50" r="17"/><circle cx="28.8" cy="28.8" r="17"/><circle cx="50" cy="20" r="17"/><circle cx="71.2" cy="28.8" r="17"/><circle cx="50" cy="50" r="32"/></g></svg><b>0</b></span>
       <span class="fx ticket bg-limao" aria-hidden="true">4</span>
     </h1>
+    <div class="dino-jogo">
+      <canvas id="dino" class="dino-canvas" width="1400" height="400" role="img" aria-label="Dino runner game"></canvas>
+      <p class="dino-info" id="dino-info">Space / Up arrow / Tap to jump</p>
+    </div>
     <p>This page does not exist. The link may have a typo, or the page moved.</p>
     <a class="btn btn-limao" href="/">back to the portfolio ↗</a>
     </main>
@@ -58,5 +76,78 @@
 
   <script src="/script.js"></script>
   <script src="/tcc-base.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById("dino");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      ctx.setTransform(2, 0, 0, 2, 0, 0); // lógica em 700 x 200, bitmap em 2x para nitidez
+      var info = document.getElementById("dino-info");
+      var INK = "#26030a", WINE = "#870842", GROUND = 185, W = 700, H = 200;
+      var dino, obstacles, frame, score, speed, over, raf = 0;
+
+      function reset() {
+        dino = { x: 50, y: 150, w: 30, h: 35, vy: 0, gravity: 0.7, jump: -12, grounded: true };
+        obstacles = []; frame = 0; score = 0; speed = 5; over = false;
+        info.textContent = "Space / Up arrow / Tap to jump";
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(loop);
+      }
+
+      function jump() {
+        if (over) { reset(); return; }
+        if (dino.grounded) { dino.vy = dino.jump; dino.grounded = false; }
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); jump(); }
+      });
+      canvas.addEventListener("pointerdown", jump);
+
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = INK; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, GROUND + 1); ctx.lineTo(W, GROUND + 1); ctx.stroke();
+
+        if (!over) {
+          frame++;
+          if (frame % 6 === 0) score++;
+          if (frame % 300 === 0) speed += 0.4;
+          dino.vy += dino.gravity; dino.y += dino.vy;
+          if (dino.y >= 150) { dino.y = 150; dino.vy = 0; dino.grounded = true; }
+          if (frame % 95 === 0) {
+            var h = 25 + Math.floor(Math.random() * 25);
+            obstacles.push({ x: W, y: GROUND - h, w: 18, h: h });
+          }
+        }
+
+        ctx.fillStyle = "#183900";
+        ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
+
+        for (var i = obstacles.length - 1; i >= 0; i--) {
+          var o = obstacles[i];
+          if (!over) o.x -= speed;
+          ctx.fillStyle = WINE;
+          ctx.fillRect(o.x, o.y, o.w, o.h);
+          if (!over && dino.x < o.x + o.w && dino.x + dino.w > o.x && dino.y < o.y + o.h && dino.y + dino.h > o.y) {
+            over = true;
+            info.textContent = "Game over. Tap or press Space to play again";
+          }
+          if (o.x + o.w < 0) obstacles.splice(i, 1);
+        }
+
+        ctx.fillStyle = INK; ctx.font = "16px 'Space Mono', monospace";
+        ctx.fillText("SCORE " + String(score).padStart(5, "0"), W - 150, 28);
+        if (over) {
+          ctx.font = "bold 20px 'Space Mono', monospace";
+          ctx.fillText("GAME OVER", W / 2 - 80, 95);
+          return;
+        }
+        raf = requestAnimationFrame(loop);
+      }
+
+      reset();
+    })();
+  </script>
 </body>
 </html>
