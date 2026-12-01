@@ -1712,7 +1712,13 @@ html.carregando .loader {
 }
 .research-link--card .research-link-texto {
   position: absolute; left: 12px; top: 54px; width: 384px;
-  font-family: "Inter", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
+  font-family: "Urbanist", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
   text-align: justify; overflow-wrap: break-word; word-break: break-word;
 }
 :root[data-tema="escuro"] .research-link--card { color: #183900; background: var(--lime-claro); }
+
+/* Cartões de pesquisa da home: texto em 11px, cartão cresce com o texto (mínimo 140px), 18px de margem interna */
+.research-links .research-link--card { display: flex; flex-direction: column; gap: 10px; height: auto; min-height: 140px; padding: 18px; }
+.research-links .research-link--card .research-link-titulo, .research-links .research-link--card .research-link-texto { position: static; width: auto; left: auto; top: auto; right: auto; }
+.research-links .research-link--card .research-link-titulo { font-size: 12px; line-height: 16px; }
+.research-links .research-link--card .research-link-texto { font-size: 11px; line-height: 15px; font-family: "Urbanist", sans-serif; text-align: left; }

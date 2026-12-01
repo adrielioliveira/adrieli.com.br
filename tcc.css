@@ -1,10 +1,4 @@
 /* Layout da página TCC (Figma 71:101): barra lateral fixa + galeria que rola */
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("fonts/SpaceGrotesk-VF.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
 
 html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do style.css em ≥1000px */
 .tcc-novo .topo, .tcc-novo .sim-botao { display: none; }
@@ -25,12 +19,12 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-pilula { position: absolute; inset: 0; background: var(--peri); border-radius: 100px 0 0 100px; }
 .tcc-item[aria-current="page"] .tcc-pilula { background: var(--orange); }
 .tcc-item:nth-child(2) .tcc-titulo { left: 134px; }
-.tcc-ano { position: absolute; left: 38px; top: 74px; font: 400 22px/28px "Space Grotesk", sans-serif; color: #000; }
+.tcc-ano { position: absolute; left: 38px; top: 74px; font: 400 22px/28px "Space Mono", sans-serif; color: #000; }
 .tcc-linha { position: absolute; left: 113px; top: 58px; height: 60px; border-left: 1px solid #000; }
 .tcc-item { overflow: hidden; border-radius: 100px 0 0 100px; }
 .tcc-titulo {
   position: absolute; left: 133px; right: 16px; top: 67px; height: 43px; overflow: hidden;
-  font: 400 30px/38px "Space Grotesk", sans-serif; color: #000;
+  font: 400 30px/38px "Space Mono", sans-serif; color: #000;
 }
 .tcc-texto { display: block; white-space: nowrap; transform: translateX(0); transition: transform var(--dur, 2s) ease-in-out; }
 .tcc-item:hover .tcc-texto { transform: translateX(var(--corte, 0px)); }
@@ -67,7 +61,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .caixa-info .case-meta > div { overflow: hidden; height: 55px; padding: 0 21px; justify-content: flex-start; }
 .caixa-info .case-meta > div:nth-child(n+2) { justify-content: flex-start; text-align: left; }
 .caixa-info .case-meta dd {
-  margin: 0; font: 400 20px/1.2 "Space Grotesk", sans-serif; color: var(--case-text);
+  margin: 0; font: 400 20px/1.2 "Space Mono", sans-serif; color: var(--case-text);
   white-space: nowrap; display: inline-block; transform: translateX(0);
   transition: transform var(--dur, 2s) ease-in-out;
 }
@@ -211,9 +205,9 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-item { position: relative; left: 0; top: auto !important; flex: 0 0 auto; width: auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 16px; border-radius: 100px; overflow: visible; background: var(--peri); scroll-snap-align: start; }
   .tcc-item:nth-child(2) .tcc-titulo { left: auto; }
   .tcc-pilula { display: none; }
-  .tcc-ano { position: static; font: 400 18px/24px "Space Grotesk", sans-serif; color: #000; }
+  .tcc-ano { position: static; font: 400 18px/24px "Space Mono", sans-serif; color: #000; }
   .tcc-linha { position: static; height: 26px; border-left: 1px solid #000; }
-  .tcc-titulo { position: static; height: auto; overflow: visible; font: 400 20px/24px "Space Grotesk", sans-serif; color: #000; white-space: nowrap; }
+  .tcc-titulo { position: static; height: auto; overflow: visible; font: 400 20px/24px "Space Mono", sans-serif; color: #000; white-space: nowrap; }
   .tcc-texto { white-space: nowrap; transform: none; }
   .tcc-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
   .tcc-titulo a:focus { outline: none; }
@@ -316,11 +310,11 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   /* Caixa de informação (181:189): 1250 x 350 */
   .caixa-info h1 { position: absolute; left: 38px; top: 35px; margin: 0; font: 700 70px/77px "Space Mono", monospace; color: var(--red-escuro); white-space: nowrap; }
   .caixa-info .titulo-formal { position: absolute; left: 38px; top: 137px; width: 1051px; margin: 0; font: 400 30px/36px "Space Mono", monospace; color: var(--red-escuro); }
-  .ci-pilula { position: absolute; margin: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; background: var(--lime-claro); color: var(--case-text); font-family: "Space Grotesk", sans-serif; }
-  .ci-1 { left: 961px; top: 16px; width: 276px; height: 49px; border-radius: 175.95px; padding: 10px 20px; font: 700 20px/29px "Space Grotesk", sans-serif; background: var(--lime-claro); color: var(--red-escuro); }
-  .ci-2 { left: 1034px; top: 74px; width: 203px; height: 40px; border-radius: 138.85px 138.3px 138.3px 138.3px; padding: 10px 20px; font: 400 14px/20.3px "Space Grotesk", sans-serif; background: #1a3a06; color: var(--lime-claro); }
+  .ci-pilula { position: absolute; margin: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; background: var(--lime-claro); color: var(--case-text); font-family: "Space Mono", sans-serif; }
+  .ci-1 { left: 961px; top: 16px; width: 276px; height: 49px; border-radius: 175.95px; padding: 10px 20px; font: 700 20px/29px "Space Mono", sans-serif; background: var(--lime-claro); color: var(--red-escuro); }
+  .ci-2 { left: 1034px; top: 74px; width: 203px; height: 40px; border-radius: 138.85px 138.3px 138.3px 138.3px; padding: 10px 20px; font: 400 14px/20.3px "Space Mono", sans-serif; background: #1a3a06; color: var(--lime-claro); }
   .ci-laranjas { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-  .ci-laranjas li { position: absolute; top: 270px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Grotesk", sans-serif; white-space: nowrap; }
+  .ci-laranjas li { position: absolute; top: 270px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
   .ci-laranjas li:nth-child(1) { left: 38px; width: 204px; padding: 8px 18px; }
   .ci-laranjas li:nth-child(2) { left: 252px; width: 104px; padding: 8px 14px; }
   .ci-laranjas li:nth-child(3) { left: 366px; width: 270.4px; padding: 8px 19px; }
@@ -675,7 +669,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .foto-caixa {
   --linha: 180px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: stretch;
-  gap: 5px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 5px;
+  gap: 8px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 5px;
 }
 .foto-caixa > .foto-celula { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: 20px; background: var(--peri); }
 .foto-caixa > .foto-celula img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -737,7 +731,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(2) { background: var(--amber-claro); }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(3) { background: var(--pink-claro); }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(4) { background: var(--lime-claro); }
-.tcc-novo .capitulo--pessoas .fato-rotulo { font: 700 12px/16px "Space Grotesk", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.tcc-novo .capitulo--pessoas .fato-rotulo { font: 700 12px/16px "Space Mono", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 .tcc-novo .capitulo--pessoas .fato-valor { font: 600 18px/25px "Urbanist", sans-serif; }
 @media (max-width: 1099px) {
   .tcc-novo .capitulo--pessoas .cap-grid { grid-template-columns: minmax(0, 1fr); }
@@ -795,3 +789,9 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .pagina-cor #videos .foto-caixa { grid-auto-rows: 150px; }
 .pagina-cor #videos .foto-caixa > .foto-celula { aspect-ratio: auto; }
 :root[data-tema="escuro"] .pagina-cor .ev-card--evidencia { color: #FFFFFF; }
+
+/* Cartões em Mulberry (Masters): texto e ícones em rosa-claro, par permitido com #870842 */
+.variavel.bg-roxo { color: #FEB3D2; }
+.variavel.bg-roxo svg * { stroke: #FEB3D2; }
+/* Nota de rodapé da seção de diagnóstico: 12px (piso de 11px) e largura para a quebra de linha */
+.pagina-cor .caixa-diagnostico .cap-corpo > p.nota-pequena { font: 400 12px/16px "Urbanist", sans-serif; width: 260px; }
