@@ -38,3 +38,6 @@
 :root[data-tema="escuro"] .grade-pontos .pt, :root[data-tema="escuro"] .tcc-novo .pt { border-color: #D1D7F2; } /* antes Forest sobre Mulberry */
 :root[data-tema="escuro"] .nota::before { background: #FFD283; color: #4C0610; } /* antes Mulberry sobre Ink */
 :root[data-tema="escuro"] .tcc-novo .btn-escuro { background: #FFD283 !important; color: #4C0610 !important; } /* antes branco sobre Ink */
+
+/* Revisão de superfícies: no tema claro, a galeria das páginas de case é laranja (como no TCC), para que as caixas brancas não fiquem claras sobre claro. */
+:root:not([data-tema="escuro"]) .tcc-galeria { background: #ff6533; } /* antes #F1F1F1 sob caixas brancas */
