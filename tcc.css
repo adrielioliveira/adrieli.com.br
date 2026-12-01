@@ -789,7 +789,6 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .pagina-cor .ev-valor { display: block; font: 700 clamp(30px, 3.6vw, 52px)/1 "Space Mono", monospace; letter-spacing: -.06em; white-space: nowrap; }
 .pagina-cor .ev-metrica small { display: block; font: 400 15px/21px "Urbanist", sans-serif; margin-top: 6px; }
 .pagina-cor .ev-card--resultado p { font: 400 18px/25px "Urbanist", sans-serif; margin: 0; border-left: 1px solid #CBEE2F65; padding-left: 26px; }
-.pagina-cor .ev-seta { font-family: Arial, sans-serif; }
 @media (max-width: 740px) { .pagina-cor .ev-card--evidencia, .pagina-cor .ev-card--resultado { grid-template-columns: 1fr; } .pagina-cor .ev-card--resultado p { border-left: 0; padding-left: 0; } }
 
 /* Galeria de vídeos e imagens: células menores, todas dentro da caixa */
