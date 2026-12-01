@@ -53,7 +53,7 @@ The portfolio belongs to a junior art director whose work is about accessibility
 Two layouts are documented here:
 
 - **Home** (`index.html`, `prototipo.css`, `home.js`). A card grid of research projects, a bio, a brand strip, a contact panel and a colour-perception invitation.
-- **TCC, "Color first."** (`tcc.html`, `style.css`, `tcc.css`, `script.js`). A fixed sidebar of chapter links beside a scrolling gallery: an info box, then numbered white section cards from 01 to 09.
+- **TCC, "Color first."** (`color-first.html`, `style.css`, `tcc.css`, `script.js`). A fixed sidebar of chapter links beside a scrolling gallery: an info box, then numbered white section cards from 01 to 09.
 
 Both layouts share one palette, defined once in `tokens.css`. Every page loads `tokens.css` first. `prototipo.css` (home) and `tcc.css` (TCC) reference its variables; `style.css` keeps its own semantic variables for the TCC and themes.
 
