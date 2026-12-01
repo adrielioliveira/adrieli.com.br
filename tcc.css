@@ -19,7 +19,7 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   display: grid; place-items: center; border-radius: 10000px; background: #ff6533;
   color: #10121b; font: 400 24.6px/30px "Urbanist", sans-serif; text-decoration: none;
 }
-.tcc-olho { position: absolute; left: 25px; top: 16px; width: 56px; height: 81.2px; }
+.tcc-olho { position: absolute; left: calc(640px - 624px / var(--ms, 1)); top: 16px; width: 56px; height: 81.2px; }
 .tcc-lista { list-style: none; margin: 0; padding: 0; }
 .tcc-item { position: absolute; left: 53px; width: 587px; height: 176px; }
 .tcc-pilula { position: absolute; inset: 0; background: #9ba8ef; border-radius: 100px 0 0 100px; }
@@ -148,7 +148,8 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
     overflow: hidden;
     z-index: 2;
   }
-  .tcc-lateral { background: transparent; }
+  .tcc-modulo { transform: scale(var(--ms, 1)); transform-origin: top right; }
+  .tcc-lateral { background: var(--lat-bg, transparent); }
   :root[data-tema="escuro"] .tcc-lateral { background: #5e012e; }
   .tcc-galeria {
     width: 1280px;
