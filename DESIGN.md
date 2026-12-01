@@ -55,7 +55,7 @@ Two layouts are documented here:
 - **Home** (`index.html`, `prototipo.css`, `home.js`). A card grid of research projects, a bio, a brand strip, a contact panel and a colour-perception invitation.
 - **TCC, "Color first."** (`tcc.html`, `style.css`, `tcc.css`, `script.js`). A fixed sidebar of chapter links beside a scrolling gallery: an info box, then numbered white section cards from 01 to 09.
 
-Both layouts share one palette. The home loads only `prototipo.css`, with literal hex values. The TCC loads `style.css`, which defines the palette as CSS variables, and `tcc.css`, which uses the same values as literals.
+Both layouts share one palette, defined once in `tokens.css`. Every page loads `tokens.css` first. `prototipo.css` (home) and `tcc.css` (TCC) reference its variables; `style.css` keeps its own semantic variables for the TCC and themes.
 
 ## Colours
 
@@ -85,6 +85,7 @@ Roles in use:
 Rules:
 
 - Use the palette only. Do not introduce a new hue.
+- The palette primitives live in `tokens.css` (`--lime-claro`, `--lime`, `--red-escuro` for Ink, `--orange`, `--peri-claro`, and so on). Use the variable in CSS; do not repeat the hex value.
 - Never put green and yellow together, as the palette rule states. The TCC palette section is exempt from this rule.
 
 ## Typography
@@ -170,9 +171,9 @@ Observed scale:
 - Keep the `prefers-reduced-motion` guards.
 - When the arrow animates, move only the arrow. The pill stays still.
 - Section numbers run 01 to 09 in document order. Figma's own labels say 01 and 02; the user chose sequential numbering.
-- Do not add new literal hex values to `tcc.css`. It already uses about 20 literal colours that should move into tokens.
+- Do not add literal hex values for palette colours. Use the `tokens.css` variables. A colour outside the palette needs to be added to this file first.
 
 ## Known gaps
 
-- The home and TCC layouts share no token file. Home colours are literal in `prototipo.css`. TCC uses `style.css` variables plus literals in `tcc.css`.
+- Colours outside the palette are still literal: `#1C3F01`, `#8C9BEA`, `#5B3A44`, `#7A0A3B`, `#FC4D17`, `#EEBE55`, `#1A3A06`, plus one fallback in `tcc.css`. Add them to the palette in this file or replace them with a palette colour.
 - The Renner logo is clipped in the home brand strip. It is awaiting a decision.
