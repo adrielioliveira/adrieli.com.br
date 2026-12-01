@@ -2366,3 +2366,8 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
 /* Sensa!: nota de referências teóricas ocupa toda a largura do bloco */
 .pagina-sensa .cap-corpo > p.nota { width: 100%; max-width: none; box-sizing: border-box; }
 body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-width: none !important; }
+
+/* Faixas (título + texto em duas colunas): título e texto começam na mesma linha de base */
+.pagina-rudauana .lay-painel--faixa h3, .pagina-rudauana .lay-painel--fim h3, .pagina-sensa .lay-painel--faixa h3, .pagina-sensa .lay-painel--fim h3,
+.pagina-rudauana .cap-corpo .lay-painel--faixa h3, .pagina-rudauana .cap-corpo .lay-painel--fim h3, .pagina-sensa .cap-corpo .lay-painel--faixa h3, .pagina-sensa .cap-corpo .lay-painel--fim h3 { margin: 0 !important; font-size: 22px; line-height: 25px; }
+.pagina-rudauana .lay-painel--faixa .lay-texto p, .pagina-rudauana .lay-painel--fim .lay-texto p, .pagina-sensa .lay-painel--faixa .lay-texto p, .pagina-sensa .lay-painel--fim .lay-texto p { margin: 0; line-height: 25px; }
