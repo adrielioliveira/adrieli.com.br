@@ -86,7 +86,7 @@
       var INK = "#26030a", WINE = "#870842", GROUND = 225, W = 700, H = 240;
       var dino, obstacles, frame, score, speed, over, raf = 0;
       var trees = [];
-      for (var t = 1; t <= 8; t++) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); }
+      [1, 2, 3, 5, 6, 7, 8].forEach(function (t) { var im = new Image(); im.src = "/assets/game/arvore-" + t + ".png"; trees.push(im); });
       ctx.imageSmoothingEnabled = false;
       var capStand = new Image(); capStand.src = "/assets/capivara-stand.svg";
       var capJump = new Image(); capJump.src = "/assets/capivara-jump.svg";
