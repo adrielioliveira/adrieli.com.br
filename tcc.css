@@ -126,12 +126,15 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
 /* Rodapé dentro da galeria */
 .tcc-novo .rodape-simples { width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: #fff; border-radius: 20px; }
 
-/* Desktop: canvas de 1920px. A barra lateral é fixa (não rola); a galeria rola.
-   Em telas menores o canvas é reduzido com zoom (--z), sem rolagem lateral. */
+/* Desktop: canvas de 1920px, reduzido com zoom (--z) para caber na janela.
+   A página não rola: a barra lateral (640px) é fixa e estática, e a galeria (1280px) é o único elemento que rola. */
 @media (min-width: 1100px) {
+  html:has(.tcc-lateral), body:has(.tcc-lateral) { height: 100%; overflow: hidden; }
   .tcc-shell {
     position: relative;
     width: 1920px;
+    height: calc(100vh / var(--z, 1));
+    margin-inline: auto;
     padding-left: 640px;
     box-sizing: border-box;
     zoom: var(--z, 1);
@@ -139,16 +142,23 @@ html body.tcc-novo { background: #f1f1f1; } /* mesma força que a regra do style
   .tcc-lateral {
     position: fixed;
     top: 0;
-    left: 0;
+    left: calc((100vw / var(--z, 1) - 1920px) / 2);
     width: 640px;
     height: calc(100vh / var(--z, 1));
     overflow: hidden;
     z-index: 2;
   }
-  .tcc-modulo { transform: scale(var(--ms, 1)); transform-origin: top right; }
-  .tcc-lateral { background: var(--lat-bg, transparent); }
+  .tcc-lateral { background: transparent; }
   :root[data-tema="escuro"] .tcc-lateral { background: #5e012e; }
-  .tcc-galeria { width: 1280px; margin-left: -1px; }
+  .tcc-galeria {
+    width: 1280px;
+    height: calc(100vh / var(--z, 1));
+    margin-left: -1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #870842 transparent;
+  }
   .tcc-barra { margin-left: -2px; }
   .tcc-modulo { height: 100%; }
 }
