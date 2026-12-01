@@ -32,7 +32,14 @@
   display: block; margin: 0 auto; width: auto; height: auto;
   max-width: 100%; max-height: calc(100vh - 200px); object-fit: contain; border-radius: 20px;
 }
-.foto-ampliada figcaption { max-width: 70ch; font: 400 15px/1.5 var(--fonte); color: var(--branco); }
+.foto-ampliada figcaption { font: 400 15px/1.5 var(--fonte); color: var(--branco); }
+.foto-ampliada-fechar {
+  position: absolute; top: 24px; right: 24px; z-index: 1;
+  width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--branco); color: var(--red-escuro); font: 400 26px/40px var(--fonte);
+}
+.foto-ampliada-fechar:hover { background: var(--orange); }
+.foto-ampliada-fechar:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .foto-ampliada-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .foto-ampliada-contagem { font: 600 15px/22px var(--fonte); color: var(--branco); font-variant-numeric: tabular-nums; }

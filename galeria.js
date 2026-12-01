@@ -8,12 +8,12 @@
   var dlg = document.createElement('dialog');
   dlg.className = 'foto-ampliada';
   dlg.innerHTML =
+    '<button type="button" class="foto-ampliada-fechar" aria-label="Close">&times;</button>' +
     '<figure class="foto-ampliada-figura"><img alt="" decoding="async"><figcaption aria-hidden="true"></figcaption></figure>' +
     '<div class="foto-ampliada-barra">' +
       '<button type="button" class="foto-ampliada-botao" data-passo="-1">Previous</button>' +
       '<span class="foto-ampliada-contagem" aria-live="polite"></span>' +
       '<button type="button" class="foto-ampliada-botao" data-passo="1">Next</button>' +
-      '<button type="button" class="foto-ampliada-botao foto-ampliada-fechar">Close</button>' +
     '</div>';
   document.body.appendChild(dlg);
 
