@@ -724,3 +724,12 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .acess-fechar { margin-top: 20px; padding: 8px 20px; border: 0; border-radius: 999px; background: #26030a; color: #fff; font: 600 15px/22px "Urbanist", sans-serif; cursor: pointer; }
 .acess-fechar:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
 .acess-dialog { position: fixed; top: 50%; left: 50%; right: auto; bottom: auto; margin: 0; transform: translate(-50%, -50%); }
+
+/* Espaço entre caixas na Left Box (galeria): 8px, sem margens extras. A barra de cima já dá os 8px da primeira caixa. */
+@media (min-width: 1100px) {
+  .tcc-galeria > * + * { margin-top: 8px !important; margin-bottom: 0 !important; }
+  .tcc-galeria > .tcc-barra + * { margin-top: 0 !important; }
+  .tcc-galeria > .container.creditos-faixa { margin-left: 0; margin-right: 0; }
+  .tcc-galeria .creditos-faixa .creditos { margin: 0 !important; }
+  .tcc-galeria > .capa-case { margin-left: 0; margin-right: 0; }
+}
