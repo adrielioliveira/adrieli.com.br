@@ -2356,3 +2356,5 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
   .premio--span1, .premio--span2, .premio--span4 { grid-column: auto; flex-direction: column; }
   .caixa-premios { padding: 18px; }
 }
+.pr-cabeca { margin: 0 0 18px; font: 700 40px/44px "Space Mono", monospace; color: inherit; }
+:root[data-tema="escuro"] .caixa-premios { color: #fff; }
