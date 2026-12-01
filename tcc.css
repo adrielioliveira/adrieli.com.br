@@ -687,11 +687,14 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .galeria-caixa { margin-top: 16px; }
 .foto-caixa {
   --linha: 180px;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, var(--linha));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: start;
   gap: 5px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 16px;
 }
-.foto-caixa > .foto-celula { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; border-radius: 20px; background: #9ba8ef; }
-.foto-caixa > .foto-celula img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-caixa > .foto-celula { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: 20px; background: #9ba8ef; }
+.foto-caixa > .foto-celula img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto-caixa > .foto-celula:not(:nth-child(8n+4)) { aspect-ratio: var(--ar, 4 / 3); }
+.foto-caixa > .foto-celula:nth-child(8n+4) { align-self: stretch; }
+.foto-caixa > .foto-vazia { min-height: var(--linha); }
 .foto-caixa > :nth-child(8n+1) { grid-column: 1; grid-row: 1; }
 .foto-caixa > :nth-child(8n+2) { grid-column: 2 / span 2; grid-row: 1; }
 .foto-caixa > :nth-child(8n+3) { grid-column: 1 / span 2; grid-row: 2; }
@@ -706,3 +709,4 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .galeria-caixa > .g-citacao { background: #feb3d2; color: #5e012e; border-radius: 20px; padding: 28px 24px; margin-bottom: 16px; }
 .galeria-caixa > .g-citacao .citacao { font: 700 24px/30px "Urbanist", sans-serif; margin: 0 0 14px; color: #5e012e; }
 .galeria-caixa > .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: #5e012e; }
+.foto-caixa > .foto-celula.foto-vazia { aspect-ratio: auto; min-height: var(--linha); }
