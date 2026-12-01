@@ -261,7 +261,7 @@ body.tcc-sistema .case-lead { margin-top: -4px; }
 .caixa-caso { display: grid; width: 1250px; margin: 18px 0 0; padding: 18px; box-sizing: border-box; background: #fff; border-radius: 20px; color: #10121b; }
 .caixa-caso .voltar { justify-self: start; margin-bottom: 22px; }
 .caixa-caso .cx-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; }
-.caixa-caso h1 { margin: 0; font: 700 64px/77px "Space Mono", monospace; letter-spacing: 0; color: inherit; }
+.caixa-caso h1 { margin: 0; position: relative; top: -16px; font: 700 64px/77px "Space Mono", monospace; letter-spacing: 0; color: inherit; }
 .caixa-caso h1 em { font-style: normal; }
 .caixa-caso .cx-pilulas { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; max-width: 480px; }
 .caixa-caso .cx-pilula { margin: 0; display: inline-flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; border-radius: 200px; background: #cbee2f; color: #10121b; font: 400 21px/30px "Space Grotesk", sans-serif; }
