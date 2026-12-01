@@ -2250,3 +2250,4 @@ body.pagina-sobre .about-perfil .creditos-faixa .creditos > div { width: 100%; }
 body.pagina-sobre .about-perfil .caixa-caso h1 { position: static !important; top: auto !important; }
 body.pagina-sobre .about-perfil .creditos-faixa { position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
 body.pagina-sobre .about-perfil .creditos-faixa .creditos { width: 100%; }
+.pagina-sobre #secao-1 .cap-cabeca h2 { font-size: clamp(48px, 6vw, 72px); line-height: 1.05; }
