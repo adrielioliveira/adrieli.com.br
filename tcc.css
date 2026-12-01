@@ -838,3 +838,6 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
   .tcc-paleta .tcc-pilulas-pal { top: 223px; left: 18px; width: 1214px; height: auto; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .tcc-paleta .tcc-pal-pilula { position: relative !important; left: auto !important; top: auto !important; width: auto !important; }
 }
+
+/* Launch (Color first): título da palestra em #5F0330 */
+.pagina-cor .galeria-caixa .g-citacao .citacao { color: #5F0330; }
