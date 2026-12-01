@@ -2319,3 +2319,8 @@ body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capit
 }
 body.pagina-sobre .about-layout > .caixa-sobre { position: relative !important; }
 .caixa-sobre .cs-pilula .cs-seta { width: 16px; height: 16px; margin-left: 10px; flex: none; }
+
+/* About: biografia em uma coluna, com 18px de margem interna em todos os lados */
+body.pagina-sobre #secao-1 { padding: 18px !important; box-sizing: border-box; }
+body.pagina-sobre #secao-1 .cap-corpo { columns: auto; column-count: 1; column-gap: normal; margin: 0; }
+body.pagina-sobre #secao-1 .container, body.pagina-sobre #secao-1 .cap-grid { padding: 0 !important; margin: 0 !important; max-width: none; }
