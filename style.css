@@ -2204,3 +2204,18 @@ body.pagina-paineis #work { display: none; }
 
 /* Rudauana: "Belonging and coexistence." ao lado de "Nature as an active presence" (duas colunas no desktop) */
 .pagina-rudauana .lay-painel--fim { grid-column: auto; }
+
+/* About (delight): pequenos toques, sem mudar o texto. A foto entra com uma faixa de cor da paleta; as pílulas e os contatos respondem ao toque. Respeita reduced motion. */
+.sobre-foto { position: relative; overflow: hidden; border-radius: 20px; }
+.sobre-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #FF6533, #9BA8EF, #CBEE2F); transform-origin: left center; animation: sobre-faixa 1.1s cubic-bezier(.2,.7,.1,1) .15s both; pointer-events: none; }
+.sobre-foto img { animation: sobre-foto 1.1s cubic-bezier(.2,.7,.1,1) .15s both; }
+@keyframes sobre-faixa { 0% { transform: scaleX(1); } 60% { transform: scaleX(0); transform-origin: right center; } 100% { transform: scaleX(0); transform-origin: right center; } }
+@keyframes sobre-foto { from { transform: scale(1.06); filter: saturate(.4); } to { transform: none; filter: none; } }
+.caixa-caso .cx-pilula { transition: transform 220ms cubic-bezier(.2,.7,.1,1); }
+.caixa-caso .cx-pilula:hover { transform: translateY(-3px) rotate(-1deg); }
+#secao-1 .cap-corpo a, .creditos a { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px; transition: background-size 320ms cubic-bezier(.2,.7,.1,1); text-decoration: none; }
+#secao-1 .cap-corpo a:hover, .creditos a:hover { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sobre-foto::after { display: none; }
+  .sobre-foto img, .caixa-caso .cx-pilula { animation: none !important; transition: none !important; transform: none !important; }
+}
