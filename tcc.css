@@ -822,3 +822,7 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
   .caixa-info .ci-1 { width: auto !important; right: 36px; left: auto !important; font-size: 17px !important; line-height: 24px !important; padding: 10px 20px !important; white-space: nowrap; }
   .caixa-info .ci-2 { width: auto !important; right: 36px; left: auto !important; font-size: 13px !important; line-height: 18px !important; padding: 10px 20px !important; white-space: nowrap; }
 }
+
+/* Paleta: os filtros de simulação ficam em uma linha só; a faixa rola na horizontal em vez de quebrar ou cortar os botões */
+.pp-sims { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
+.pp-sims > * { flex: 0 0 auto; white-space: nowrap; }
