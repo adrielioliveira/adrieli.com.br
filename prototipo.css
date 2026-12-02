@@ -1712,7 +1712,7 @@ html.carregando .loader {
 }
 .research-link--card .research-link-texto {
   position: absolute; left: 12px; top: 54px; width: 384px;
-  font-family: "Urbanist", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
+  font-family: "Urbanist:Regular", sans-serif; font-size: 9px; font-weight: 400; line-height: normal;
   text-align: justify; overflow-wrap: break-word; word-break: break-word;
 }
 :root[data-tema="escuro"] .research-link--card { color: #183900; background: var(--lime-claro); }
@@ -1721,7 +1721,7 @@ html.carregando .loader {
 .research-links .research-link--card { display: flex; flex-direction: column; gap: 10px; height: auto; min-height: 140px; padding: 18px; }
 .research-links .research-link--card .research-link-titulo, .research-links .research-link--card .research-link-texto { position: static; width: auto; left: auto; top: auto; right: auto; }
 .research-links .research-link--card .research-link-titulo { font-size: 12px; line-height: 16px; }
-.research-links .research-link--card .research-link-texto { font-size: 11px; line-height: 15px; font-family: "Urbanist", sans-serif; text-align: left; }
+.research-links .research-link--card .research-link-texto { font-size: 11px; line-height: 15px; font-family: "Urbanist:Regular", sans-serif; text-align: left; }
 
 /* Entrelinha de texto corrido na home */
 .bio-card p, .footer-copy p { line-height: 1.5; }
@@ -1732,8 +1732,8 @@ html.carregando .loader {
 /* Caixa de pesquisa (Figma 53:34): 140px de altura, fundo lima, título e resumo nas posições do Figma, bloco de 26 x 24 no canto superior direito */
 .research-links .research-link--card { display: block; position: relative; height: 140px; min-height: 0; padding: 0; overflow: hidden; border-radius: 15px; background: #CBEE2F; color: #183900; }
 .research-links .research-link--card::after { content: ""; position: absolute; left: 370px; top: 10px; width: 26px; height: 24.24px; background: #183900; }
-.research-links .research-link--card .research-link-titulo { position: absolute; left: 12px; top: 9px; width: 345px; margin: 0; font: 600 12px/14.4px "Urbanist", sans-serif; word-wrap: break-word; }
-.research-links .research-link--card .research-link-texto { position: absolute; left: 12px; top: 61px; width: 384px; margin: 0; font: 400 9.5px/normal "Urbanist", sans-serif; text-align: justify; word-wrap: break-word; }
+.research-links .research-link--card .research-link-titulo { position: absolute; left: 12px; top: 9px; width: 345px; margin: 0; font: 600 12px/14.4px "Urbanist:SemiBold", sans-serif; word-wrap: break-word; }
+.research-links .research-link--card .research-link-texto { position: absolute; left: 12px; top: 61px; width: 384px; margin: 0; font: 400 9.5px/11px "Urbanist:Regular", sans-serif; text-align: justify; word-wrap: break-word; }
 
 /* Start Here no desktop: 17px com entrelinha de 20px (Figma), dentro dos 161px do bloco */
 @media (min-width: 1101px) {
