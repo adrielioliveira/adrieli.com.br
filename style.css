@@ -2376,4 +2376,5 @@ body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-wi
 :root[data-tema="escuro"] .ebook-link { color: #CBEE31; }
 :root:root[data-tema="escuro"] .dk-azul { color: #425399; }
 :root:root[data-tema="escuro"] .dk-verde, :root:root[data-tema="escuro"] .dk-verde * { color: #183900; }
+:root:root[data-tema="escuro"] .pagina-sensa h3.dk-verde { color: #FFFFFF; }
 :root:root[data-tema="escuro"] .dk-branco, :root:root[data-tema="escuro"] .dk-branco * { color: #FFFFFF; }
