@@ -2384,3 +2384,6 @@ body.pagina-rudauana .lay-painel--faixa, body.pagina-rudauana .lay-painel--faixa
 
 /* Sensa!: bloco "Beyond the visual." (título e texto) em verde escuro nos dois modos */
 body.pagina-sensa .lay-painel--fim h3, body.pagina-sensa .lay-painel--fim p { color: #183900 !important; }
+
+/* Sensa!: rótulo "A / Concept" em verde escuro nos dois modos */
+body.pagina-sensa .lay-cabeca .lay-indice { color: #183900 !important; }
