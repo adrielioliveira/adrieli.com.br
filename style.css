@@ -2371,3 +2371,9 @@ body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-wi
 .pagina-rudauana .lay-painel--faixa h3, .pagina-rudauana .lay-painel--fim h3, .pagina-sensa .lay-painel--faixa h3, .pagina-sensa .lay-painel--fim h3,
 .pagina-rudauana .cap-corpo .lay-painel--faixa h3, .pagina-rudauana .cap-corpo .lay-painel--fim h3, .pagina-sensa .cap-corpo .lay-painel--faixa h3, .pagina-sensa .cap-corpo .lay-painel--fim h3 { margin: 0 !important; font-size: 22px; line-height: 25px; }
 .pagina-rudauana .lay-painel--faixa .lay-texto p, .pagina-rudauana .lay-painel--fim .lay-texto p, .pagina-sensa .lay-painel--faixa .lay-texto p, .pagina-sensa .lay-painel--fim .lay-texto p { margin: 0; line-height: 25px; }
+
+/* Modo escuro: cores pedidas para os títulos e textos das páginas de caso */
+:root[data-tema="escuro"] .ebook-link { color: #CBEE31; }
+:root:root[data-tema="escuro"] .dk-azul { color: #425399; }
+:root:root[data-tema="escuro"] .dk-verde, :root:root[data-tema="escuro"] .dk-verde * { color: #183900; }
+:root:root[data-tema="escuro"] .dk-branco, :root:root[data-tema="escuro"] .dk-branco * { color: #FFFFFF; }
