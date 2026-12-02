@@ -841,3 +841,8 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 
 /* Launch (Color first): título da palestra em #5F0330 */
 .pagina-cor .galeria-caixa .g-citacao .citacao { color: #5F0330; }
+
+/* Color first: nota do diagnóstico alinhada à borda esquerda do bloco de pontos, abaixo dele (desktop, canvas de 1920) */
+@media (min-width: 1100px) {
+  body.pagina-cor .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { left: 18px !important; top: 1292px !important; width: 575px !important; }
+}
