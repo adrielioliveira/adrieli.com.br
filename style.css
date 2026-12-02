@@ -2377,3 +2377,7 @@ body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-wi
 :root:root[data-tema="escuro"] .dk-azul { color: #425399; }
 :root:root[data-tema="escuro"] .dk-verde, :root:root[data-tema="escuro"] .dk-verde * { color: #183900; }
 :root:root[data-tema="escuro"] .dk-branco, :root:root[data-tema="escuro"] .dk-branco * { color: #FFFFFF; }
+
+/* Texto dentro dos blocos de fundo #D1D7F2 (faixas de Sensa! e Rudauana): #425399 */
+body.pagina-sensa .lay-painel--faixa, body.pagina-sensa .lay-painel--faixa *,
+body.pagina-rudauana .lay-painel--faixa, body.pagina-rudauana .lay-painel--faixa * { color: #425399 !important; }

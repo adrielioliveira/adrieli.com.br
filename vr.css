@@ -81,3 +81,7 @@
   .vr-etapas { grid-template-columns: 1fr; }
   .vr-separador { display: none; }
 }
+
+/* Texto dentro do cartão de cenário (fundo #D1D7F2): #425399 */
+.vr-cartao--cenario, .vr-cartao--cenario * { color: #425399 !important; }
+:root:root[data-tema="escuro"] .vr-cartao--cenario, :root:root[data-tema="escuro"] .vr-cartao--cenario * { color: #425399 !important; }
