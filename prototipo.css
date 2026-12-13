@@ -1623,7 +1623,7 @@ html.carregando .loader {
 
 /* Capa do bloco Territories (Home): imagem de fundo do bloco; as pílulas de título e ano ficam por cima */
 .research-card[data-project="editorial"] {
-  background-image: url("assets/home/territories-capa.webp");
+  background-image: url("assets/home/territories-capa-card.webp");
   background-size: cover;
   background-position: center;
 }
