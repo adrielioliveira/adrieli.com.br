@@ -6,7 +6,7 @@
   display: flex; align-items: center; gap: 6px;
   max-width: min(300px, calc(100vw - 40px));
   padding: 4px 4px 4px 14px;
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   border: 1px solid #26030A33;
   background: #FFFFFF; color: #26030A;
 }
@@ -19,7 +19,7 @@
   font: 400 13px/18px var(--fonte); text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
 .dica-fechar {
-  flex: none; width: 26px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  flex: none; width: 26px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: var(--raio-pilula); cursor: pointer;
   background: #26030A; color: #FFFFFF; font: 400 16px/26px var(--fonte);
 }
 .dica-texto:focus-visible,

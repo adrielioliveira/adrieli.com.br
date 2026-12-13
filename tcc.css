@@ -7,7 +7,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Módulo de projetos: não rola com a página */
 .tcc-lateral { position: static; }
-.tcc-modulo { position: relative; width: 640px; height: 1065px; margin-top: 0; background: var(--neutro-claro); border-radius: 20px; box-sizing: border-box; }
+.tcc-modulo { position: relative; width: var(--largura-lateral); height: 1065px; margin-top: 0; background: var(--neutro-claro); border-radius: var(--raio-cartao); box-sizing: border-box; }
 .tcc-voltar {
   position: absolute; left: 486px; top: 16px; width: 141px; height: 43px;
   display: grid; place-items: center; border-radius: 10000px; background: var(--orange);
@@ -30,11 +30,11 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-item:hover .tcc-texto, .tcc-item:focus-within .tcc-texto { transform: translateX(var(--corte, 0px)); }
 
 /* Galeria: 1280px, 15px de margem à esquerda e à direita */
-.tcc-galeria { width: 1280px; box-sizing: border-box; padding: 16px 15px 0; }
-.tcc-barra { position: relative; width: 1250px; height: 40px; margin-bottom: 8px; background: var(--neutro-claro); border-radius: 20px; }
+.tcc-galeria { width: var(--largura-galeria); box-sizing: border-box; padding: 16px 15px 0; }
+.tcc-barra { position: relative; width: var(--largura-cartao); height: 40px; margin-bottom: 8px; background: var(--neutro-claro); border-radius: var(--raio-cartao); }
 .tcc-barra a, .tcc-barra button {
   position: absolute; top: 7px; height: 33px; display: flex; align-items: center; justify-content: center;
-  margin: -3px; box-sizing: border-box; border: 3px solid transparent; background-clip: padding-box; border-radius: 999px; padding: 0; cursor: pointer; text-decoration: none; /* a borda transparente amplia só a área clicável (alvo de 24px) */
+  margin: -3px; box-sizing: border-box; border: 3px solid transparent; background-clip: padding-box; border-radius: var(--raio-pilula); padding: 0; cursor: pointer; text-decoration: none; /* a borda transparente amplia só a área clicável (alvo de 24px) */
   font: 400 18px/22px "Urbanist", sans-serif;
 }
 .tcc-barra-info { left: 8px; width: 74px; background: var(--lime); color: var(--lime-claro); }
@@ -43,14 +43,14 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-barra-percepcao img { position: absolute; left: 11px; top: 6px; width: 24.67px; height: 14.8px; }
 .tcc-barra-tema { left: 1188px; width: 60px; background: var(--lime); }
 .tcc-tema-lua { position: absolute; left: 9px; top: 6px; width: 14.73px; height: 14.68px; transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), top 320ms ease, width 320ms ease, height 320ms ease; }
-.tcc-tema-bola { position: absolute; left: 27px; top: 0; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 999px; background: var(--lime-claro); transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 320ms ease; }
+.tcc-tema-bola { position: absolute; left: 27px; top: 0; display: grid; place-items: center; width: 27px; height: 27px; border-radius: var(--raio-pilula); background: var(--lime-claro); transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 320ms ease; }
 .tcc-tema-bola img { width: 16.2px; height: 16.2px; }
 :root[data-tema="escuro"] .tcc-tema-bola { left: 0; }
 :root[data-tema="escuro"] .tcc-tema-bola img { width: 14.73px; height: 14.68px; }
 :root[data-tema="escuro"] .tcc-tema-lua { left: 31px; }
 
 /* Caixa de informações do caso */
-.caixa-info { position: relative; width: 1250px; height: 350px; box-sizing: border-box; background: var(--neutro-claro); border-radius: 20px; }
+.caixa-info { position: relative; width: var(--largura-cartao); height: 350px; box-sizing: border-box; background: var(--neutro-claro); border-radius: var(--raio-cartao); }
 .caixa-info h1 { position: absolute; left: 18px; top: 36px; width: 544px; margin: 0; font: 700 64px/77px "Space Mono", monospace; color: var(--case-text); letter-spacing: 0; }
 .caixa-info h1 em { font-style: normal; }
 .caixa-info .titulo-formal { position: absolute; left: 18px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; font-style: normal; color: #000; }
@@ -73,8 +73,8 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Caixas das seções (mesmo estilo de cartão do Figma) */
 .tcc-novo .capitulo.caixa {
-  width: 1250px; max-width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 18px;
-  background: var(--neutro-claro); border: 0; border-radius: 20px;
+  width: var(--largura-cartao); max-width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 18px;
+  background: var(--neutro-claro); border: 0; border-radius: var(--raio-cartao);
 }
 .tcc-novo .capitulo .cap-grid { display: block; max-width: none; }
 .tcc-novo .capitulo.caixa.caixa-diagnostico { margin-top: 8px; padding-bottom: 15px; }
@@ -118,7 +118,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .pder-item p { margin: 30px 0 0; font: 400 14.07px/20px "Urbanist", sans-serif; color: inherit; }
 
 /* Rodapé dentro da galeria */
-.tcc-novo .rodape-simples { width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: var(--neutro-claro); border-radius: 20px; }
+.tcc-novo .rodape-simples { width: var(--largura-cartao); max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: var(--neutro-claro); border-radius: var(--raio-cartao); }
 
 /* Desktop: canvas de 1920px, reduzido com zoom (--z) para caber na janela.
    A página não rola: a barra lateral (640px) é fixa e estática, e a galeria (1280px) é o único elemento que rola. */
@@ -137,7 +137,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
     position: fixed;
     top: 0;
     left: calc((100vw / var(--z, 1) - 1920px) / 2);
-    width: 640px;
+    width: var(--largura-lateral);
     height: calc(100vh / var(--z, 1));
     overflow: hidden;
     z-index: 2;
@@ -146,7 +146,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-lateral { background: var(--lat-bg, transparent); }
   :root[data-tema="escuro"] .tcc-lateral { background: var(--pink-escuro); }
   .tcc-galeria {
-    width: 1280px;
+    width: var(--largura-galeria);
     height: calc(100vh / var(--z, 1));
     margin-left: -1px;
     position: relative;
@@ -269,14 +269,14 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 /* Figma 71:101 — método: grade de 3 cartões de 390 px; Framework, Contrast, Simulations e Grayscale em largura total */
 @media (min-width: 1100px) {
   .tcc-novo .metodo-grade { grid-template-columns: repeat(3, 390px); gap: 20px 16px; margin: 64px 0 0 -20px; }
-  .tcc-novo .metodo-card { border-radius: 20px; padding: 17px 23px; gap: 5px; min-height: 220px; }
+  .tcc-novo .metodo-card { border-radius: var(--raio-cartao); padding: 17px 23px; gap: 5px; min-height: 220px; }
   .tcc-novo .metodo-card h3 { font: 800 22px/27px "Urbanist", sans-serif; letter-spacing: 0; margin: 0; text-transform: uppercase; }
   .tcc-novo .metodo-card--largo h3 { text-transform: none; }
   .tcc-novo .metodo-card p { font: 400 18px/25px "Urbanist", sans-serif; margin: 0; }
 }
 
 /* Figma 71:101 — caixa Context (01): 1250 x 665, com etapas em escada */
-.tcc-contexto { position: relative; box-sizing: border-box; width: 1250px; height: 665px; margin: 8px 0 0; background: var(--neutro-claro); border-radius: 20px; }
+.tcc-contexto { position: relative; box-sizing: border-box; width: var(--largura-cartao); height: 665px; margin: 8px 0 0; background: var(--neutro-claro); border-radius: var(--raio-cartao); }
 .tcc-contexto-cabeca { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 16px; }
 .tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: var(--section-badge); color: var(--red-escuro); font: 700 17.6px/21px "Urbanist", sans-serif; }
 .tcc-contexto h2 { margin: 0; font: 700 40px/71px "Space Mono", monospace; color: var(--red-escuro); }
@@ -326,7 +326,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 
   /* Diagnosis (98:1821): 1250 x 1380 */
-  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: 1250px; height: 1320px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
+  .tcc-novo .capitulo.caixa.caixa-diagnostico { position: relative; width: var(--largura-cartao); height: 1320px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
   .tcc-novo .caixa-diagnostico .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-novo .caixa-diagnostico .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-novo .caixa-diagnostico .cap-cabeca .cap-num { position: absolute; left: 0; top: 0; margin: 0; }
@@ -336,9 +336,9 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-novo .caixa-diagnostico .cap-corpo > p { position: absolute; left: 18px; top: 179px; width: 1214px; height: 72px; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; }
   .tcc-novo .caixa-diagnostico .pder { position: absolute; left: 28px; top: 262px; width: 1200px; margin: 0; display: grid; grid-template-columns: repeat(4, 292.48px); gap: 6px; }
   .tcc-novo .caixa-diagnostico .pder-item { position: relative; height: 435px; margin: 0; padding: 0; border: 0; background: none; color: var(--lime-claro); }
-  .tcc-novo .caixa-diagnostico .pder-item::before { content: ""; position: absolute; left: 0; top: 0; width: 292px; height: 394px; border-radius: 20px; background: var(--lime-claro); }
+  .tcc-novo .caixa-diagnostico .pder-item::before { content: ""; position: absolute; left: 0; top: 0; width: 292px; height: 394px; border-radius: var(--raio-cartao); background: var(--lime-claro); }
   .tcc-novo .caixa-diagnostico .pder-item::after { content: ""; position: absolute; left: 0; top: 40px; width: 292px; height: 395px; border-radius: 0; background: var(--lime); }
-  .tcc-novo .caixa-diagnostico .pder-item:first-child::after { border-radius: 30px; }
+  .tcc-novo .caixa-diagnostico .pder-item:first-child::after { border-radius: var(--raio-painel); }
   .tcc-novo .caixa-diagnostico .pder-tag { position: absolute; left: 0; top: 5px; width: 292px; z-index: 1; margin: 0; padding: 0; border: 0; background: none !important; text-align: center; font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; color: var(--lime); }
   .tcc-novo .caixa-diagnostico .pder-tag i { display: none; }
   .tcc-novo .caixa-diagnostico .pder-item > p { position: absolute; left: 22px; top: 57px; z-index: 1; width: 247.25px; height: 361px; margin: 0; font: 400 14px/20.1px "Urbanist", sans-serif; color: var(--lime-claro); }
@@ -354,15 +354,15 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-linha-diag img { display: block; }
 
   /* Método (98:2363): 1250 x 1229 */
-  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { position: relative; width: 1250px; height: 1217px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
+  .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { position: relative; width: var(--largura-cartao); height: 1217px; margin-top: 8px; padding: 0; box-sizing: border-box; border: 0; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-num { position: absolute; left: 0; top: 0; margin: 0; background: var(--pink-claro); color: var(--pink-escuro); font: 700 17.6px/21px "Urbanist", sans-serif; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca h2 { position: absolute; left: 67px; top: 0; margin: 0; font: 700 40px/71px "Space Mono", monospace; color: var(--pink-escuro); white-space: nowrap; }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { position: absolute; left: 0; top: 79px; width: 1214px; margin: 0; font: 600 24px/36px "Urbanist", sans-serif; color: var(--pink-escuro); }
   .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-corpo { position: static; }
-  .tcc-novo .metodo-grade { position: absolute; left: 0; top: 0; width: 1250px; height: 1229px; margin: 0; padding: 0; display: block; }
-  .tcc-novo .metodo-card { position: absolute; margin: 0; padding: 17px 23px; border-radius: 20px; box-sizing: border-box; display: block; min-height: 0; gap: 0; }
+  .tcc-novo .metodo-grade { position: absolute; left: 0; top: 0; width: var(--largura-cartao); height: 1229px; margin: 0; padding: 0; display: block; }
+  .tcc-novo .metodo-card { position: absolute; margin: 0; padding: 17px 23px; border-radius: var(--raio-cartao); box-sizing: border-box; display: block; min-height: 0; gap: 0; }
   .tcc-novo .metodo-card:nth-child(1) { left: 24px; top: 202px; width: 1202px; height: 170px; }
   .tcc-novo .metodo-card:nth-child(2) { left: 24px; top: 392px; width: 390px; height: 220px; }
   .tcc-novo .metodo-card:nth-child(3) { left: 430px; top: 392px; width: 390px; height: 220px; }
@@ -378,7 +378,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-novo .metodo-card b { font-weight: 700; }
 
   /* Paleta (114:138): 1250 x 1229, a 13 px abaixo do método */
-  .tcc-novo .capitulo.caixa.tcc-paleta { position: relative; width: 1250px; height: 1229px; margin: 8px 0 0; padding: 0; box-sizing: border-box; border: 0; border-radius: 20px; }
+  .tcc-novo .capitulo.caixa.tcc-paleta { position: relative; width: var(--largura-cartao); height: 1229px; margin: 8px 0 0; padding: 0; box-sizing: border-box; border: 0; border-radius: var(--raio-cartao); }
   .tcc-paleta .cap-grid { position: static; width: auto; max-width: none; margin: 0; padding: 0; }
   .tcc-paleta .cap-cabeca { position: absolute; left: 18px; top: 18px; width: 1214px; height: 71px; margin: 0; display: block; }
   .tcc-paleta .cap-num { position: absolute; left: 0; top: 0; margin: 0; background: var(--section-badge); color: var(--red-escuro); font: 700 17.6px/21px "Urbanist", sans-serif; }
@@ -387,11 +387,11 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-paleta .cap-corpo { position: static; }
   .tcc-paleta .cap-corpo > p { position: absolute; left: 18px; top: 134px; width: 1214px; max-width: none; margin: 0; font: 400 18px/25px "Urbanist", sans-serif; color: var(--red-escuro); }
   .tcc-paleta .pder { display: none; }
-  .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: 1250px; height: 0; margin: 0; }
+  .tcc-pilulas-pal { position: absolute; left: 0; top: 0; width: var(--largura-cartao); height: 0; margin: 0; }
   .tcc-pal-pilula { position: absolute; top: 223px; height: 80px; box-sizing: border-box; margin: 0; padding: 0 0 0 25px; border: 0; border-radius: 25px; background: var(--palette-yellow); color: var(--red-escuro); font: 600 34px/48px "Urbanist", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; }
   .tcc-pal-seta { position: absolute; top: 4px; width: 72px; height: 72px; pointer-events: none; }
-  .tcc-paleta .paleta-pilulas { position: absolute; left: 18px; top: 319px; width: 1214px; height: 892px; box-sizing: border-box; margin: 0; padding: 40px; background: var(--pink); border-radius: 20px; overflow: hidden; }
-  .tcc-pal-painel { position: absolute; left: 40px; top: 40px; z-index: 2; width: 1141px; box-sizing: border-box; padding: 26px 32px 30px; border-radius: 30px; background: var(--lime); color: var(--lime-claro); font: 400 18px/25px "Urbanist", sans-serif; }
+  .tcc-paleta .paleta-pilulas { position: absolute; left: 18px; top: 319px; width: 1214px; height: 892px; box-sizing: border-box; margin: 0; padding: 40px; background: var(--pink); border-radius: var(--raio-cartao); overflow: hidden; }
+  .tcc-pal-painel { position: absolute; left: 40px; top: 40px; z-index: 2; width: 1141px; box-sizing: border-box; padding: 26px 32px 30px; border-radius: var(--raio-painel); background: var(--lime); color: var(--lime-claro); font: 400 18px/25px "Urbanist", sans-serif; }
   .tcc-pal-painel[hidden] { display: none; }
   .tcc-pal-painel .pder-tag { display: block; margin: 0 0 14px; padding: 0; border: 0; background: none !important; font: 700 22px/26px "Urbanist", sans-serif; text-transform: none; color: var(--lime-claro); }
   .tcc-pal-painel .pder-tag i { display: none; }
@@ -479,7 +479,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Revisão: Figma e padrão de texto */
 /* Diagnosis: os quatro corpos de cartão usam o raio do Figma (30px) */
-.tcc-novo .caixa-diagnostico .pder-item::after { border-radius: 30px; }
+.tcc-novo .caixa-diagnostico .pder-item::after { border-radius: var(--raio-painel); }
 
 /* Textos das seções 05 a 09 no padrão do Figma: lead 30/36 600; corpo 20/24; legendas 14/20 */
 .tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-cabeca > p { font: 600 24px/36px "Urbanist", sans-serif; }
@@ -499,7 +499,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 @media (max-width: 1099px) { .tcc-novo .galeria .g-item .slot-img { height: auto; aspect-ratio: 4 / 3; } }
 .tcc-novo .galeria:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .tcc-novo .galeria .g-item figcaption { font: 400 14px/20px "Urbanist", sans-serif; }
-.tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
+.tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: var(--raio-pilula); background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
 .tcc-novo .ler-acess:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .tcc-novo .acess-texto { margin-top: 8px; color: var(--red-escuro); font: 400 14px/20px "Urbanist", sans-serif; }
 .tcc-novo .acess-texto[hidden] { display: none; }
@@ -573,7 +573,7 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
   .tcc-novo .galeria .g-cert .slot-img { height: 420px; }
   .tcc-novo .galeria .g-marca .slot-img { height: 300px; }
   .tcc-novo .galeria .g-par:nth-child(even) .slot-img { height: 380px; }
-  .tcc-novo .galeria .g-citacao { background: var(--pink-claro); color: var(--pink-escuro); border-radius: 20px; padding: 28px 24px; margin-bottom: 16px; }
+  .tcc-novo .galeria .g-citacao { background: var(--pink-claro); color: var(--pink-escuro); border-radius: var(--raio-cartao); padding: 28px 24px; margin-bottom: 16px; }
   .tcc-novo .galeria .g-citacao .citacao { font: 700 24px/30px "Urbanist", sans-serif; margin: 0 0 14px; color: var(--pink-escuro); }
   .tcc-novo .galeria .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: var(--pink-escuro); }
   .tcc-novo .galeria:focus-visible { outline: none; }
@@ -671,9 +671,9 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .foto-caixa {
   --linha: 180px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: stretch;
-  gap: 8px; padding: 5px; box-sizing: border-box; background: var(--neutro-claro); border-radius: 20px; margin-bottom: 5px;
+  gap: 8px; padding: 5px; box-sizing: border-box; background: var(--neutro-claro); border-radius: var(--raio-cartao); margin-bottom: 5px;
 }
-.foto-caixa > .foto-celula { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: 20px; background: var(--peri); }
+.foto-caixa > .foto-celula { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: var(--raio-cartao); background: var(--peri); }
 .foto-caixa > .foto-celula img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .foto-caixa > .foto-celula:not(:nth-child(8n+4)) { aspect-ratio: var(--ar, 4 / 3); }
 .foto-caixa > .foto-vazia { min-height: var(--linha); }
@@ -688,20 +688,20 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .fotos-legendas { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
 .fotos-legendas li { margin: 0; font: 400 14px/20px "Urbanist", sans-serif; }
 @media (max-width: 1099px) { .foto-caixa { --linha: 96px; } }
-.galeria-caixa > .g-citacao { background: var(--pink-claro); color: var(--pink-escuro); border-radius: 20px; padding: 28px 24px; margin-bottom: 16px; }
+.galeria-caixa > .g-citacao { background: var(--pink-claro); color: var(--pink-escuro); border-radius: var(--raio-cartao); padding: 28px 24px; margin-bottom: 16px; }
 .galeria-caixa > .g-citacao .citacao { font: 700 24px/30px "Urbanist", sans-serif; margin: 0 0 14px; color: var(--pink-escuro); }
 .galeria-caixa > .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: var(--pink-escuro); }
 .foto-caixa > .foto-celula.foto-vazia { aspect-ratio: auto; min-height: var(--linha); }
 
 /* Botão de acessibilidade sobre cada foto; o texto abre numa janela (dialog). */
-.foto-caixa > .foto-celula > .foto-pilula { position: absolute; left: 14px; bottom: 14px; z-index: 1; margin: 0; border: 0; border-radius: 999px; padding: 6px 16px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
+.foto-caixa > .foto-celula > .foto-pilula { position: absolute; left: 14px; bottom: 14px; z-index: 1; margin: 0; border: 0; border-radius: var(--raio-pilula); padding: 6px 16px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
 .foto-caixa > .foto-celula > .foto-pilula:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.acess-dialog { width: min(640px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; background: var(--neutro-claro); color: var(--red-escuro); box-shadow: 0 24px 60px rgb(38 3 10 / .35); }
+.acess-dialog { width: min(640px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--raio-cartao); background: var(--neutro-claro); color: var(--red-escuro); box-shadow: 0 24px 60px rgb(38 3 10 / .35); }
 .acess-dialog::backdrop { background: rgb(38 3 10 / .6); }
 .acess-dialog-corpo { padding: 28px; box-sizing: border-box; }
 .acess-titulo { margin: 0 0 12px; font: 700 20px/26px "Urbanist", sans-serif; color: var(--red-escuro); }
 .acess-corpo { font: 400 17px/25px "Urbanist", sans-serif; color: var(--red-escuro); }
-.acess-fechar { margin-top: 20px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 15px/22px "Urbanist", sans-serif; cursor: pointer; }
+.acess-fechar { margin-top: 20px; padding: 8px 20px; border: 0; border-radius: var(--raio-pilula); background: var(--red-escuro); color: var(--neutro-claro); font: 600 15px/22px "Urbanist", sans-serif; cursor: pointer; }
 .acess-fechar:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .acess-dialog { position: fixed; top: 50%; left: 50%; right: auto; bottom: auto; margin: 0; transform: translate(-50%, -50%); }
 
@@ -711,7 +711,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .tcc-galeria > .tcc-barra + * { margin-top: 0 !important; }
   .tcc-galeria > .container.creditos-faixa { margin-left: 0; margin-right: 0; }
   .tcc-galeria .creditos-faixa .creditos { margin: 0 !important; }
-  .tcc-galeria > .capa-case { width: 1250px; max-width: none; margin-left: 0; margin-right: 0; }
+  .tcc-galeria > .capa-case { width: var(--largura-cartao); max-width: none; margin-left: 0; margin-right: 0; }
 }
 
 /* Seção 07, People at the center (redesenho): texto e capa lado a lado, fatos em faixa de quatro cartões */
@@ -728,7 +728,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .tcc-novo .capitulo--pessoas .pessoas-guia p { font: 400 16px/24px "Urbanist", sans-serif; color: var(--red-escuro); margin: 0; }
 .tcc-novo .capitulo--pessoas .pessoas-guia a { color: var(--pink); text-decoration: underline; text-underline-offset: 3px; }
 .tcc-novo .capitulo--pessoas .pessoas-fatos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.tcc-novo .capitulo--pessoas .pessoas-fatos li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 20px; color: var(--red-escuro); }
+.tcc-novo .capitulo--pessoas .pessoas-fatos li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: var(--raio-cartao); color: var(--red-escuro); }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(1) { background: var(--peri-claro); }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(2) { background: var(--amber-claro); }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(3) { background: var(--pink-claro); }
@@ -772,7 +772,7 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 
 /* Evidence → Result (Piece vs. simulations), no layout de referência: evidência com dados em lima; resultado em Forest */
 .pagina-cor .ev-res { display: grid; gap: 12px; margin-top: 28px; }
-.pagina-cor .ev-card { display: grid; gap: 22px; border-radius: 20px; padding: 18px; min-width: 0; }
+.pagina-cor .ev-card { display: grid; gap: 22px; border-radius: var(--raio-cartao); padding: 18px; min-width: 0; }
 .pagina-cor .ev-card--evidencia { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--papel); border: 1.5px solid var(--linha); color: var(--lime); }
 .pagina-cor .ev-card--resultado { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; background: var(--lime); color: var(--lime-claro); }
 .pagina-cor .ev-rotulo { display: flex; align-items: center; gap: 10px; font: 700 13px/16px "Urbanist", sans-serif; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 14px; }

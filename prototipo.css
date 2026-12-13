@@ -88,7 +88,7 @@ img {
 .brand-card,
 .work-panel {
   background: #fff;
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
 }
 
 .top-nav {
@@ -102,7 +102,7 @@ img {
 .nav-pill,
 .work-tabs button {
   height: 27px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   padding: 0 18px;
   font-family: "Urbanist:Regular", sans-serif;
   font-size: 18px;
@@ -176,7 +176,7 @@ img {
   text-decoration: none;
   height: 34px;
   border: 1px solid currentColor;
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   padding: 0 10px;
   font-family: "Urbanist:Light", sans-serif;
   font-size: 13px;
@@ -305,7 +305,7 @@ img {
   display: block;
   overflow: hidden;
   text-decoration: none;
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   color: #fff;
   background: var(--peri);
   cursor: pointer;
@@ -369,7 +369,7 @@ img {
   margin: 0;
   line-height: inherit;
   height: 37px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   padding: 0 15px;
   color: var(--red-escuro);
   background: var(--pink-claro);
@@ -412,7 +412,7 @@ img {
   height: 545px;
   margin: 0 auto 6px;
   padding: 22px 20px;
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   background: var(--lime);
 }
 
@@ -424,7 +424,7 @@ img {
   align-items: center;
   justify-content: flex-end;
   border: 2px solid var(--lime-claro);
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   padding: 25px 25px 51px;
 }
 
@@ -537,7 +537,7 @@ img {
 .write-pill {
   height: 31px;
   border: 1px solid var(--lime-claro);
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   padding: 3px 20px;
   color: var(--lime-claro);
   font-family: "Urbanist:Regular", sans-serif;
@@ -562,7 +562,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   color: var(--pink-claro);
   background: var(--pink);
   font-family: "Urbanist:Regular", sans-serif;
@@ -622,7 +622,7 @@ img {
   width: 178px;
   height: 36px;
   border: 1px solid #1c3f01;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   background: none;
   cursor: pointer;
   transition:
@@ -904,7 +904,7 @@ html.carregando .loader {
 .loader-centro {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
   display: flex; align-items: center; gap: .8rem;
-  padding: .85rem 1.5rem .85rem 1rem; border-radius: 999px;
+  padding: .85rem 1.5rem .85rem 1rem; border-radius: var(--raio-pilula);
   background: var(--red-escuro); color: var(--neutro-claro); white-space: nowrap;
   box-shadow: 0 20px 50px rgb(38 3 10 / .35);
   font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 600; letter-spacing: -.02em;
@@ -916,7 +916,7 @@ html.carregando .loader {
 @keyframes lc-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .loader-pular .toque { display: none; }
 @media (pointer: coarse) { .loader-pular .mouse { display: none; } .loader-pular .toque { display: inline; } }
-.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--neutro-claro); background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: 999px; }
+.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--neutro-claro); background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: var(--raio-pilula); }
 .loader-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* saída: os círculos encolhem em onda e a tela some */
 .loader.saindo { transition: opacity .55s ease .35s; opacity: 0; }
@@ -948,7 +948,7 @@ html.carregando .loader {
 
 /* caixa do carregamento em cápsula alta, como na marcação: olho no centro */
 .loader-centro {
-  width: min(44vw, 240px); aspect-ratio: 1 / 1.9; border-radius: 999px;
+  width: min(44vw, 240px); aspect-ratio: 1 / 1.9; border-radius: var(--raio-pilula);
   corner-shape: round;
 }
 .loader-centro > svg { width: 64%; }
@@ -958,7 +958,7 @@ html.carregando .loader {
 @property --anel-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .loader-centro { position: absolute; }
 .loader-centro::before {
-  content: ""; position: absolute; inset: -22px; border-radius: 999px; z-index: -1;
+  content: ""; position: absolute; inset: -22px; border-radius: var(--raio-pilula); z-index: -1;
   background: conic-gradient(from var(--anel-ang), #FC4D17, #EEBE55, var(--pink-claro), var(--peri), var(--lime-claro), var(--orange), var(--amber-claro), #FC4D17);
   animation: anel-girar 6s linear infinite;
 }
@@ -968,7 +968,7 @@ html.carregando .loader {
 .loader-centro { background: transparent !important; box-shadow: none !important; }
 .loader-centro::before { z-index: -2 !important; }
 .loader-centro::after {
-  content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
+  content: ""; position: absolute; inset: 0; border-radius: var(--raio-pilula); z-index: -1;
   background: var(--lime-claro); box-shadow: 0 24px 60px rgb(0 0 0 / .35);
 }
 
@@ -1000,7 +1000,7 @@ html.carregando .loader {
   width: 182px;
   height: 27px;
   padding: 0 0 0 41.67px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   background: var(--lime-claro);
   color: var(--lime);
   font-family: "Urbanist:Regular", sans-serif;
@@ -1028,7 +1028,7 @@ html.carregando .loader {
   display: block;
   width: 54px;
   height: 27px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   background: var(--lime);
 }
 
@@ -1049,7 +1049,7 @@ html.carregando .loader {
   place-items: center;
   width: 27px;
   height: 27px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   background: var(--lime-claro);
   transition: left 320ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 320ms ease;
 }
@@ -1148,7 +1148,7 @@ html.carregando .loader {
   padding: 1rem 1.1rem;
   background: var(--cream-soft);
   color: var(--red-escuro);
-  border-radius: 20px;
+  border-radius: var(--raio-cartao);
   box-shadow: 0 16px 40px rgb(38 3 10 / 0.25);
   font-family: "Urbanist:Regular", sans-serif;
 }
@@ -1631,7 +1631,7 @@ html.carregando .loader {
 /* Pílula Research (cabeçalho da galeria da Home): elemento estático, sem clique nem animação, nos dois temas */
 .work-tab-pilula {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 101px; height: 27px; padding: 0 14px; border-radius: 999px;
+  min-width: 101px; height: 27px; padding: 0 14px; border-radius: var(--raio-pilula);
   font-family: "Urbanist:Regular", sans-serif; font-size: 18px; line-height: 27px;
   background: var(--lime); color: var(--lime-claro); cursor: default; user-select: none;
 }

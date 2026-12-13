@@ -7,15 +7,15 @@
 
 /* Barra superior: pílulas e exportação */
 .vr-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
-.vr-pilula { display: inline-flex; align-items: center; gap: 4px; height: 39px; padding: 8px 16px; border: 1.5px solid var(--red-escuro); border-radius: 999px; font-size: 16px; font-weight: 700; }
+.vr-pilula { display: inline-flex; align-items: center; gap: 4px; height: 39px; padding: 8px 16px; border: 1.5px solid var(--red-escuro); border-radius: var(--raio-pilula); font-size: 16px; font-weight: 700; }
 .vr-pilula--cenario { height: 36px; border: 0; background: #870A45; color: var(--neutro-claro); font-weight: 400; }
 .vr-pilula--cenario b { font-weight: 400; }
-.vr-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 10px 20px; border: 0; border-radius: 999px; background: #CBEB32; color: #1A3A06; font: 700 16px "Urbanist", sans-serif; cursor: pointer; }
+.vr-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 10px 20px; border: 0; border-radius: var(--raio-pilula); background: #CBEB32; color: #1A3A06; font: 700 16px "Urbanist", sans-serif; cursor: pointer; }
 .vr-btn svg { width: 20px; height: 20px; }
 
 /* Linha de cartões */
 .vr-linha { display: flex; gap: 12px; align-items: stretch; }
-.vr-cartao { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 20px; }
+.vr-cartao { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--raio-cartao); }
 .vr-cartao--cenario { width: 340px; background: var(--peri-claro); }
 .vr-cartao--vista { flex: 1; min-width: 0; background: var(--peri); }
 .vr-cartao--condicoes { width: 344px; gap: 10px; background: var(--neutro-claro); }
@@ -38,7 +38,7 @@
 /* Vista ao vivo */
 .vr-vista { position: relative; min-height: 300px; display: grid; place-items: center; border-radius: 16px; background: var(--peri-escuro); color: var(--peri-claro); text-align: center; font-weight: 600; font-size: 16px; overflow: hidden; }
 .vr-vista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vr-ativas { position: absolute; left: 8px; right: 8px; bottom: 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 999px; background: #1A3A06; color: var(--neutro-claro); font-size: 14px; font-weight: 600; }
+.vr-ativas { position: absolute; left: 8px; right: 8px; bottom: 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; padding: 10px 16px; border-radius: var(--raio-pilula); background: #1A3A06; color: var(--neutro-claro); font-size: 14px; font-weight: 600; }
 .vr-ativas span { display: inline-flex; align-items: center; gap: 6px; }
 .vr-ativas svg { width: 18px; height: 18px; }
 .vr-ativas .vr-ligado { color: #CBEB32; font-weight: 700; }
@@ -54,7 +54,7 @@
 .vr-divisor { width: 1.5px; align-self: stretch; background: #1A3A06; }
 
 /* Caminho da mensagem */
-.vr-caminho { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1.5px solid #CBEB32; border-radius: 20px; background: #1A3A06; color: var(--neutro-claro); }
+.vr-caminho { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1.5px solid #CBEB32; border-radius: var(--raio-cartao); background: #1A3A06; color: var(--neutro-claro); }
 .vr-caminho-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .vr-estudo .vr-caminho-topo h3 { margin: 0; font: 700 32px "Space Mono", monospace; color: #CBEB32; }
 .vr-caminho-topo svg { width: 32px; height: 32px; color: #CBEB32; }

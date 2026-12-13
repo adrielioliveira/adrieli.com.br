@@ -161,6 +161,83 @@ Observed scale:
 - **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
 - **Launch gallery** (`.galeria`). A horizontal scroll strip of photos, 520px cards. Each photo has a "Read accessibility text" button (`aria-expanded`) that shows its description.
 
+## Shared editorial system (color-first master)
+
+`color-first.html` is the master reference for the editorial pages (TCC pages and the case pages). Tokens live in `tokens.css`. Values listed here were checked against the CSS. Canvas values (1920 px home, 1280 px gallery) stay in pixels.
+
+### Tokens
+
+| Group | Token | Value | Used for |
+|---|---|---|---|
+| Spacing | `--espaco-1` to `--espaco-6` | 8, 12, 16, 18, 24, 28 px | Mobile flow (1099 px and below). Desktop canvases keep px. |
+| Radius | `--raio-pilula` | 999 px | Pills, such as the `.foto-pilula` control on photo frames. |
+| Radius | `--raio-cartao` | 20 px | Cards: photo frames and cells (`.foto-caixa`, `.foto-celula`), quote box (`.g-citacao`), credits. |
+| Radius | `--raio-painel` | 30 px | Panels: `.lay-cabeca` / `.lay-indice` labels, first item of the PDER row. |
+| Radius | `--raio-grande` | 50 px | Large rounded blocks. |
+| Width | `--largura-canvas` | 1920 px | Home canvas (scaled by `--z`). |
+| Width | `--largura-galeria` | 1280 px | TCC gallery column. |
+| Width | `--largura-cartao` | 1250 px | TCC section bar and cards. |
+| Width | `--largura-lateral` | 640 px | Fixed sidebar of the TCC layout. |
+
+### Grid
+
+- **Desktop TCC.** A 640 px sidebar beside a 1280 px gallery, with 1250 px cards, inside the 1920 px canvas. Scaled with `zoom: var(--z)`.
+- **Mobile.** One column. Gallery padding is 8px and cards fill the width. Chapter (`.capitulo`) padding is 24px vertical, 18px horizontal (`--espaco-5`, `--espaco-4`).
+
+### Section headings and numbering
+
+- Number badge (`.cap-num`): Urbanist 700, 17.6 px / 21 px, background `--section-badge` (`#BCF36C`), 51 px square on the TCC caixa.
+- Heading (`.cap-cabeca h2`): Space Mono 700, 40 px / 71 px.
+- Lead under the heading (`.cap-cabeca p`): Urbanist 600, 24 px / 36 px.
+- Section labels (`.lay-cabeca`, `.lay-indice`): same style. Both 12 px, radius `--raio-painel`, padding 4px 12px.
+
+### Typography hierarchy
+
+- Heading: Space Mono 700, 40 px / 71 px.
+- Lead: Urbanist 600, 24 px / 36 px.
+- Body in the PDER boxes: Urbanist 400, 14.07 px / 20 px (desktop); 14 px / 20.1 px inside the diagnostic box.
+- PDER tag: Urbanist 600, 18.33 px / 22 px, uppercase.
+- Dark theme: headings and key figures switch to `--neutro-claro`.
+
+### Buttons and pills
+
+- Pills use `--raio-pilula`.
+- Tap targets on phones: interactive controls get `min-height: 24px` (WCAG 2.5.8). The pause button on subpages is 44 px.
+
+### Metadata components
+
+- `.case-meta` (case pages): flex row, 10px gap, each item `--t-lime` background, 22 px radius, padding 10px 20px, minimum width 200 px.
+- `.creditos`: `--raio-cartao`, padding 22px 28px.
+
+### Problem, Decision, Evidence and Result boxes
+
+- The PDER row sits in the diagnostic box (`.caixa-diagnostico`). Four items: Problem, Decision, Evidence, Result.
+- Each `.pder-item` gets its own card colour through `--cartao` and text colour through `--tx`.
+- `.pder-item` has the asymmetric radius `0 60px`. Kept as an intentional variation.
+- The row sits on a 4-column grid with 292.48 px columns and 6 px gaps (desktop). Phones stack it.
+
+### Image containers and captions
+
+- `.foto-caixa`: white, `--raio-cartao`, 5 px padding, 8 px grid gap.
+- `.foto-celula`: `--raio-cartao`, `overflow: hidden`, `--peri` background.
+- Captions: see `.lay-legenda` and the caption rules in `tcc.css`.
+
+### Borders, radii and interaction states
+
+- Focus: 3 px solid outline with 3 px offset. `--orange` on the TCC and case pages, `--tinta` on the home. Focus-visible only.
+- Timeline items reveal their hidden text on `:focus-within` (`tcc.css`).
+- Animations: the timeline and theme knob run at 320 ms ease; the cut reveal runs at 240 ms ease. Reduced-motion removes the motion.
+
+### Register: variations kept and decisions pending
+
+| Item | Where | Status |
+|---|---|---|
+| `.case-meta` radius 22 px | Case metadata cards | Kept. Not the same as `--raio-cartao` (20 px). Pending: unify or keep. |
+| `.pder-item` radius `0 60px` | PDER boxes | Kept (intentional). |
+| Radius 24 px and 18 px | Several inner boxes | Pending: unify to a token, or keep. |
+| Section badge 17.6 px and PDER tag 18.33 px | Badge and tag | Pending: odd sizes, decide whether to round. |
+| Chapter padding on phones | 24px / 18px everywhere | Done. |
+
 ## Do and don't
 
 - Reuse the tokens above. Do not add a hue.

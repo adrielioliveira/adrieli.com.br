@@ -21,4 +21,8 @@
   --home-text: #212121; --case-text: #10121B; --palette-yellow: #F8D634; --section-badge: #BCF36C;
   /* Escala de espaçamento do fluxo mobile (valores já usados no site; só mobile, canvas de desktop fica em px) */
   --espaco-1: 8px; --espaco-2: 12px; --espaco-3: 16px; --espaco-4: 18px; --espaco-5: 24px; --espaco-6: 28px;
+  /* Raios de borda: os quatro valores que dominam o site (ver DESIGN.md, "Sistema editorial compartilhado") */
+  --raio-pilula: 999px; --raio-cartao: 20px; --raio-painel: 30px; --raio-grande: 50px;
+  /* Larguras de contêiner do TCC (1920 px é o canvas; 1280 a galeria; 1250 os cartões; 640 a lateral) */
+  --largura-canvas: 1920px; --largura-galeria: 1280px; --largura-cartao: 1250px; --largura-lateral: 640px;
 }

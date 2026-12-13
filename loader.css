@@ -41,7 +41,7 @@ html.carregando .loader {
 .loader-centro {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
   display: flex; align-items: center; gap: .8rem;
-  padding: .85rem 1.5rem .85rem 1rem; border-radius: 999px;
+  padding: .85rem 1.5rem .85rem 1rem; border-radius: var(--raio-pilula);
   background: var(--red-escuro); color: var(--neutro-claro); white-space: nowrap;
   box-shadow: 0 20px 50px rgb(38 3 10 / .35);
   font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 600; letter-spacing: -.02em;
@@ -53,7 +53,7 @@ html.carregando .loader {
 @keyframes lc-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .loader-pular .toque { display: none; }
 @media (pointer: coarse) { .loader-pular .mouse { display: none; } .loader-pular .toque { display: inline; } }
-.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--neutro-claro); background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: 999px; }
+.loader-pular { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: clamp(.68rem, 2.6vw, .8rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--neutro-claro); background: rgb(43 11 30 / .8); padding: .35rem .8rem; border-radius: var(--raio-pilula); }
 .loader-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* saída: os círculos encolhem em onda e a tela some */
 .loader.saindo { transition: opacity .55s ease .35s; opacity: 0; }
@@ -85,7 +85,7 @@ html.carregando .loader {
 
 /* caixa do carregamento em cápsula alta, como na marcação: olho no centro */
 .loader-centro {
-  width: min(44vw, 240px); aspect-ratio: 1 / 1.9; border-radius: 999px;
+  width: min(44vw, 240px); aspect-ratio: 1 / 1.9; border-radius: var(--raio-pilula);
   corner-shape: round;
 }
 .loader-centro > svg { width: 64%; }
@@ -95,7 +95,7 @@ html.carregando .loader {
 @property --anel-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .loader-centro { position: absolute; }
 .loader-centro::before {
-  content: ""; position: absolute; inset: -22px; border-radius: 999px; z-index: -1;
+  content: ""; position: absolute; inset: -22px; border-radius: var(--raio-pilula); z-index: -1;
   background: conic-gradient(from var(--anel-ang), #FC4D17, #EEBE55, var(--pink-claro), var(--peri), var(--lime-claro), var(--orange), var(--amber-claro), #FC4D17);
   animation: anel-girar 6s linear infinite;
 }
@@ -105,7 +105,7 @@ html.carregando .loader {
 .loader-centro { background: transparent !important; box-shadow: none !important; }
 .loader-centro::before { z-index: -2 !important; }
 .loader-centro::after {
-  content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
+  content: ""; position: absolute; inset: 0; border-radius: var(--raio-pilula); z-index: -1;
   background: var(--lime-claro); box-shadow: 0 24px 60px rgb(0 0 0 / .35);
 }
 
