@@ -54,16 +54,20 @@ topButton?.addEventListener("click", () => {
   const loader = document.getElementById("loader");
   if (!loader) return;
   if (!raiz.classList.contains("carregando")) { loader.remove(); return; }
+  // Enquanto o loader está na tela, o conteúdo por baixo é inerte: Tab e Enter não chegam aos links
+  const fundo = [...document.body.children].filter((el) => el !== loader && el.tagName !== "SCRIPT");
+  fundo.forEach((el) => { el.inert = true; });
   function sair() {
     loader.classList.add("saindo");
     const status = document.getElementById("loader-status");
     if (status) status.textContent = "";
-    setTimeout(() => { raiz.classList.remove("carregando"); loader.remove(); }, 950);
+    setTimeout(() => { raiz.classList.remove("carregando"); loader.remove(); fundo.forEach((el) => { el.inert = false; }); }, 950);
   }
   const paginaCarregada = document.readyState === "complete"
     ? Promise.resolve()
     : new Promise((ok) => addEventListener("load", ok, { once: true }));
-  const imagens = Promise.all([...document.images].map((img) => img.complete ? null : new Promise((ok) => {
+  // Imagens lazy fora da tela só carregam ao rolar: esperar por elas travaria o loader
+  const imagens = Promise.all([...document.images].filter((img) => img.loading !== "lazy").map((img) => img.complete ? null : new Promise((ok) => {
     img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
   })));
   const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
