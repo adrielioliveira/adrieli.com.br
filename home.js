@@ -66,7 +66,8 @@ topButton?.addEventListener("click", () => {
   const paginaCarregada = document.readyState === "complete"
     ? Promise.resolve()
     : new Promise((ok) => addEventListener("load", ok, { once: true }));
-  const imagens = Promise.all([...document.images].map((img) => img.complete ? null : new Promise((ok) => {
+  // Imagens lazy fora da tela só carregam ao rolar: esperar por elas travaria o loader
+  const imagens = Promise.all([...document.images].filter((img) => img.loading !== "lazy").map((img) => img.complete ? null : new Promise((ok) => {
     img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
   })));
   const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
