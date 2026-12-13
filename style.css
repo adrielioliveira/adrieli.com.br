@@ -176,8 +176,6 @@ h2 em { font-size: 1.1em; }
   background: var(--tinta); color: var(--papel);
   padding: .45rem 1rem .45rem .8rem; border-radius: 999px; font-size: .88rem; font-weight: 500;
 }
-.pulso { width: 9px; height: 9px; border-radius: 50%; background: var(--limao); animation: pulso 2s infinite; }
-@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(238 190 85 / .7); } 70%, 100% { box-shadow: 0 0 0 10px rgb(238 190 85 / 0); } }
 .hero-intro { color: var(--cinza); }
 .hero-intro strong { color: var(--tinta); }
 
@@ -279,9 +277,7 @@ h2 em { font-size: 1.1em; }
   background: var(--preto); padding: 20px 0; border-block: 1px solid var(--red);
   width: 110%; margin-left: -5%; transform: rotate(-2deg);
 }
-.faixa-trilho { display: flex; width: max-content; animation: rolar 38s linear infinite; }
 .grupo { display: flex; align-items: center; gap: 18px; padding-right: 18px; }
-@keyframes rolar { to { transform: translateX(-50%); } }
 
 .fx {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1244,7 +1240,6 @@ a.tile:hover .tile-img img.tile-elem { scale: 1.07; transform: translate(calc(va
 .btn-limao { background: var(--lime-claro); color: var(--lime); border-color: var(--lime-claro); }
 .voltar:hover { background: var(--lime-claro); color: var(--lime); border-color: var(--lime-claro); }
 .selo { background: var(--lime-claro); color: var(--lime); }
-.pulso { background: var(--lime); }
 .f-balao { background: var(--grao), var(--pink-claro); background-size: 180px; color: var(--pink); }
 .t-rosa { background: var(--pink-claro); color: var(--pink); }
 .t-celeste { background: #FED12E; color: var(--red); }
