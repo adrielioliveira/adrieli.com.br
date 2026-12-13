@@ -1362,6 +1362,8 @@ a.tile:hover .tile-img img.tile-elem { scale: 1.07; transform: translate(calc(va
 }
 .pausar-movimento:hover { color: var(--tinta); border-color: var(--tinta); }
 html.pausado *, html.pausado *::before, html.pausado *::after { animation-play-state: paused !important; }
+select { min-height: 24px; }
+body > .pausar-movimento { position: fixed; left: 16px; bottom: 16px; z-index: 900; min-height: 44px; padding: 0 16px; background: var(--neutro-claro); color: var(--preto); border: 1.5px solid var(--preto); border-radius: 999px; font: 500 14px/1 'Space Mono', monospace; cursor: pointer; }
 /* carta do método: o adesivo fica acima do título, sem cobrir o texto */
 .carta { padding-top: 3.2rem; }
 .carta li { padding-right: .6rem; }

@@ -55,3 +55,34 @@
     });
   }
 })();
+
+/* Color Perception do cabeçalho: espelha o estado do botão que abre o painel (.sim-botao), para o leitor de tela */
+(function () {
+  var pct = document.getElementById('tcc-percepcao');
+  if (!pct) return;
+  var espelhar = function () {
+    var b = document.querySelector('.sim-botao');
+    var v = b && b.getAttribute('aria-expanded') === 'true' ? 'true' : 'false';
+    if (b && pct.getAttribute('aria-expanded') !== v) pct.setAttribute('aria-expanded', v); // só quando muda: evita laço no observer
+  };
+  espelhar();
+  new MutationObserver(espelhar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+})();
+
+/* Pausar movimento nas páginas de caso (WCAG 2.2.2): botão fixo no canto inferior esquerdo, o mesmo estado da home */
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pausar-movimento';
+  var aplicar = function (pausado) {
+    document.documentElement.classList.toggle('pausado', pausado);
+    b.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+    b.textContent = pausado ? 'Resume motions' : 'Pause motions';
+    try { sessionStorage.setItem('pausado', pausado ? '1' : ''); } catch (e) {}
+  };
+  b.addEventListener('click', function () { aplicar(!document.documentElement.classList.contains('pausado')); });
+  document.body.appendChild(b);
+  var inicial = false;
+  try { inicial = sessionStorage.getItem('pausado') === '1'; } catch (e) {}
+  aplicar(inicial);
+})();
