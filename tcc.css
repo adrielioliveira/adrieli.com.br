@@ -27,7 +27,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   font: 400 30px/38px "Space Mono", sans-serif; color: #000;
 }
 .tcc-texto { display: block; white-space: nowrap; transform: translateX(0); transition: transform var(--dur, 2s) ease-in-out; }
-.tcc-item:hover .tcc-texto { transform: translateX(var(--corte, 0px)); }
+.tcc-item:hover .tcc-texto, .tcc-item:focus-within .tcc-texto { transform: translateX(var(--corte, 0px)); }
 
 /* Galeria: 1280px, 15px de margem à esquerda e à direita */
 .tcc-galeria { width: 1280px; box-sizing: border-box; padding: 16px 15px 0; }
@@ -193,6 +193,8 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 /* Celular e telas menores que a galeria */
 @media (max-width: 1099px) {
   .caixa-info .case-lead { position: static; width: auto; }
+  /* capítulos da Color first no celular: mesmo padding vertical dos outros casos (24px) */
+  .tcc-novo .capitulo.caixa { padding: var(--espaco-5) var(--espaco-4); }
   /* Ordem no celular: a barra de navegação já vem primeiro no HTML; depois o seletor de projetos, depois o caso */
   .tcc-galeria { width: 100%; padding: var(--espaco-1) 0 0; }
   .tcc-shell { grid-template-columns: minmax(0, 1fr); padding: 0 var(--espaco-1); }
