@@ -3,13 +3,13 @@
    Esta folha cuida apenas do que fica dentro da galeria, abaixo do cabeçalho. */
 
 html body.tcc-sistema {
-  --t-canvas: #f1f1f1;
-  --t-card: #ffffff;
-  --t-ink: #26030a;
-  --t-lime: #cbee2f;
-  --t-forest: #183900;
-  --t-badge: #bcf36c;
-  --t-cream: #FFFFFF;
+  --t-canvas: var(--canvas);
+  --t-card: var(--neutro-claro);
+  --t-ink: var(--red-escuro);
+  --t-lime: var(--lime-claro);
+  --t-forest: var(--lime);
+  --t-badge: var(--section-badge);
+  --t-cream: var(--neutro-claro);
   --t-line: #e4dbd2;
   font-size: 16px;
   line-height: 1.5;
@@ -17,10 +17,10 @@ html body.tcc-sistema {
 
 :root[data-tema="escuro"] html body.tcc-sistema,
 :root[data-tema="escuro"] body.tcc-sistema {
-  --t-canvas: #26030a;
-  --t-card: #5e012e;
-  --t-ink: #ffffff;
-  --t-line: #870842;
+  --t-canvas: var(--red-escuro);
+  --t-card: var(--pink-escuro);
+  --t-ink: var(--neutro-claro);
+  --t-line: var(--pink);
 }
 
 body.tcc-sistema .hero-blobs,
@@ -188,11 +188,11 @@ body.tcc-sistema .caso-pilulas { display: flex; flex-wrap: wrap; gap: 14px; marg
 body.tcc-sistema .caso-pilula {
   position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px;
   height: 80px; box-sizing: border-box; padding: 0 0 0 25px; border: 0; border-radius: 25px;
-  background: #f8d634; color: #26030a; font: 600 34px/48px "Urbanist", sans-serif; text-align: left;
-  white-space: nowrap; cursor: pointer; --seta-cor: #26030a;
+  background: var(--palette-yellow); color: var(--red-escuro); font: 600 34px/48px "Urbanist", sans-serif; text-align: left;
+  white-space: nowrap; cursor: pointer; --seta-cor: var(--red-escuro);
 }
 body.tcc-sistema .caso-pilula .caso-seta { position: relative; left: auto; top: auto; flex: none; margin-right: 4px; }
-body.tcc-sistema .caso-pilula:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+body.tcc-sistema .caso-pilula:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 body.tcc-sistema .caso-painel {
   margin-top: 16px; padding: 26px 32px 30px; border-radius: 30px; box-sizing: border-box;
   background: var(--t-forest); color: var(--t-lime);
@@ -211,9 +211,9 @@ body.tcc-sistema .caso-caixa-botao {
   display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
   padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
-body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid #ff6533; outline-offset: 4px; }
+body.tcc-sistema .caso-caixa-botao:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 /* cartão magenta (bg-roxo): título em branco, o texto em tinta ficava ilegível */
-body.tcc-sistema .variavel.bg-roxo .caso-caixa-botao { color: #fff; }
+body.tcc-sistema .variavel.bg-roxo .caso-caixa-botao { color: var(--neutro-claro); }
 body.tcc-sistema .caso-caixa-botao .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
 body.tcc-sistema .caso-caixa-texto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms ease; }
 body.tcc-sistema .caso-caixa-texto > div { overflow: hidden; min-height: 0; }
@@ -227,7 +227,7 @@ body.tcc-sistema .variavel.aberto .caso-caixa-texto { grid-template-rows: 1fr; }
 :root[data-tema="escuro"] body.tcc-sistema .cap-num,
 :root[data-tema="escuro"] body.tcc-sistema .case-num span,
 :root[data-tema="escuro"] body.tcc-sistema .variavel:not(.bg-roxo) .caso-caixa-botao,
-:root[data-tema="escuro"] body.tcc-sistema .premios li { color: #26030a; }
+:root[data-tema="escuro"] body.tcc-sistema .premios li { color: var(--red-escuro); }
 
 /* Diagnóstico (páginas de caso): cada cartão abre no próprio lugar, como o Objective do TCC */
 body.tcc-sistema .pder { align-items: start; }
@@ -238,7 +238,7 @@ body.tcc-sistema .pder-cabeca {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; border: 0; cursor: pointer; text-align: left;
 }
-body.tcc-sistema .pder-cabeca:focus-visible { outline: 3px solid #ff6533; outline-offset: 3px; }
+body.tcc-sistema .pder-cabeca:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 body.tcc-sistema .pder-cabeca .caso-seta { position: relative; left: auto; top: auto; flex: none; zoom: .6; }
 body.tcc-sistema .pder-texto-dentro p { opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 240ms ease; }
 body.tcc-sistema .pder-item.aberto .pder-texto-dentro p { opacity: 1; visibility: visible; }
@@ -258,18 +258,18 @@ body.tcc-sistema .case-lead { margin-top: -4px; }
 
 /* Caixa de abertura dos cases: mesma base da First Box Info do TCC.
    Título, descrição em Space Mono, pílulas (categoria e reconhecimento) e palavras-chave. */
-.caixa-caso { display: grid; width: 1250px; margin: 18px 0 0; padding: 18px; box-sizing: border-box; background: #fff; border-radius: 20px; color: #10121b; }
+.caixa-caso { display: grid; width: 1250px; margin: 18px 0 0; padding: 18px; box-sizing: border-box; background: var(--neutro-claro); border-radius: 20px; color: var(--case-text); }
 .caixa-caso .voltar { justify-self: start; margin-bottom: 22px; }
 .caixa-caso .cx-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; }
 .caixa-caso h1 { margin: 0; position: relative; top: -16px; font: 700 64px/77px "Space Mono", monospace; letter-spacing: 0; color: inherit; }
 .caixa-caso h1 em { font-style: normal; }
 .caixa-caso .cx-pilulas { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; max-width: 480px; }
-.caixa-caso .cx-pilula { margin: 0; display: inline-flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; border-radius: 200px; background: #cbee2f; color: #10121b; font: 400 21px/30px "Space Mono", sans-serif; }
+.caixa-caso .cx-pilula { margin: 0; display: inline-flex; align-items: center; min-height: 55px; box-sizing: border-box; padding: 8px 21px; border-radius: 200px; background: var(--lime-claro); color: var(--case-text); font: 400 21px/30px "Space Mono", sans-serif; }
 body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; color: inherit; }
 .caixa-caso .case-lead strong { font-weight: 700; color: inherit; }
 .caixa-caso .cx-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 0; padding: 0; list-style: none; }
-.caixa-caso .cx-tags li { padding: 8px 18px; border-radius: 160px; background: #ff6533; color: #10121b; font: 400 19.2px/27.8px "Space Mono", sans-serif; }
-:root[data-tema="escuro"] .caixa-caso { background: #5e012e; color: #fff; }
+.caixa-caso .cx-tags li { padding: 8px 18px; border-radius: 160px; background: var(--orange); color: var(--case-text); font: 400 19.2px/27.8px "Space Mono", sans-serif; }
+:root[data-tema="escuro"] .caixa-caso { background: var(--pink-escuro); color: var(--neutro-claro); }
 @media (max-width: 1099px) {
   .caixa-caso { width: auto; margin: 8px 8px 0; padding: 24px 20px; }
   .caixa-caso .cx-cabeca { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
@@ -280,11 +280,11 @@ body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; fon
 
 /* Caixa de abertura da pesquisa de mestrado (Figma 181:219): 1250 wide, posições fixas no desktop; altura ampliada para o texto de introdução. */
 @media (min-width: 1100px) {
-  body.tcc-sistema .caixa-research { position: relative; width: 1250px; height: 630px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: #26030a; }
+  body.tcc-sistema .caixa-research { position: relative; width: 1250px; height: 630px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: var(--red-escuro); }
   body.tcc-sistema .caixa-research h1 { position: absolute; left: 38px; top: 36px; margin: 0; font: 700 70px/66.5px "Space Mono", monospace; color: inherit; white-space: nowrap; }
-  body.tcc-sistema .caixa-research .cx-pilula-1 { position: absolute; left: 866px; top: 16px; width: 371px; height: 49px; min-height: 0; margin: 0; padding: 10px 20px; box-sizing: border-box; display: flex; align-items: center; border-radius: 175.95px; background: #cbee2f; color: #26030a; font: 700 20px/29px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-research .cx-pilula-1 { position: absolute; left: 866px; top: 16px; width: 371px; height: 49px; min-height: 0; margin: 0; padding: 10px 20px; box-sizing: border-box; display: flex; align-items: center; border-radius: 175.95px; background: var(--lime-claro); color: var(--red-escuro); font: 700 20px/29px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-research .cx-tags { position: absolute; left: 0; top: 548px; margin: 0; padding: 0; list-style: none; }
-  body.tcc-sistema .caixa-research .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #26030a; font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-research .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-research .cx-tags li:nth-child(1) { left: 38px; width: 156px; padding: 8px 16px; }
   body.tcc-sistema .caixa-research .cx-tags li:nth-child(2) { left: 204px; width: 270px; padding: 8px 19px; }
   body.tcc-sistema .caixa-research .cx-tags li:nth-child(3) { left: 484px; width: 104px; padding: 8px 14px; }
@@ -292,17 +292,17 @@ body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; fon
   body.tcc-sistema .caixa-research .case-lead { position: absolute; left: 38px; top: 188px; width: 1070px; margin: 0; max-width: none; font: 400 30px/36px "Space Mono", monospace; color: inherit; }
   body.tcc-sistema .caixa-research .case-lead strong { font-weight: 700; color: inherit; }
 }
-:root[data-tema="escuro"] body.tcc-sistema .caixa-research { color: #fff; }
+:root[data-tema="escuro"] body.tcc-sistema .caixa-research { color: var(--neutro-claro); }
 body.tcc-sistema .caixa-research h1 em { font-weight: 700; }
 
 /* Caixa de abertura da Territories (Figma 181:267): 1250 x 395, posições fixas no desktop. */
 @media (min-width: 1100px) {
-  body.tcc-sistema .caixa-territories { position: relative; width: 1250px; height: 395px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: #26030a; }
+  body.tcc-sistema .caixa-territories { position: relative; width: 1250px; height: 395px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: var(--red-escuro); }
   body.tcc-sistema .caixa-territories h1 { position: absolute; left: 38px; top: 35px; width: 923px; margin: 0; font: 700 70px/66.5px "Space Mono", monospace; color: inherit; }
   body.tcc-sistema .caixa-territories h1 em { font-weight: 700; }
-  body.tcc-sistema .caixa-territories .cx-pilula-1 { position: absolute; left: 1061px; top: 16px; width: 176px; height: 49px; min-height: 0; margin: 0; padding: 10px 20px; box-sizing: border-box; display: flex; align-items: center; border-radius: 175.95px; background: #cbee2f; color: #26030a; font: 700 20px/29px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-territories .cx-pilula-1 { position: absolute; left: 1061px; top: 16px; width: 176px; height: 49px; min-height: 0; margin: 0; padding: 10px 20px; box-sizing: border-box; display: flex; align-items: center; border-radius: 175.95px; background: var(--lime-claro); color: var(--red-escuro); font: 700 20px/29px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-territories .cx-tags { position: absolute; left: 0; top: 316px; margin: 0; padding: 0; list-style: none; }
-  body.tcc-sistema .caixa-territories .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #26030a; font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-territories .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-territories .cx-tags li:nth-child(1) { left: 38px; width: 181px; padding: 8px 18px; }
   body.tcc-sistema .caixa-territories .cx-tags li:nth-child(2) { left: 229px; width: 144px; padding: 8px 19px; }
   body.tcc-sistema .caixa-territories .cx-tags li:nth-child(3) { left: 383px; width: 243px; padding: 8px 16px; }
@@ -310,42 +310,42 @@ body.tcc-sistema .caixa-research h1 em { font-weight: 700; }
   body.tcc-sistema .caixa-territories .cx-tags li:nth-child(5) { left: 808px; width: 160px; padding: 8px 14px; }
   body.tcc-sistema .caixa-territories .case-lead { position: absolute; left: 38px; top: 193px; width: 1199px; margin: 0; max-width: none; font: 400 28px/33.6px "Space Mono", monospace; color: inherit; }
 }
-:root[data-tema="escuro"] body.tcc-sistema .caixa-territories { color: #fff; }
+:root[data-tema="escuro"] body.tcc-sistema .caixa-territories { color: var(--neutro-claro); }
 
 /* Caixa de abertura da Sensa! (Figma 183:300): 1250 x 310, posições fixas no desktop. */
 @media (min-width: 1100px) {
-  body.tcc-sistema .caixa-sensa { position: relative; width: 1250px; height: 310px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: #26030a; }
+  body.tcc-sistema .caixa-sensa { position: relative; width: 1250px; height: 310px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: var(--red-escuro); }
   body.tcc-sistema .caixa-sensa h1 { position: absolute; left: 38px; top: 35px; width: 258px; margin: 0; font: 700 70px/77px "Space Mono", monospace; color: inherit; white-space: nowrap; }
   body.tcc-sistema .caixa-sensa h1 em { font-weight: 700; }
   body.tcc-sistema .caixa-sensa .cx-pilula { position: absolute; margin: 0; min-height: 0; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; }
-  body.tcc-sistema .caixa-sensa .cx-pilula-1 { left: 1042px; top: 16px; width: 195px; height: 49px; padding: 10px 20px; border-radius: 175.95px; background: #cbee2f; color: #26030a; font: 700 20px/29px "Space Mono", sans-serif; }
-  body.tcc-sistema .caixa-sensa .cx-pilula-2 { left: 921px; top: 74px; width: 316px; height: 40px; padding: 10px 20px; border-radius: 138.85px 138.3px 138.3px 138.3px; background: #1a3a06; color: #cbee2f; font: 400 14px/20.3px "Space Mono", sans-serif; }
+  body.tcc-sistema .caixa-sensa .cx-pilula-1 { left: 1042px; top: 16px; width: 195px; height: 49px; padding: 10px 20px; border-radius: 175.95px; background: var(--lime-claro); color: var(--red-escuro); font: 700 20px/29px "Space Mono", sans-serif; }
+  body.tcc-sistema .caixa-sensa .cx-pilula-2 { left: 921px; top: 74px; width: 316px; height: 40px; padding: 10px 20px; border-radius: 138.85px 138.3px 138.3px 138.3px; background: #1a3a06; color: var(--lime-claro); font: 400 14px/20.3px "Space Mono", sans-serif; }
   body.tcc-sistema .caixa-sensa .cx-tags { position: absolute; left: 0; top: 226px; margin: 0; padding: 0; list-style: none; }
-  body.tcc-sistema .caixa-sensa .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #26030a; font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-sensa .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-sensa .cx-tags li:nth-child(1) { left: 38px; width: 209px; padding: 8px 18px; }
   body.tcc-sistema .caixa-sensa .cx-tags li:nth-child(2) { left: 252px; width: 107px; padding: 8px 14px; }
   body.tcc-sistema .caixa-sensa .cx-tags li:nth-child(3) { left: 366px; width: 308px; padding: 8px 19px; }
   body.tcc-sistema .caixa-sensa .case-lead { position: absolute; left: 38px; top: 129px; width: 1166px; margin: 0; max-width: none; font: 400 30px/36px "Space Mono", monospace; color: inherit; }
   body.tcc-sistema .caixa-sensa .case-lead strong { font-weight: 400; }
 }
-:root[data-tema="escuro"] body.tcc-sistema .caixa-sensa { color: #fff; }
+:root[data-tema="escuro"] body.tcc-sistema .caixa-sensa { color: var(--neutro-claro); }
 
 /* Caixa de abertura da Rudauana (Figma 183:315): 1250 x 355, posições fixas no desktop. */
 @media (min-width: 1100px) {
-  body.tcc-sistema .caixa-rudauana { position: relative; width: 1250px; height: 355px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: #26030a; }
+  body.tcc-sistema .caixa-rudauana { position: relative; width: 1250px; height: 355px; margin: 18px 0 0; padding: 0; box-sizing: border-box; color: var(--red-escuro); }
   body.tcc-sistema .caixa-rudauana h1 { position: absolute; left: 38px; top: 35px; width: 343px; margin: 0; font: 700 70px/77px "Space Mono", monospace; color: inherit; white-space: nowrap; }
   body.tcc-sistema .caixa-rudauana .cx-pilula { position: absolute; margin: 0; min-height: 0; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; }
-  body.tcc-sistema .caixa-rudauana .cx-pilula-1 { left: 950px; top: 16px; width: 287px; height: 49px; padding: 10px 20px; border-radius: 175.95px; background: #cbee2f; color: #26030a; font: 700 20px/29px "Space Mono", sans-serif; }
-  body.tcc-sistema .caixa-rudauana .cx-pilula-2 { left: 826px; top: 74px; width: 411px; height: 40px; padding: 10px 20px; border-radius: 138.85px 138.3px 138.3px 138.3px; background: #1a3a06; color: #cbee2f; font: 400 14px/20.3px "Space Mono", sans-serif; }
+  body.tcc-sistema .caixa-rudauana .cx-pilula-1 { left: 950px; top: 16px; width: 287px; height: 49px; padding: 10px 20px; border-radius: 175.95px; background: var(--lime-claro); color: var(--red-escuro); font: 700 20px/29px "Space Mono", sans-serif; }
+  body.tcc-sistema .caixa-rudauana .cx-pilula-2 { left: 826px; top: 74px; width: 411px; height: 40px; padding: 10px 20px; border-radius: 138.85px 138.3px 138.3px 138.3px; background: #1a3a06; color: var(--lime-claro); font: 400 14px/20.3px "Space Mono", sans-serif; }
   body.tcc-sistema .caixa-rudauana .cx-tags { position: absolute; left: 0; top: 270px; margin: 0; padding: 0; list-style: none; }
-  body.tcc-sistema .caixa-rudauana .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: #ff6533; color: #26030a; font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
+  body.tcc-sistema .caixa-rudauana .cx-tags li { position: absolute; top: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 160px; background: var(--orange); color: var(--red-escuro); font: 400 19.2px/27.84px "Space Mono", sans-serif; white-space: nowrap; }
   body.tcc-sistema .caixa-rudauana .cx-tags li:nth-child(1) { left: 38px; width: 232px; padding: 8px 18px; }
   body.tcc-sistema .caixa-rudauana .cx-tags li:nth-child(2) { left: 280px; width: 182px; padding: 8px 19px; }
   body.tcc-sistema .caixa-rudauana .cx-tags li:nth-child(3) { left: 472px; width: 255px; padding: 8px 16px; }
   body.tcc-sistema .caixa-rudauana .cx-tags li:nth-child(4) { left: 737px; width: 363px; padding: 8px 16px; }
   body.tcc-sistema .caixa-rudauana .case-lead { position: absolute; left: 38px; top: 137px; width: 1166px; margin: 0; max-width: none; font: 400 30px/36px "Space Mono", monospace; color: inherit; }
 }
-:root[data-tema="escuro"] body.tcc-sistema .caixa-rudauana { color: #fff; }
+:root[data-tema="escuro"] body.tcc-sistema .caixa-rudauana { color: var(--neutro-claro); }
 
 /* Etiquetas e pílulas do cabeçalho: Space Mono é mais larga que a fonte anterior; tamanho ajustado para caber nas caixas posicionadas */
 body.tcc-sistema .caixa-caso .cx-tags li { font-size: 16px !important; line-height: 22px !important; letter-spacing: -.01em; white-space: nowrap; }

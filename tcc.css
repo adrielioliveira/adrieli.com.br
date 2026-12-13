@@ -7,7 +7,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Módulo de projetos: não rola com a página */
 .tcc-lateral { position: static; }
-.tcc-modulo { position: relative; width: 640px; height: 1065px; margin-top: 0; background: #fff; border-radius: 20px; box-sizing: border-box; }
+.tcc-modulo { position: relative; width: 640px; height: 1065px; margin-top: 0; background: var(--neutro-claro); border-radius: 20px; box-sizing: border-box; }
 .tcc-voltar {
   position: absolute; left: 486px; top: 16px; width: 141px; height: 43px;
   display: grid; place-items: center; border-radius: 10000px; background: var(--orange);
@@ -31,7 +31,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Galeria: 1280px, 15px de margem à esquerda e à direita */
 .tcc-galeria { width: 1280px; box-sizing: border-box; padding: 16px 15px 0; }
-.tcc-barra { position: relative; width: 1250px; height: 40px; margin-bottom: 8px; background: #fff; border-radius: 20px; }
+.tcc-barra { position: relative; width: 1250px; height: 40px; margin-bottom: 8px; background: var(--neutro-claro); border-radius: 20px; }
 .tcc-barra a, .tcc-barra button {
   position: absolute; top: 7px; height: 33px; display: flex; align-items: center; justify-content: center;
   margin: -3px; box-sizing: border-box; border: 3px solid transparent; background-clip: padding-box; border-radius: 999px; padding: 0; cursor: pointer; text-decoration: none; /* a borda transparente amplia só a área clicável (alvo de 24px) */
@@ -50,7 +50,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .tcc-tema-lua { left: 31px; }
 
 /* Caixa de informações do caso */
-.caixa-info { position: relative; width: 1250px; height: 350px; box-sizing: border-box; background: #fff; border-radius: 20px; }
+.caixa-info { position: relative; width: 1250px; height: 350px; box-sizing: border-box; background: var(--neutro-claro); border-radius: 20px; }
 .caixa-info h1 { position: absolute; left: 18px; top: 36px; width: 544px; margin: 0; font: 700 64px/77px "Space Mono", monospace; color: var(--case-text); letter-spacing: 0; }
 .caixa-info h1 em { font-style: normal; }
 .caixa-info .titulo-formal { position: absolute; left: 18px; top: 138px; width: 750px; margin: 0; max-width: none; font: 400 28px/35px "Space Mono", monospace; font-style: normal; color: #000; }
@@ -74,7 +74,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 /* Caixas das seções (mesmo estilo de cartão do Figma) */
 .tcc-novo .capitulo.caixa {
   width: 1250px; max-width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 18px;
-  background: #fff; border: 0; border-radius: 20px;
+  background: var(--neutro-claro); border: 0; border-radius: 20px;
 }
 .tcc-novo .capitulo .cap-grid { display: block; max-width: none; }
 .tcc-novo .capitulo.caixa.caixa-diagnostico { margin-top: 8px; padding-bottom: 15px; }
@@ -118,7 +118,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .pder-item p { margin: 30px 0 0; font: 400 14.07px/20px "Urbanist", sans-serif; color: inherit; }
 
 /* Rodapé dentro da galeria */
-.tcc-novo .rodape-simples { width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: #fff; border-radius: 20px; }
+.tcc-novo .rodape-simples { width: 1250px; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; background: var(--neutro-claro); border-radius: 20px; }
 
 /* Desktop: canvas de 1920px, reduzido com zoom (--z) para caber na janela.
    A página não rola: a barra lateral (640px) é fixa e estática, e a galeria (1280px) é o único elemento que rola. */
@@ -168,9 +168,9 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .caixa-info h1, :root[data-tema="escuro"] .caixa-info .titulo-formal, :root[data-tema="escuro"] .caixa-info .case-meta dd,
 :root[data-tema="escuro"] .tcc-novo .cap-cabeca h2, :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-cabeca p,
 :root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .cap-corpo > p, :root[data-tema="escuro"] .tcc-novo .rng-num,
-:root[data-tema="escuro"] .tcc-novo .amostra-destaque, :root[data-tema="escuro"] .tcc-novo .amostra-rotulo { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .amostra-destaque, :root[data-tema="escuro"] .tcc-novo .amostra-rotulo { color: var(--neutro-claro); }
 :root[data-tema="escuro"] .caixa-info .case-meta dd { color: var(--case-text); }
-:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: #fff; color: #fff; }
+:root[data-tema="escuro"] .tcc-ano, :root[data-tema="escuro"] .tcc-titulo, :root[data-tema="escuro"] .tcc-linha { border-color: var(--neutro-claro); color: var(--neutro-claro); }
 :root[data-tema="escuro"] .tcc-pilula { background: var(--orange); }
 :root[data-tema="escuro"] .tcc-item[aria-current="page"] .tcc-pilula { background: var(--red-escuro); }
 
@@ -184,11 +184,11 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .tcc-novo .checagens li,
 :root[data-tema="escuro"] .tcc-novo .especime p,
 :root[data-tema="escuro"] .tcc-novo .btn-escuro,
-:root[data-tema="escuro"] .pular { color: #fff; }
+:root[data-tema="escuro"] .pular { color: var(--neutro-claro); }
 :root[data-tema="escuro"] .tcc-novo .capitulo .cap-corpo,
 :root[data-tema="escuro"] .tcc-novo .capitulo .sim-grade figcaption,
 :root[data-tema="escuro"] .tcc-novo .capitulo .leitura-tecnica strong,
-:root[data-tema="escuro"] .tcc-novo .capitulo .g-item figcaption strong { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .capitulo .g-item figcaption strong { color: var(--neutro-claro); }
 
 /* Celular e telas menores que a galeria */
 @media (max-width: 1099px) {
@@ -274,7 +274,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Figma 71:101 — caixa Context (01): 1250 x 665, com etapas em escada */
-.tcc-contexto { position: relative; box-sizing: border-box; width: 1250px; height: 665px; margin: 8px 0 0; background: #fff; border-radius: 20px; }
+.tcc-contexto { position: relative; box-sizing: border-box; width: 1250px; height: 665px; margin: 8px 0 0; background: var(--neutro-claro); border-radius: 20px; }
 .tcc-contexto-cabeca { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 16px; }
 .tcc-contexto .cap-num { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; background: var(--section-badge); color: var(--red-escuro); font: 700 17.6px/21px "Urbanist", sans-serif; }
 .tcc-contexto h2 { margin: 0; font: 700 40px/71px "Space Mono", monospace; color: var(--red-escuro); }
@@ -283,7 +283,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-etapa { position: absolute; width: 500px; height: 80px; box-sizing: border-box; padding: 0 25px; border-radius: 25px; display: flex; align-items: center; font: 600 34px/48px "Urbanist", sans-serif; }
 .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 :root[data-tema="escuro"] .tcc-contexto { background: var(--pink-escuro); }
-:root[data-tema="escuro"] .tcc-contexto h2, :root[data-tema="escuro"] .tcc-contexto-sub, :root[data-tema="escuro"] .tcc-contexto-texto { color: #fff; }
+:root[data-tema="escuro"] .tcc-contexto h2, :root[data-tema="escuro"] .tcc-contexto-sub, :root[data-tema="escuro"] .tcc-contexto-texto { color: var(--neutro-claro); }
 @media (max-width: 1099px) {
   .tcc-contexto { width: 100%; height: auto; padding: 16px 16px 24px; }
   .tcc-contexto > * { position: static !important; left: auto !important; top: auto !important; width: auto; }
@@ -299,7 +299,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1292px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: var(--red-escuro); }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
 }
-:root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .caixa-diagnostico .nota { color: var(--neutro-claro); }
 .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 8px; }
 
 /* ===== Figma 71:101 — posições exatas (desktop, ≥1100px). Coordenadas do próprio nó. ===== */
@@ -411,8 +411,8 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-paleta .paleta-pilulas h3 { color: var(--neutro-claro); }
 }
 :root[data-tema="escuro"] .tcc-paleta .cap-cabeca > p, :root[data-tema="escuro"] .tcc-paleta .cap-corpo > p,
-:root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: #fff; }
-:root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca h2 { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p { color: var(--neutro-claro); }
+:root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca h2 { color: var(--neutro-claro); }
 
 /* Caixas da Context (Objective, Framework, Founding criterion): uma aberta por vez; as de baixo descem */
 @media (min-width: 1100px) {
@@ -442,7 +442,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-seta-abre { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 .tcc-seta-abre img { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
 .tcc-seta-abre .tcc-seta-pilula { -webkit-mask-image: radial-gradient(circle at 36px 25.9px, transparent 14.5px, #000 15.5px); mask-image: radial-gradient(circle at 36px 25.9px, transparent 14.5px, #000 15.5px); }
-.tcc-seta-setinha { position: absolute; left: 26.34px; top: 15.83px; width: 19.3px; height: 20.2px; background: var(--seta-cor, #26030a); -webkit-mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; }
+.tcc-seta-setinha { position: absolute; left: 26.34px; top: 15.83px; width: 19.3px; height: 20.2px; background: var(--seta-cor, var(--red-escuro)); -webkit-mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; mask: url(assets/tcc/seta-setinha.svg) no-repeat center / 100% 100%; }
 .tcc-etapa-abre[data-caixa="1"], .tcc-etapa-abre[data-caixa="2"] { --seta-cor: var(--peri-escuro); }
 .tcc-etapa-abre[data-caixa="3"] { --seta-cor: var(--peri-claro); }
 .tcc-pal-pilula { --seta-cor: var(--red-escuro); }
@@ -501,7 +501,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .ler-acess:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .tcc-novo .acess-texto { margin-top: 8px; color: var(--red-escuro); font: 400 14px/20px "Urbanist", sans-serif; }
 .tcc-novo .acess-texto[hidden] { display: none; }
-:root[data-tema="escuro"] .tcc-novo .acess-texto { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .acess-texto { color: var(--neutro-claro); }
 :root[data-tema="escuro"] .tcc-novo .ler-acess { background: var(--neutro-claro); color: var(--red-escuro); }
 
 }
@@ -555,11 +555,11 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-paleta .pp-rotulo b,
 .tcc-paleta .pp-rotulo .pp-nota,
 .tcc-paleta .pp-legenda,
-.tcc-paleta .pp-topo h3 { color: #fff; }
-.tcc-paleta .pp-rotulo .pp-nota i { background: #fff; color: var(--pink-escuro); }
-.tcc-paleta .pp-rotulo .pp-nota i.falha { background: transparent; color: #fff; border-color: #fff; }
-.tcc-paleta .pp-sims button { color: #fff; background: transparent; border: 1.5px solid #fff; }
-.tcc-paleta .pp-sims button[aria-pressed="true"] { background: #fff; color: var(--pink-escuro); border-color: #fff; }
+.tcc-paleta .pp-topo h3 { color: var(--neutro-claro); }
+.tcc-paleta .pp-rotulo .pp-nota i { background: var(--neutro-claro); color: var(--pink-escuro); }
+.tcc-paleta .pp-rotulo .pp-nota i.falha { background: transparent; color: var(--neutro-claro); border-color: var(--neutro-claro); }
+.tcc-paleta .pp-sims button { color: var(--neutro-claro); background: transparent; border: 1.5px solid var(--neutro-claro); }
+.tcc-paleta .pp-sims button[aria-pressed="true"] { background: var(--neutro-claro); color: var(--pink-escuro); border-color: var(--neutro-claro); }
 .tcc-paleta .pp-legenda { max-width: none; width: 100%; }
 
 /* Galeria do Launch (desktop): mosaico de três colunas, ocupando a largura toda da caixa */
@@ -660,7 +660,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1292px !important; }
 }
 
-/* Porcentagens da survey (Diagnosis): o % tem o mesmo tamanho, peso e cor do número, Urbanist 700 80px #26030A */
+/* Porcentagens da survey (Diagnosis): o % tem o mesmo tamanho, peso e cor do número, Urbanist 700 80px var(--red-escuro) */
 .tcc-novo .rng-num small { font-size: inherit; font-weight: inherit; color: inherit; }
 
 /* Caixa de fotos (Figma 176:159): grade de 3 colunas e 4 linhas, 8 células por módulo.
@@ -669,7 +669,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .foto-caixa {
   --linha: 180px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: stretch;
-  gap: 8px; padding: 5px; box-sizing: border-box; background: #fff; border-radius: 20px; margin-bottom: 5px;
+  gap: 8px; padding: 5px; box-sizing: border-box; background: var(--neutro-claro); border-radius: 20px; margin-bottom: 5px;
 }
 .foto-caixa > .foto-celula { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: 20px; background: var(--peri); }
 .foto-caixa > .foto-celula img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -692,14 +692,14 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .foto-caixa > .foto-celula.foto-vazia { aspect-ratio: auto; min-height: var(--linha); }
 
 /* Botão de acessibilidade sobre cada foto; o texto abre numa janela (dialog). */
-.foto-caixa > .foto-celula > .foto-pilula { position: absolute; left: 14px; bottom: 14px; z-index: 1; margin: 0; border: 0; border-radius: 999px; padding: 6px 16px; background: var(--red-escuro); color: #fff; font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
+.foto-caixa > .foto-celula > .foto-pilula { position: absolute; left: 14px; bottom: 14px; z-index: 1; margin: 0; border: 0; border-radius: 999px; padding: 6px 16px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
 .foto-caixa > .foto-celula > .foto-pilula:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.acess-dialog { width: min(640px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--red-escuro); box-shadow: 0 24px 60px rgb(38 3 10 / .35); }
+.acess-dialog { width: min(640px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; background: var(--neutro-claro); color: var(--red-escuro); box-shadow: 0 24px 60px rgb(38 3 10 / .35); }
 .acess-dialog::backdrop { background: rgb(38 3 10 / .6); }
 .acess-dialog-corpo { padding: 28px; box-sizing: border-box; }
 .acess-titulo { margin: 0 0 12px; font: 700 20px/26px "Urbanist", sans-serif; color: var(--red-escuro); }
 .acess-corpo { font: 400 17px/25px "Urbanist", sans-serif; color: var(--red-escuro); }
-.acess-fechar { margin-top: 20px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--red-escuro); color: #fff; font: 600 15px/22px "Urbanist", sans-serif; cursor: pointer; }
+.acess-fechar { margin-top: 20px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--red-escuro); color: var(--neutro-claro); font: 600 15px/22px "Urbanist", sans-serif; cursor: pointer; }
 .acess-fechar:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .acess-dialog { position: fixed; top: 50%; left: 50%; right: auto; bottom: auto; margin: 0; transform: translate(-50%, -50%); }
 
@@ -739,7 +739,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
   .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tcc-novo .capitulo--pessoas .pessoas-figura { width: auto; justify-self: stretch; }
 }
-:root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-lead, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead), :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-guia p, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-figura figcaption { color: #fff; }
+:root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-lead, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead), :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-guia p, :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-figura figcaption { color: var(--neutro-claro); }
 :root[data-tema="escuro"] .tcc-novo .capitulo--pessoas .pessoas-guia a { color: var(--lime-claro); }
 .tcc-novo .capitulo--pessoas .pessoas-figura .slot-img.capa-guia { position: static; aspect-ratio: auto; height: auto; overflow: visible; background: none; }
 .tcc-novo .capitulo--pessoas .pessoas-guia em { font-family: "Urbanist", sans-serif; font-style: normal; font-weight: 600; }
@@ -771,13 +771,13 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 /* Evidence → Result (Piece vs. simulations), no layout de referência: evidência com dados em lima; resultado em Forest */
 .pagina-cor .ev-res { display: grid; gap: 12px; margin-top: 28px; }
 .pagina-cor .ev-card { display: grid; gap: 22px; border-radius: 20px; padding: 18px; min-width: 0; }
-.pagina-cor .ev-card--evidencia { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--papel); border: 1.5px solid var(--linha); color: #183900; }
-.pagina-cor .ev-card--resultado { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; background: #183900; color: #CBEE2F; }
+.pagina-cor .ev-card--evidencia { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--papel); border: 1.5px solid var(--linha); color: var(--lime); }
+.pagina-cor .ev-card--resultado { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; background: var(--lime); color: var(--lime-claro); }
 .pagina-cor .ev-rotulo { display: flex; align-items: center; gap: 10px; font: 700 13px/16px "Urbanist", sans-serif; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 14px; }
 .pagina-cor .ev-num { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; flex: none; letter-spacing: 0; }
 .pagina-cor .ev-titulo { font: 700 clamp(22px, 2.4vw, 30px)/1.15 "Space Mono", monospace; letter-spacing: -.04em; margin: 0 0 14px; }
 .pagina-cor .ev-texto p { font: 400 18px/25px "Urbanist", sans-serif; margin: 0; }
-.pagina-cor .ev-dados { background: #CBEE2F; color: #183900; border-radius: 16px; padding: 18px; display: grid; align-content: center; gap: 16px; }
+.pagina-cor .ev-dados { background: var(--lime-claro); color: var(--lime); border-radius: 16px; padding: 18px; display: grid; align-content: center; gap: 16px; }
 .pagina-cor .ev-dados-titulo { font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .13em; text-transform: uppercase; }
 .pagina-cor .ev-metrica + .ev-metrica { border-top: 1px solid #18390050; padding-top: 14px; }
 .pagina-cor .ev-valor { display: block; font: 700 clamp(30px, 3.6vw, 52px)/1 "Space Mono", monospace; letter-spacing: -.06em; white-space: nowrap; }
@@ -788,17 +788,17 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 /* Galeria de vídeos e imagens: células menores, todas dentro da caixa */
 .pagina-cor #videos .foto-caixa { grid-auto-rows: 150px; }
 .pagina-cor #videos .foto-caixa > .foto-celula { aspect-ratio: auto; }
-:root[data-tema="escuro"] .pagina-cor .ev-card--evidencia { color: #FFFFFF; }
+:root[data-tema="escuro"] .pagina-cor .ev-card--evidencia { color: var(--neutro-claro); }
 
-/* Cartões em Mulberry (Masters): texto e ícones em rosa-claro, par permitido com #870842 */
-.variavel.bg-roxo { color: #FEB3D2; }
-.variavel.bg-roxo svg * { stroke: #FEB3D2; }
+/* Cartões em Mulberry (Masters): texto e ícones em rosa-claro, par permitido com var(--pink) */
+.variavel.bg-roxo { color: var(--pink-claro); }
+.variavel.bg-roxo svg * { stroke: var(--pink-claro); }
 /* Nota de rodapé da seção de diagnóstico: 12px (piso de 11px) e largura para a quebra de linha */
 .pagina-cor .caixa-diagnostico .cap-corpo > p.nota-pequena { font: 400 12px/16px "Urbanist", sans-serif; width: 260px; }
 
-/* Títulos e textos dos cartões Mulberry (Masters) em rosa-claro, par permitido com #870842 */
-.variavel.bg-roxo h3, .variavel.bg-roxo p { color: #FEB3D2; }
-.capitulo .variavel.bg-roxo h3, .capitulo .variavel.bg-roxo p { color: #FEB3D2 !important; }
+/* Títulos e textos dos cartões Mulberry (Masters) em rosa-claro, par permitido com var(--pink) */
+.variavel.bg-roxo h3, .variavel.bg-roxo p { color: var(--pink-claro); }
+.capitulo .variavel.bg-roxo h3, .capitulo .variavel.bg-roxo p { color: var(--pink-claro) !important; }
 
 /* Pessoas: sem a capa; dados ocupam a largura do bloco com 18px de margem */
 .tcc-novo .capitulo--pessoas .cap-grid { grid-template-columns: minmax(0, 1fr); }
