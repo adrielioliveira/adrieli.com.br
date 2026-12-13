@@ -162,17 +162,18 @@ body.tcc-sistema .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 
 /* Celular: cartões ocupam a largura da galeria */
 @media (max-width: 1099px) {
-  body.tcc-sistema .case-hero { margin: 8px 8px 0; padding: 24px 20px; }
+  /* a galeria já tem 8px de padding: borda de 8px no celular, como na home e na barra */
+  body.tcc-sistema .case-hero { margin: 8px 0 0; padding: 24px 20px; }
   body.tcc-sistema .case-hero h1 { font-size: clamp(2rem, 9.5vw, 2.8rem); line-height: 1.02; }
   body.tcc-sistema .case-lead { font-size: 20px; line-height: 27px; }
   body.tcc-sistema .case-meta > div { min-width: 0; width: 100%; }
-  body.tcc-sistema .creditos { margin-inline: 8px; padding: 18px 20px; }
-  body.tcc-sistema .capitulo { margin-inline: 8px; padding: 26px 18px; }
+  body.tcc-sistema .creditos { margin-inline: 0; padding: 18px 20px; }
+  body.tcc-sistema .capitulo { margin-inline: 0; padding: 26px 18px; }
   body.tcc-sistema .cap-cabeca h2 { font-size: clamp(24px, 7.2vw, 30px); line-height: 36px; }
   body.tcc-sistema .cap-cabeca p { font-size: 20px; line-height: 27px; }
   body.tcc-sistema .pder { grid-template-columns: 1fr; }
-  body.tcc-sistema .proximo { margin-inline: 8px; padding: 24px 22px; }
-  body.tcc-sistema .rodape-simples { margin-inline: 8px; }
+  body.tcc-sistema .proximo { margin-inline: 0; padding: 24px 22px; }
+  body.tcc-sistema .rodape-simples { margin-inline: 0; }
 }
 
 /* 404: sem a lateral; o cabeçalho e a galeria ficam centralizados no canvas */
@@ -271,7 +272,7 @@ body.tcc-sistema .caixa-caso .case-lead { margin: 30px 0 0; max-width: none; fon
 .caixa-caso .cx-tags li { padding: 8px 18px; border-radius: 160px; background: var(--orange); color: var(--case-text); font: 400 19.2px/27.8px "Space Mono", sans-serif; }
 :root[data-tema="escuro"] .caixa-caso { background: var(--pink-escuro); color: var(--neutro-claro); }
 @media (max-width: 1099px) {
-  .caixa-caso { width: auto; margin: 8px 8px 0; padding: 24px 20px; }
+  .caixa-caso { width: auto; margin: 8px 0 0; padding: 24px 20px; }
   .caixa-caso .cx-cabeca { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .caixa-caso .cx-pilulas { align-items: flex-start; }
   .caixa-caso h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.05; }

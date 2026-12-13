@@ -429,3 +429,18 @@ if (!semMovimento && ponteiroFino) {
   window.addEventListener("scroll", atualizar, { passive: true });
   atualizar();
 })();
+
+// Vídeos das páginas de caso: só baixam e tocam quando chegam perto da tela.
+// Com autoplay, o navegador baixava todos antes da primeira rolagem (3 MB na Color First).
+(function () {
+  const videos = document.querySelectorAll("video[preload='none']");
+  if (!videos.length || !("IntersectionObserver" in window)) return;
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); }
+      else v.pause();
+    });
+  }, { rootMargin: "200px 0px" });
+  videos.forEach((v) => observador.observe(v));
+})();
