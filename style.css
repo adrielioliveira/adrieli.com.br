@@ -584,8 +584,8 @@ h2 em { font-size: 1.1em; }
 }
 
 @media (max-width: 600px) {
-  .hero { margin-inline: 8px; padding-top: 104px; border-radius: 0 0 30px 30px; }
-  .topo { padding: 8px 8px 0; }
+  .hero { margin-inline: var(--espaco-1); padding-top: 104px; border-radius: 0 0 30px 30px; }
+  .topo { padding: var(--espaco-1) var(--espaco-1) 0; }
   .hero-intro { font-size: .95rem; }
   .colagem { margin-top: 3rem; }
   .foto-card { border-radius: 18px; }
@@ -612,7 +612,7 @@ h2 em { font-size: 1.1em; }
   .grade-numerada li:nth-child(n) { border-right: 0; border-bottom: 1.5px solid var(--linha); }
   .grade-numerada li:last-child { border-bottom: 0; }
 
-  .contato { margin-inline: 8px; margin-bottom: 8px; border-radius: 30px; }
+  .contato { margin-inline: var(--espaco-1); margin-bottom: var(--espaco-1); border-radius: 30px; }
   .ad-bora { width: 90px; height: 90px; }
   .ad-bora b { font-size: 1.05rem; }
   .ad-carinho { width: 100px; height: 100px; }
@@ -874,7 +874,7 @@ h2 em { font-size: 1.1em; }
   .proj-meio { grid-column: span 1; }
 }
 @media (max-width: 600px) {
-  .case-hero { margin-inline: 8px; padding-top: 104px; border-radius: 0 0 30px 30px; }
+  .case-hero { margin-inline: var(--espaco-1); padding-top: 104px; border-radius: 0 0 30px 30px; }
   .pder, .grade-2, .grade-3 { grid-template-columns: 1fr; }
   .paleta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1402,7 +1402,7 @@ html.pausado *, html.pausado *::before, html.pausado *::after { animation-play-s
 /* margens laterais no celular: conteúdo nunca encosta na borda da tela */
 @media (max-width: 600px) {
   .creditos-faixa, .case-hero, .proximo, .rodape-simples { padding-left: 22px; padding-right: 22px; }
-  .case-hero { margin-left: 8px; margin-right: 8px; }
+  .case-hero { margin-left: var(--espaco-1); margin-right: var(--espaco-1); }
   .cap-corpo, .creditos, .capa-case, .proximo, .rodape-simples { width: auto; max-width: none; margin-left: 0; margin-right: 0; }
   .cap-grid { max-width: none; }
   .capa-case { margin-left: 22px; margin-right: 22px; }
@@ -1598,7 +1598,7 @@ h1, h2, h3 { overflow-wrap: normal; }
   :root:not([data-tema="escuro"]) body.pagina-paineis #contact { background: var(--lime); color: var(--lime-claro); border: 1px solid var(--lime-escuro); border-radius: 40px; margin: 4px; }
 }
 @media (max-width: 999px) {
-  :root:not([data-tema="escuro"]) body.pagina-paineis #contact { background: var(--lime); color: var(--lime-claro); border: 1px solid var(--lime-escuro); border-radius: 30px; margin: 0 8px 8px; }
+  :root:not([data-tema="escuro"]) body.pagina-paineis #contact { background: var(--lime); color: var(--lime-claro); border: 1px solid var(--lime-escuro); border-radius: 30px; margin: 0 var(--espaco-1) var(--espaco-1); }
 }
 
 /* Estilo do modelo (Figma do cliente): Space Mono itálico nas palavras de ênfase */
@@ -2180,7 +2180,7 @@ body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capit
 :root[data-tema="escuro"] .caixa-sobre { background: var(--pink-escuro); color: var(--neutro-claro); }
 :root[data-tema="escuro"] .caixa-sobre h1, :root[data-tema="escuro"] .caixa-sobre .cs-lead { color: var(--neutro-claro); }
 @media (max-width: 1099px) {
-  .caixa-sobre { height: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 20px; }
+  .caixa-sobre { height: auto; padding: var(--espaco-5) 20px; display: flex; flex-direction: column; gap: 20px; }
   .caixa-sobre .cs-texto { position: static; display: grid; gap: 16px; }
   .caixa-sobre h1 { position: static; font-size: 40px; line-height: 44px; white-space: normal; }
   .caixa-sobre .cs-lead { position: static; width: auto; font-size: 22px; line-height: 30px; }
@@ -2225,7 +2225,7 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
 @media (max-width: 1099px) {
   .premios-grade { grid-template-columns: 1fr; }
   .premio--span1, .premio--span2, .premio--span4 { grid-column: auto; flex-direction: column; }
-  .caixa-premios { padding: 18px; }
+  .caixa-premios { padding: var(--espaco-4); }
 }
 .pr-cabeca { margin: 0 0 18px; font: 700 40px/44px "Space Mono", monospace; color: inherit; }
 :root[data-tema="escuro"] .caixa-premios { color: var(--neutro-claro); }

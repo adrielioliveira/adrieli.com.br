@@ -1,4 +1,4 @@
-/* Tokens de cor do site (primitivos da paleta, ver DESIGN.md "Colours").
+/* Tokens do site: cores (primitivos da paleta, ver DESIGN.md "Colours") e escala de espaçamento.
    Carregado antes de style.css, prototipo.css e tcc.css em todas as páginas.
    Só valores: nomes de cor, não de papel. Os papéis (fundo, texto, destaque) ficam nos
    arquivos de cada layout, que referenciam estas variáveis. */
@@ -19,4 +19,6 @@
   --neutro-claro: #FFFFFF; --cream-soft: #F9F2ED; --canvas: #F1F1F1;
   /* Textos e acentos usados em um só lugar */
   --home-text: #212121; --case-text: #10121B; --palette-yellow: #F8D634; --section-badge: #BCF36C;
+  /* Escala de espaçamento do fluxo mobile (valores já usados no site; só mobile, canvas de desktop fica em px) */
+  --espaco-1: 8px; --espaco-2: 12px; --espaco-3: 16px; --espaco-4: 18px; --espaco-5: 24px; --espaco-6: 28px;
 }
