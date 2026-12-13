@@ -867,7 +867,7 @@ img {
 html.carregando { overflow: hidden; }
 html.carregando .loader {
   display: block; position: fixed; inset: 0; z-index: 1000;
-  background: var(--peri-claro); cursor: pointer;
+  background: var(--peri-claro); cursor: wait;
   --cel: clamp(92px, 13vw, 168px);
 }
 .loader-grade {

@@ -54,11 +54,14 @@ topButton?.addEventListener("click", () => {
   const loader = document.getElementById("loader");
   if (!loader) return;
   if (!raiz.classList.contains("carregando")) { loader.remove(); return; }
+  // Enquanto o loader está na tela, o conteúdo por baixo é inerte: Tab e Enter não chegam aos links
+  const fundo = [...document.body.children].filter((el) => el !== loader && el.tagName !== "SCRIPT");
+  fundo.forEach((el) => { el.inert = true; });
   function sair() {
     loader.classList.add("saindo");
     const status = document.getElementById("loader-status");
     if (status) status.textContent = "";
-    setTimeout(() => { raiz.classList.remove("carregando"); loader.remove(); }, 950);
+    setTimeout(() => { raiz.classList.remove("carregando"); loader.remove(); fundo.forEach((el) => { el.inert = false; }); }, 950);
   }
   const paginaCarregada = document.readyState === "complete"
     ? Promise.resolve()
