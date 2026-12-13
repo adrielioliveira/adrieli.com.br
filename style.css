@@ -2279,3 +2279,20 @@ body.pagina-sensa .lay-cabeca .lay-indice { color: var(--lime) !important; }
     @keyframes masters-etapa-acende { from { opacity: .25; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* Overdrive (A) nas páginas de caso: barra de leitura fina na base da janela, e os painéis de Sensa! e Rudauana! acendem conforme a rolagem. A Masters já tem a sua própria barra (acima). Sem suporte ou com movimento reduzido, a página fica estática e completa. */
+@supports (animation-timeline: view()) and (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* sticky dentro do main: no desktop o main é quem rola; no celular a janela rola, e o nearest aponta para ela */
+    body.tcc-novo:not(.pagina-masters) main#conteudo::after {
+      content: ""; display: block; position: sticky; bottom: 0; height: 3px; margin-top: -3px; z-index: 60;
+      background: var(--orange); transform-origin: left; transform: scaleX(0);
+      animation: caso-leitura linear both; animation-timeline: scroll(nearest);
+    }
+    body.pagina-sensa .lay-painel, body.pagina-rudauana .lay-painel {
+      animation: caso-painel-acende linear both; animation-timeline: view(); animation-range: entry 0% cover 40%;
+    }
+    @keyframes caso-leitura { to { transform: scaleX(1); } }
+    @keyframes caso-painel-acende { from { opacity: .25; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  }
+}
