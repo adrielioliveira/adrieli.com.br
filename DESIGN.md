@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Adrieli Both de Oliveira, portfolio
-description: Two layouts, one palette. The home is a grid of cards on a pale canvas (prototipo.css). The TCC case study is a fixed sidebar beside a scrolling gallery of white section cards (style.css + tcc.css).
+description: A colour-accessibility portfolio in two layouts and one palette. The home is a card grid on a pale canvas; every other page is a sidebar beside a scrolling gallery of white cards. Graphic and playful, but rigorous.
 colors:
   lime-light: "#CBEE2F"
   lime: "#183900"
@@ -28,266 +28,447 @@ colors:
   case-text: "#10121B"
   palette-yellow: "#F8D634"
   section-badge: "#BCF36C"
+  award-green: "#1A3A06"
 typography:
-  title-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 77px }
-  heading-mono: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 40px, lineHeight: 71px }
-  quote-mono: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 28px, lineHeight: 35px }
-  nav: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 27px }
-  lead: { fontFamily: Urbanist, fontWeight: 600, fontSize: 24px, lineHeight: 36px }
-  body: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 25px }
+  display: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 77px, letterSpacing: 0 }
+  display-fluid: { fontFamily: "Space Mono", fontWeight: 700, fontSize: "clamp(2.2rem, 9vw, 3rem)", lineHeight: 1.05, letterSpacing: 0 }
+  opening: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 28px, lineHeight: 35px }
+  opening-fluid: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 19px, lineHeight: 27px }
+  headline: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 40px, lineHeight: 52px }
+  headline-fluid: { fontFamily: "Space Mono", fontWeight: 700, fontSize: "clamp(24px, 7.2vw, 30px)", lineHeight: 36px }
+  section-lead: { fontFamily: Urbanist, fontWeight: 600, fontSize: 24px, lineHeight: 31px }
+  section-lead-fluid: { fontFamily: Urbanist, fontWeight: 600, fontSize: 20px, lineHeight: 27px }
+  body: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 1.65 }
+  body-fluid: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 1.55 }
   context-body: { fontFamily: Urbanist, fontWeight: 600, fontSize: 18px, lineHeight: 26px }
+  label: { fontFamily: Urbanist, fontWeight: 700, fontSize: 12px, lineHeight: 18px, letterSpacing: "0.12em" }
+  pill: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 15px, lineHeight: 22px }
+  tag: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 14px, lineHeight: 20px }
+  nav: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 27px }
   palette-pill: { fontFamily: Urbanist, fontWeight: 600, fontSize: 34px, lineHeight: 48px }
   meta: { fontFamily: "Space Grotesk", fontWeight: 400, fontSize: 20px, lineHeight: 1.2 }
 rounded:
   pill: 999px
   card: 20px
+  panel: 30px
+  large: 50px
   circle: 50%
+spacing:
+  "1": 8px
+  "2": 12px
+  "3": 16px
+  "4": 18px
+  "5": 24px
+  "6": 28px
+components:
+  pill-category: { backgroundColor: "{colors.lime-light}", textColor: "{colors.ink}", rounded: "{rounded.pill}", padding: "8px 16px", typography: "{typography.pill}" }
+  pill-award: { backgroundColor: "{colors.award-green}", textColor: "{colors.lime-light}", rounded: "{rounded.pill}", padding: "8px 16px" }
+  tag: { backgroundColor: "{colors.orange}", textColor: "{colors.ink}", rounded: "{rounded.pill}", padding: "6px 14px", typography: "{typography.tag}" }
+  nav-pill-info: { backgroundColor: "{colors.lime}", textColor: "{colors.lime-light}", rounded: "{rounded.pill}", padding: "0 18px", typography: "{typography.nav}" }
+  nav-pill-contact: { backgroundColor: "{colors.lime-light}", textColor: "{colors.lime}", rounded: "{rounded.pill}", padding: "0 18px", typography: "{typography.nav}" }
+  back-pill: { backgroundColor: "{colors.orange}", textColor: "{colors.ink}", rounded: "{rounded.pill}" }
+  section-card: { backgroundColor: "{colors.white}", textColor: "{colors.ink}", rounded: "{rounded.card}", padding: "24px 18px" }
+  section-badge: { backgroundColor: "{colors.section-badge}", textColor: "{colors.ink}", rounded: "{rounded.circle}", size: 51px }
+  next-project: { backgroundColor: "{colors.lime}", textColor: "{colors.lime-light}", rounded: "{rounded.card}", padding: "30px 18px" }
+  pder-button: { backgroundColor: "{colors.lime-light}", textColor: "{colors.lime}", rounded: "{rounded.panel}" }
 ---
 
-# Design system
+# Design System: Adrieli Both de Oliveira, portfolio
 
 ## Overview
 
-The portfolio belongs to a junior art director whose work is about accessibility in visual communication, specifically colour vision deficiency. The design makes the colour decisions visible and never lets decoration compete with the work.
+The portfolio belongs to a junior art director whose research is accessibility in visual communication, specifically how messages reach, or fail to reach, people with colour vision deficiency. The site has to prove that argument on itself: it is loud with colour, and every colour decision can be read, tested and explained. Colour never competes with the work, and it never carries meaning alone. The Color Perception control in every top bar lets any visitor see the page through a colour-vision simulation.
 
-Two layouts are documented here:
+### Creative direction
 
-- **Home** (`index.html`, `prototipo.css`, `home.js`). A card grid of research projects, a bio, a brand strip, a contact panel and a colour-perception invitation.
-- **TCC, "Color first."** (`color-first.html`, `style.css`, `tcc.css`, `script.js`). A fixed sidebar of chapter links beside a scrolling gallery: an info box, then numbered white section cards from 01 to 09.
+The character is **graphic and playful, but rigorous**. Saturated pills, flat cards with generous radii, a monospace display face and small tactile motions give the site the energy of a poster wall. Underneath, the rules are strict: WCAG 2.2 AA contrast for all text, labels and numbers beside every colour code, focus rings that stay visible in both themes, 44px touch targets below the desktop canvas, and a `prefers-reduced-motion` guard on every animation.
 
-Both layouts share one palette, defined once in `tokens.css`. Every page loads `tokens.css` first. `prototipo.css` (home) and `tcc.css` (TCC) reference its variables; `style.css` keeps its own semantic variables for the TCC and themes.
+A named creative metaphor (North Star) has not been chosen yet. It is left open on purpose; add it here once the author picks one.
 
-## Colours
+### Visual identity principles
 
-The palette comes from the `:root` comments in `style.css`. Each hue has three tints: light, base and dark.
+1. **Colour is the subject, so colour is accountable.** Every pair in use is measured (see Colors); a pair that fails does not ship.
+2. **Flat and graphic.** Depth comes from colour blocks and radii, never shadows.
+3. **Pills are the brand's gesture.** Navigation, categories, tags, awards, sidebar items and badges are all pills or circles.
+4. **Mono speaks, Urbanist reads.** Space Mono carries the voice; Urbanist carries the reading.
+5. **Play is small and tactile.** A 3px lift, a slight turn, an eye that follows the cursor. Never motion behind reading.
+6. **The same story, every project.** A fixed editorial order (header, credits, numbered sections, next project) so a reader learns the pattern once.
 
-| Hue | Light | Base | Dark |
-|---|---|---|---|
-| Lime | `#CBEE2F` Lime-claro | `#183900` Forest | `#0B1900` Deep Forest |
-| Pink | `#FEB3D2` Blossom | `#870842` Magenta | `#5E012E` Mulberry |
-| Red | `#FF0149` Ruby | `#4C0610` Wine | `#26030A` Ink |
-| Amber | `#FFD283` Honey | `#F7BB39` Amber | `#D1900F` Ochre |
-| Orange | `#FF9173` Peach | `#FF6533` Tangerine | `#D33916` Rust |
-| Peri | `#D1D7F2` Mist | `#9BA8EF` Periwinkle | `#425399` Indigo |
+### Two layouts
 
-Neutrals: Cream soft `#F9F2ED`, canvas `#F1F1F1`, white `#FFFFFF`. The former cream `#F4E7DC` was removed from the site.
+- **Home** (`index.html`, `prototipo.css`, `home.js`): a card grid. An intro rail (nav, presentation, bio, research links, brand strip) beside a work panel of project cards, then a contact panel and a footer.
+- **Gallery layout** (every other page: the five projects, About, 404): a sidebar of project pills beside a column of white cards that scroll, under a top bar of pills. `color-first.html` (the undergraduate thesis, "Color first.") is its master page.
 
-Roles in use:
+Both share one palette, defined once in `tokens.css`, which every page loads first.
 
-- **Canvas.** `#F1F1F1` is the page background on both layouts, and the gallery background on the TCC page. Dark theme uses `#26030A`.
-- **Text.** Home body text is `#212121`. TCC headings use Ink `#26030A`. The info box uses `#10121B`. Context body text uses Indigo `#425399`, except the Framework copy, which uses `#26030A`.
-- **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
-- **Focus and motion accent.** Tangerine `#FF6533` is the loader colour and the focus ring on the home. Subpages use an Ink ring by default (see Borders, radii and interaction states).
-- **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
-- **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with white `#FFFFFF` text on the tray. The panel is Forest `#183900`.
-- **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
+## Colors
 
-Rules:
+Six hues, each in three tints (light, base, dark), plus three neutrals. Saturated, warm-leaning and high-contrast.
 
-- Use the palette only. Do not introduce a new hue.
-- The palette primitives live in `tokens.css` (`--lime-claro`, `--lime`, `--red-escuro` for Ink, `--orange`, `--peri-claro`, and so on). Use the variable in CSS; do not repeat the hex value.
-- Never put green and yellow together, as the palette rule states. The TCC palette section is exempt from this rule.
+| Hue | Light | Base | Dark | CSS variables |
+|---|---|---|---|---|
+| Lime | Lime-light `#CBEE2F` | Forest `#183900` | Deep Forest `#0B1900` | `--lime-claro`, `--lime`, `--lime-escuro` |
+| Pink | Blossom `#FEB3D2` | Magenta `#870842` | Mulberry `#5E012E` | `--pink-claro`, `--pink`, `--pink-escuro` |
+| Red | Ruby `#FF0149` | Wine `#4C0610` | Ink `#26030A` | `--red-claro`, `--red`, `--red-escuro` |
+| Amber | Honey `#FFD283` | Amber `#F7BB39` | Ochre `#D1900F` | `--amber-claro`, `--amber`, `--amber-escuro` |
+| Orange | Peach `#FF9173` | Tangerine `#FF6533` | Rust `#D33916` | `--orange-claro`, `--orange`, `--orange-escuro` |
+| Peri | Mist `#D1D7F2` | Periwinkle `#9BA8EF` | Indigo `#425399` | `--peri-claro`, `--peri`, `--peri-escuro` |
+
+Neutrals: White `#FFFFFF` (`--neutro-claro`), Canvas `#F1F1F1` (`--canvas`), Cream soft `#F9F2ED` (`--cream-soft`). The former cream `#F4E7DC` was removed from the site.
+
+Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, home body copy), Case text `#10121B` (`--case-text`, the Color first info box), Palette yellow `#F8D634` (`--palette-yellow`, the thesis palette pills), Section badge `#BCF36C` (`--section-badge`). Award green `#1A3A06` is still a literal (see Known gaps).
+
+`style.css` keeps its own semantic variables for the themes; for example `--tinta` is Magenta on the home, Ink on subpages and Honey in the dark theme.
+
+### Roles
+
+- **Primary, Lime-light and Forest.** The action pair (9.7:1 either way). Top-bar pills (Info is Lime-light on Forest; Contact and Color Perception are Forest on Lime-light), category pills, PDER buttons, the next-project card, the home footer.
+- **Secondary, Tangerine.** The gallery background on project pages, the current sidebar item, the BACK pill, tags, the loader, the home focus ring. Ink on Tangerine is 6.5:1.
+- **Secondary, Peri pair.** Periwinkle sidebar items, the loader's second colour, the Context boxes. Their text is Indigo (5.0:1 on Mist) or Ink (8.4:1 on Periwinkle).
+- **Tertiary.** Magenta (home accent text, the palette tray, the LinkedIn pill), Mulberry (cards in the dark theme), Blossom (the selected research card ring, the Method badges, an award card), Honey (the dark-theme focus ring and skip link, an award card).
+- **Neutral.** Canvas is the page background of both layouts in the light theme; White is every card; Ink is subpage text and the dark-theme background.
+
+### Measured pairs
+
+| Pair | Ratio | Use |
+|---|---|---|
+| Ink on White | 19.1 | Card text |
+| Ink on Canvas | 16.9 | Text on the page |
+| `#212121` on Canvas | 14.3 | Home text |
+| Ink on Lime-light | 14.4 | Category pills, bar pills |
+| Forest on Lime-light | 9.7 | PDER buttons, nav pills |
+| Lime-light on Award green | 9.6 | Award pill |
+| Lime-light on Mulberry | 10.4 | Dark theme |
+| White on Mulberry | 13.8 | Dark-theme cards |
+| Honey on Mulberry | 9.7 | Dark-theme focus ring |
+| Ink on Honey | 13.5 | Award card |
+| Wine on Honey | 11.0 | Dark-theme skip link |
+| Ink on Blossom | 11.4 | Badges, award card |
+| White and Magenta | 9.8 | Palette tray, LinkedIn pill |
+| Ink on Tangerine | 6.5 | Tags, current sidebar item |
+| Ink on Periwinkle | 8.4 | Sidebar items, Framework box |
+| Indigo and Mist | 5.0 | Objective and Founding boxes |
+| Ink on Palette yellow | 13.3 | Palette pills |
+| Ink on Section badge | 14.7 | Section numbers |
+| Indigo on Periwinkle | 3.2 | Large text only |
+| Tangerine on White | 2.9 | **Not allowed** for text or rings |
+
+### Accessibility rules
+
+**The Contrast Floor Rule.** All text meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text (24px, or 18.66px bold) and for focus rings and control edges. Measure every new pair in both themes before it ships, and add it to the table.
+
+**The Never Alone Rule.** Colour never carries meaning by itself. Swatches carry a hex code and a ColorADD symbol; charts carry numbers and labels; states carry text or shape as well as colour.
+
+**The Simulation Rule.** Every page keeps the Color Perception control (`.tcc-barra-percepcao` on subpages, `.tab-percepcao` on the home). A new page must still work under every simulation: nothing may disappear when hue information is removed.
+
+**The One Palette Rule.** Use the palette only, through the `tokens.css` variables. Do not repeat a hex value in CSS and do not add a hue. A colour that is truly needed is first added to this file and to `tokens.css`.
+
+**The Green-and-Yellow Rule.** Green and yellow never sit together. The thesis palette section (section 04 of Color first) is the only exemption, because it documents that palette.
 
 ## Typography
 
-Three families, all self-hosted from `fonts/`:
+**Display and voice:** Space Mono, Regular and Bold (`fonts/SpaceMono-*.woff2`).
+**Reading and interface:** Urbanist, variable 100–900 (`fonts/Urbanist-VF.woff2`). The home loads it under alias names (`"Urbanist:Regular"`, `"Urbanist:SemiBold"`, `"Urbanist:Light"` and so on, `prototipo.css` lines 1 to 6); keep the aliases, they point at the same file.
+**Metadata:** Space Grotesk, variable 300–700, only for the thesis sidebar titles and the info-box metadata.
 
-- **Urbanist** (variable, `Urbanist-VF.woff2`): all UI and body text. The home loads it under alias names such as `"Urbanist:Regular"` and `"Urbanist:SemiBold"` (`prototipo.css` lines 1 to 6). Keep those aliases: they point at the same file.
-- **Space Mono** (Regular, Bold): titles, section headings and the TCC quote.
-- **Space Grotesk** (variable, 300 to 700): the TCC sidebar titles and the case metadata in the info box.
+**Character.** The monospace gives every title the feel of a lab label or a type specimen: deliberate, a little mechanical, clearly designed. Urbanist is round, open and quiet, so long reading stays comfortable next to it.
 
-Observed scale:
+All fonts are self-hosted and subset to Latin plus the symbols the site uses (← → ↗ ↳ ≈ ≥ ▶ ★ ✓ ✦). To add a language, re-subset from the Google Fonts originals (see Performance).
 
-- **Home.** Nav pills 18px/27px. Presentation copy 30px/1.15. Bio 16px/18px. Outline buttons 13px Light, 20px line height.
-- **TCC.** Title 64px/77px Space Mono 700. Quote 28px/35px Space Mono 400. Section heading 40px/71px Space Mono 700, and 28.8px on phones. Method card title 22px/27px Urbanist 800, uppercase. Context body 18px/26px Urbanist 600. Palette pill 34px/48px Urbanist 600. Section badge 17.6px/21px Urbanist 700. Sections 05 to 09: lead 24px/36px Urbanist 600, body 18px/25px Urbanist 400, captions 14px/20px. The TCC scale was reduced for readability; the Figma coordinates still hold.
+### Hierarchy (gallery layout)
+
+Canvas values (1920 and up) first; "fluid" values apply at every width below 1920.
+
+- **Display, page title** (Space Mono 700; canvas 64px / 77px on case pages, 70px / 77px on Color first; fluid `clamp(2.2rem, 9vw, 3rem)` / 1.05; letter spacing 0): one per page, in the page header.
+- **Opening** (Space Mono 400; canvas 28–30px; fluid 19px / 27px, capped at 62ch from 1100px): the sentence under the title. On Color first it is the formal thesis title in quotes (canvas 28px / 35px).
+- **Headline, section heading** (Space Mono 700; canvas 40px / 52px, 40px / 71px on Color first; fluid `clamp(24px, 7.2vw, 30px)` / 36px): beside the numbered badge.
+- **Section lead** (Urbanist 600; canvas 24px / 31px, 24px / 36px on Color first; fluid 20px / 27px): one line under the heading.
+- **Body** (Urbanist 400, `max(18px, calc(15px / var(--z)))`, line height 1.65 from 1100px; 18px / 1.55 on phones; `text-wrap: pretty`; paragraphs 0.75em apart): all running text on project pages and About. On the canvas it fills the card on every page (about 120–150 characters), a choice by the author; the larger leading compensates. Below 1920 it is capped at 68–75ch.
+- **Label** (Urbanist 700, 12px / 18px, uppercase, 0.12em tracking): credit labels (`.creditos dt`), caption labels (`.lay-legenda`). The next-project label is Urbanist 600, 12.8px, uppercase. Section labels `.lay-cabeca` and `.lay-indice` are 12px with 4px 12px padding.
+- **Pill** (Space Mono 700, 15px / 22px; canvas 17px / 24px): category pills. Award pills are Space Mono 400, 13px / 18px (canvas 13–15px).
+- **Tag** (Space Mono 400, 14px / 20px; canvas 16px / 22px): keyword tags.
+- **Captions:** 14px / 20px.
+- **Figma boxes** keep their own Figma sizes and sit outside the roles above: Context body Urbanist 600 18px / 26px; Method card title Urbanist 800 22px / 27px uppercase; palette pill Urbanist 600 34px / 48px; section badge Urbanist 700 17.6px / 21px; PDER body Urbanist 400 14.07px / 20px (14px / 20.1px in the diagnostic box); PDER tag Urbanist 600 18.33px / 22px uppercase.
+
+### Hierarchy (home)
+
+- Nav and work-tab pills: Urbanist 18px / 27px (tabs weight 500).
+- Presentation copy: 30px / 1.15. Bio: 16px / 18px.
+- Outline buttons: Urbanist Light 13px / 20px.
+- Contact e-mail: Space Mono 37px (16.8px on phones).
+
+### Rules
+
+**The Mono Voice Rule.** Space Mono is the voice: page titles, openings, section headings, pills and tags. Urbanist does the reading. Never set running text in Space Mono, and never set a page or section title in Urbanist (the next-project title is the one Urbanist title, by design).
+
+**The No-Tracking-on-Titles Rule.** Page titles use letter spacing 0. Do not add tracking to titles to make them look designed.
+
+**The `<em>` Rule.** An `<em>` inside a title is a markup accent copied from the page title ("Sensa<em>!</em>"), not a style change: inside titles and the next-project card it inherits the font. Do not use `<em>` to switch typefaces.
 
 ## Layout
 
-### Home
+### Spacing tokens
 
-- Two columns: intro rail `420px` and work panel `1fr`, with an 8px gap. The site has a maximum width of 1900px and 6px side padding.
+| Token | Value | Use |
+|---|---|---|
+| `--espaco-1` | 8px | Gap between gallery cards (every width); gallery padding on phones |
+| `--espaco-2` | 12px | Tight groups inside cards |
+| `--espaco-3` | 16px | Gap between header elements (title, opening, pills, tags) |
+| `--espaco-4` | 18px | Horizontal padding of every gallery card |
+| `--espaco-5` | 24px | Vertical padding of gallery cards below 1920 |
+| `--espaco-6` | 28px | Larger inner panels |
+
+The tokens rule the fluid layout. The 1920 canvas keeps Figma pixel values.
+
+### Width tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--largura-canvas` | 1920px | The canvas, scaled by `--z` |
+| `--largura-galeria` | 1280px | The gallery column on the canvas |
+| `--largura-cartao` | 1250px | Cards on the canvas |
+| `--largura-lateral` | 640px | The sidebar on the canvas |
+
+### Responsive bands
+
+| Band | Width | Behaviour |
+|---|---|---|
+| Phone | up to 699px | One column. The sidebar becomes a strip of project pills (current page in Tangerine). The top bar wraps. Gallery padding 8px. |
+| Tablet | 700–1099px | One column. Running text capped at 68ch. PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
+| Laptop | 1100–1919px | Sidebar (`.tcc-lateral`) in a first column, `clamp(260px, 22vw, 380px)` wide, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it); content in the second column. Page openings capped at 62ch. Color Perception pill at its text width, right-aligned. Simulation tabs (`.pp-sims`) wrap. |
+| Desktop canvas | 1920px and up | The 1920 canvas scaled with CSS `zoom: var(--z)`. |
+
+Every subpage stylesheet, `vr.css` included, switches at 1919/1920. The home uses its own steps: 430, 760, 761–960, 961–1919 and 1920+. From 761 to 960 the thesis card spans the top row and the other four projects sit in two columns, so award pills never wrap word by word.
+
+### The canvas
+
+- Below 1920 nothing is zoomed: `--z` is 1, text keeps its CSS size, and browser zoom enlarges it (WCAG 1.4.4).
+- From 1920, `home.js` and `tcc-base.js` set `--z` to `min(clientWidth / 1920, max(1, clientHeight × 2.2 / 1920))`, recomputed on resize and through a `ResizeObserver` (so it updates when a scrollbar appears). Wider than 2.2:1 (ultrawide, such as 3440×1440) the zoom is capped by height and the canvas is centred; `--z` never drops below 1.
+- `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit.
+- On the canvas `.tcc-galeria` is the scroller (`overflow-x: hidden`); below 1920 it uses `clip`, so the laptop sidebar stays sticky.
+- Inside the canvas the Figma boxes are absolutely positioned in Figma coordinates; everything else flows. Fixed Figma sizes: the Color first info box 1250 × 405px, the diagnosis card 1250 × 1380px, the Method and Palette cards 1250 × 1229px, the Context section 1250 × 665px.
+- The pause button and the Color Perception tip use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
+
+### Gallery layout
+
+- **Canvas.** A 640px sidebar beside a 1280px gallery with 1250px cards. The sidebar module `.tcc-modulo` is 1065px tall, with five 176px pills at fixed tops (185, 361, 537, 713, 889px). It never scrolls; on a window shorter than the module it scales by `--ms` (window height / zoom / 1065).
+- **Card rhythm.** Top bar, page header, credits, cover image, section cards and next-project card all span the gallery width and sit 8px apart, at every width.
+- **Card padding.** 24px vertical and 18px horizontal below 1920; 18px on the canvas. Header, credits and section text all start on the same left edge.
+- **Gallery background.** Canvas on Color first; Tangerine on the other project pages (the "Left Box"); Ink in the dark theme.
+
+### Home layout
+
+- Two columns on the canvas: intro rail 420px and work panel `1fr`, 8px gap, 6px side padding, maximum width 1900px.
 - Intro rail rows, top to bottom: nav 40px, presentation 114px, bio 243px, research links 300px to 445px, brand strip 50px.
-- Research cards are placed by `grid-column`. The thesis card spans two columns. Archive, experiments and editorial fill single columns.
-- Breakpoints in `prototipo.css`: 1100px, 760px and 430px, plus `min-width: 1101px` for desktop-only rules.
+- Research cards are placed by `grid-column`: the thesis card spans two columns; the others take one each.
 
-### TCC
+### Editorial composition
 
-- **Desktop (1100px and up).** A fixed sidebar sits beside the gallery. `.tcc-shell` reserves 640px for the sidebar and scales the canvas with `zoom: var(--z)`. The sidebar module `.tcc-modulo` is 1065px tall, and its five chapter pills are 176px each, at fixed tops of 185, 361, 537, 713 and 889px. The canvas zoom is width/1920 (1920px at 100% on any window at least that wide). The sidebar is static and never scrolls. On a window shorter than the module, `.tcc-modulo` is scaled down by `--ms` (window height / zoom / 1065) so the five pills stay visible; the canvas width is unchanged.
-- **Gallery.** `.tcc-galeria` is 1280px wide and scrolls. Section cards are 1250px wide, with 20px radius, 36px/28px padding and a 16px top margin.
-- **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
-- **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
+Every project page tells its story in the same order:
 
-### Responsive bands and touch targets
+1. **Page header** (`.caixa-caso`; `.caixa-info` on Color first; `.caixa-sobre` on About): title, opening, category pill, award pill if any, keyword tags. The opening comes right after the title in the HTML, before the pills.
+2. **Credits strip** (`.creditos`): label and value pairs (Role, Context, Client, Scope, Duration, Paper, Publication, Funding, Network, as the project needs).
+3. **Cover image**, when the project has one (`.capa-case`).
+4. **Numbered section cards** (`.capitulo`), 01 upward in document order. Each opens with the badge, the heading and the one-line lead, then the body. Figma's own labels say 01 and 02; the author chose sequential numbering.
+5. **Problem, Decision, Evidence, Result** (PDER): the case in four beats.
+6. **Next project** card, linking the projects in a loop.
 
-- **Bands.** Phone up to 699px, tablet 700–1099px, laptop 1100–1919px, desktop canvas 1920px and up (the home uses 760 / 761–960 / 961–1919 / 1920+). Below 1920 nothing is zoomed: the layout is fluid and `--z` is 1, so text keeps its CSS size and browser zoom (Ctrl+) enlarges it (WCAG 1.4.4). Every subpage stylesheet, `vr.css` included, switches at 1919/1920.
-- **Laptop 1100–1919px.** Case pages put the sidebar (`.tcc-lateral`) in a first column, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it), `clamp(260px, 22vw, 380px)` wide, with the project list stacked; the content runs in the second column. The Color Perception pill keeps its text width, right-aligned as on the canvas. The case lead is capped at 62ch. The color-simulation tabs (`.pp-sims`) wrap onto new lines instead of scrolling sideways.
-- **Desktop canvas 1920px and up.** The 1920 canvas is scaled with CSS `zoom: var(--z)`. `home.js` and `tcc-base.js` recompute `--z` on resize and through a `ResizeObserver`, so it updates when a scrollbar appears. On viewports wider than 2.2:1 (ultrawide, such as 3440×1440) the zoom is capped by height and the canvas is centred; `--z` never drops below 1. `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit beside it.
-- **No horizontal scroll.** Causes are fixed first; as a guard, `html, body { overflow-x: clip }` and `.tcc-galeria { overflow-x: hidden }`. Scrollbars are never hidden with `::-webkit-scrollbar` or `scrollbar-width: none`.
-- **Pause button and Color Perception tip on the canvas.** Both use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
-- **Home 761–960px.** The thesis card spans the top row and the other four projects sit in two columns, as on the phone, so award pills never wrap word by word.
-- **Case pages 700–1099px.** Running text is capped at 68ch. PDER cards sit in two columns and size to their text (no minimum height). The dot chart is capped at 560px. Context accordions run full width.
-- **VR study 700–1099px.** Live view spans the row; Scenario and Conditions sit side by side below it; the four message-path stages sit in two columns with Intended message full width.
-- **Touch targets.** Below 1920px, or on any touch screen, controls are at least 44px. On the zoomed desktop canvas they are at least 24px on screen: `calc(24px / var(--z))`. Pills (header pills, Color Perception, theme switch, the accessibility-text pill on photos) grow their hit area with a transparent border and `background-clip: padding-box`, with a matching negative margin, so the drawing and the layout do not move; their focus ring is pulled back onto the visible pill with a negative `outline-offset`.
-- **Images on 2K/4K and retina.** The Territories card on the home uses `image-set(... 1x, ... 2x)` for retina and switches to the 1234px file from 2400px wide, because `image-set` follows pixel density, not CSS zoom. Other covers need 2× exports.
+**The One Lead Rule.** Each section card has exactly one lead line under its heading, written in the reader's terms. It is not a kicker above the heading.
+
+**The Card Flow Rule.** New content goes into a white section card in the gallery flow. Absolutely positioned Figma boxes are reserved for compositions that already exist; do not create new ones.
+
+## Elevation & Depth
+
+The system is flat. Cards are separated from the gallery by colour and radius, not by shadows. The few shadows that exist live on the home (`prototipo.css`) and are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at .35. The 404 buttons and the Color first `.btn` use a hard 5px offset shadow on hover as a playful lift; that is the only offset shadow.
+
+**The Flat Card Rule.** Never add a shadow to a card. If something needs to stand forward, give it a different colour block.
+
+## Shapes
+
+- **Pill** (`--raio-pilula`, 999px): navigation pills, category and award pills, tags, sidebar items, the BACK pill, the theme switch, the pause button, the photo "Read accessibility text" pill.
+- **Card** (`--raio-cartao`, 20px): section cards, page headers, credits, photo frames and cells, the quote box, research cards, the next-project card, the home footer's top corners.
+- **Panel** (`--raio-painel`, 30px): `.lay-cabeca` and `.lay-indice` labels, PDER buttons, the first PDER item.
+- **Large** (`--raio-grande`, 50px): large rounded blocks.
+- **Circle** (50%): section badges, the loader grid, the next-project arrow.
+- **Decorative forms:** the flower (`assets/prototipo/flor.svg`) and the eye icon on the home and in every sidebar; the arrow and divider assets in `assets/tcc/`; the "let's talk about accessible COLOR" ribbon on the home contact panel.
+
+## Components
+
+### Top bar (`.tcc-barra`, subpages)
+
+- **Info** (Forest, Lime-light text, links to About), **Contact** (Lime-light, Forest text), **Color Perception** (Lime-light with the eye icon; opens the simulation panel, `aria-expanded`), **theme switch** (`.tcc-barra-tema`, moon/sun knob, `aria-pressed`).
+- Hit area: pills grow their target with a transparent border and `background-clip: padding-box` with a matching negative margin, so the drawing does not move; the focus ring is pulled back onto the visible pill with a negative `outline-offset`.
+
+### Sidebar (`.tcc-lateral`, `.tcc-item`)
+
+- Each item is a pill with the year, a divider and the title. Periwinkle with Ink text; the current page (`aria-current="page"`) is Tangerine. Dark theme: Tangerine with White text; current page Ink.
+- Hover and focus slide a long title sideways to reveal it (240ms). On phones the list is a horizontal strip.
+- The BACK pill (Tangerine, "← BACK") and the eye sit at the top.
+
+### Page header
+
+- **Canvas:** Figma positions per page (title 64–70px, opening 28–30px, pills 17px and 13–15px, tags 16px / 22px at 44px tall).
+- **Below 1920, every page:** title, opening, category pill, award pill, tags, 16px apart; padding 24px / 18px.
+- **Category pill:** Lime-light, Ink text, Space Mono 700 15px / 22px, padding 8px 16px, as wide as its text.
+- **Award pill:** Award green `#1A3A06`, Lime-light text, Space Mono 400 13px / 18px, 8px under the category pill.
+- **Tags:** Tangerine, Ink text, Space Mono 14px / 20px, padding 6px 14px, 8px apart, wrapping.
+- About's header holds the title, opening, three link pills (EMAIL, LINKEDIN ↗, CV ↗, `.cs-pilula`) and the photo.
+
+### Credits and metadata
+
+- `.creditos`: white card, 20px radius, padding 22px 28px (18px horizontal in the fluid layout); label in the Label role, value Urbanist 17px / 1.35. External links carry ↗.
+- `.case-meta` (case pages): flex row, 10px gap; each item Lime background, 22px radius, padding 10px 20px, minimum width 200px.
+
+### Section card (`.capitulo`)
+
+- White, 20px radius, 24px / 18px padding (18px on the canvas). Dark theme: Mulberry, headings White.
+- **Badge** (`.cap-num`): 51px circle, Section badge with Ink text, Urbanist 700 17.6px. The Method section uses a Blossom badge.
+- Heading, lead and body as in Typography. Timeline items reveal their hidden text on `:focus-within` as well as hover.
+
+### PDER (Problem, Decision, Evidence, Result)
+
+- **Case pages:** four Lime-light buttons with Forest text and a circled arrow (`.pder-cabeca`), each opening its text (`aria-expanded`).
+- **Color first:** four cards (`.pder-item`) in the diagnostic box, asymmetric radius `0 60px`, each with its own colour through `--cartao` and `--tx`; a four-column grid of 292.48px columns with 6px gaps on the canvas, stacked on phones.
+
+### Photo frames
+
+- `.foto-caixa`: white, 20px radius, 5px padding, 8px grid gap. `.foto-celula`: 20px radius, `overflow: hidden`, Periwinkle while loading.
+- Each photo has a "Read accessibility text" pill (`aria-expanded`) that shows its description, and opens enlarged in a lightbox (`galeria.js`). Captions use `.lay-legenda`.
+- The Color first launch gallery (`.galeria`) is a horizontal strip of 520px cards.
+
+### Next project (`.proximo`)
+
+- Forest card, 20px radius, padding 30px / 18px (24px / 18px below 1920). "NEXT PROJECT" label in Lime-light; title Urbanist 700, `clamp(1.7rem, 3.2vw, 2.6rem)` on Color first and 41.6px (27.2px on phones) on the case pages; a Lime-light circle with an arrow at the right.
+- Hover lifts it 4px with a −0.5° turn. Color first gets the same card from `tcc.css`, because it does not load `caso.css`.
+
+### Color first boxes
+
+- **Info box** (`.caixa-info`): white, title, formal title in quotes, two meta pills, four points.
+- **Context boxes** (`.tcc-etapa-abre`, `data-caixa` 1 to 3): collapsed at 80px; height transitions over 320ms. Objective (Mist fill, Indigo text) expands to 300px with its 196px body; Framework (Periwinkle fill, Ink text, `.tcc-etapa-texto--escuro`) and Founding criterion (Indigo fill, Mist text) expand to fit their text, with no scroll and no spare space. One open at a time. Clicking the body keeps it open; clicking the title closes it.
+- **Arrow control** (`.tcc-seta-abre`): 72 × 72px static pill with a masked hole plus a 19.3 × 20.2px arrow mask (`assets/tcc/seta-setinha.svg`). Indigo for boxes 1 and 2, Mist for box 3, Ink on the palette pills. Only the arrow moves.
+- **Palette** (section 04): pills (`.tcc-pal-pilula`) 80px tall, Palette yellow, Urbanist 600 34px / 48px, on a Magenta tray (`.paleta-pilulas`, 20px radius, White text) above a Forest panel (`.tcc-pal-painel`).
+- **Diagnosis** (`.caixa-diagnostico`): four cards 435px tall with an offset layer, gauges (`.rng-grade`), dividers 598px wide (`assets/tcc/linha-diagnostico.svg`).
+
+### Home components
+
+- **Nav pill** (`.nav-pill`): 33px tall on the canvas, 44px below it; 999px radius; Urbanist 18px; padding 0 18px. Info is Lime-light on Forest; Contact is Forest on Lime-light.
+- **Work tabs** (`.work-tabs button`, `.tab-percepcao`): Lime-light pills with Forest text, Urbanist 500; 33px on the canvas, 44px below it.
+- **Research card** (`.research-card`): 20px radius, image fill, white text; label revealed on hover (`.card-hover-label`); the selected card has an inset 3px Blossom ring (`.is-selected`).
+- **Outline button** (`.outline-button`): 34px tall (44px below 1920), 1px `currentColor` border, 20px radius, Urbanist Light 13px; `--orange` (200px wide) and `--berry` variants.
+- **Theme switch** (`.tema-alternar`): pill with a sun/moon knob (`.tema-knob`).
+- **Colour-perception panel** (`.sim-painel`), opened by the Color Perception tab; the `.convite` invitation is a separate hidden section.
+- **Contact panel:** Forest, with the ribbon, the "WRITE TO ME" pill (`.write-pill`, `mailto:`), the e-mail in Space Mono and the Magenta LinkedIn pill (Blossom text).
+- **Footer** (`.site-footer`): Lime-light, top corners 20px, with the copyright, the accessibility statement, Pause motions (`.pause-button`, `aria-pressed`) and Scroll to top (`.top-button`).
+
+### Shared controls
+
+- **Pause motions** (`.pausar-movimento` on subpages): white pill with an Ink outline, 44px tall; stops every looping animation.
+- **Skip to content** (`.pular`): the first focusable element on every page, jumping to `#conteudo`. Dark theme: Honey with Wine text.
+- **Consent banner** (`consentimento.js`): an Ink card with Accept (Lime-light) and Decline (outline) buttons, 44px tall. See Consent.
+
+### States
+
+- **Focus:** 3px solid outline, 3px offset, `:focus-visible` only.
+  - Home: Tangerine.
+  - Subpages, light theme: Ink by default (it stays visible on the Tangerine gallery); Tangerine on PDER buttons, photo controls and sidebar items.
+  - Subpages, dark theme: the generic ring is Honey (Ink disappeared on Mulberry and Ink); it is declared inside `:where()` so component rings keep their own colour. The Lime-light bar pills (Contact, Color Perception) keep Ink, because their ring is drawn on the Lime-light. The VR study keeps Ink.
+- **Hover:** pills change over 180ms ease; header pills lift 3px with a −1° turn (220ms); the next-project card lifts 4px with a −0.5° turn; `.btn` lifts 3px with a −1.5° turn and a 5px offset shadow. Hover never carries information that focus does not also show.
+- **Touch targets:** at least 44px below 1920 and on any touch screen (`pointer: coarse`); at least 24px on screen on the canvas, `calc(24px / var(--z))`.
+
+## Motion
+
+- **Home loader.** A full-screen grid of circles cycles between Tangerine and Periwinkle (`loader.css`: `lc-cor` 7.2s linear, `lc-desliza` 4.8s). It shows on every home visit, stays at least 5s and until the page, eager images and fonts have loaded, and keeps the page inert underneath. It exits over 950ms. Under `prefers-reduced-motion` it is skipped (an inline script adds `html.carregando` only when motion is allowed).
+- **Subpage loader.** The same grid, once per session (`sessionStorage` key `intro`): at least about 1.7s, at most 3.5s, and the first click or key skips it (`script.js`).
+- **Durations.** 180ms for pill colour changes; 220–240ms for small reveals (header pill lift, sidebar title slide); 320ms for opening and closing (Context boxes, timeline, theme knob); 360ms for the Context arrow.
+- **Easing.** `ease` for state changes; `cubic-bezier(.2, .7, .1, 1)` for lifts.
+- **Context arrow.** On open only the arrow rotates 180° and moves 20.17px down over 360ms; the pill stays still; closing reverses it.
+- **Eye.** The pupil follows the cursor.
+- **Cost.** The loader animates `background-color` on purpose (an opacity cross-fade cost about twice the main-thread time). The hover halo animates a custom property only while hovered. The colour simulation is an SVG `feColorMatrix` (52–56fps while scrolling at 1366px with 4× CPU, 60fps on phones); `will-change` made it slower and is not used.
+
+**The Quiet Loop Rule.** Every animation has a `prefers-reduced-motion` guard, and every looping one stops with Pause motions. Motion answers the visitor or marks an arrival; it never runs behind reading.
+
+## Themes
+
+- Light is the default. Dark is `:root[data-tema="escuro"]`, saved in `localStorage` under `tema` and applied before first paint.
+- **Home:** dark body Ink. Toggle `.tema-alternar` in the work tabs.
+- **Subpages:** dark body and gallery Ink; section cards, header and credits Mulberry; headings, labels and key figures White (`--neutro-claro`). Context-box body text inherits the box colour, except Framework copy, which stays Ink.
 
 ## Consent
 
-- Google Analytics (`G-BVPK300FQQ`): `gtag.js` is downloaded only after Accept (`carregarAnalytics` in each page's `<head>`, also called when `localStorage` key `consentimento` is `aceito`); Consent Mode defaults `analytics_storage` to `denied`. `consentimento.js` shows a small English banner (Accept / Decline) until a choice is saved: in the page flow at the top below 1100px, fixed at the bottom right from 1100px, zoomed with `--z` on the canvas. It sits right after "Skip to content" in the tab order, and its buttons are 44px tall. The `.tcc-galeria` guard is `overflow-x: hidden` only at 1920 and up (where it is the scroller) and `clip` below, so the laptop sidebar stays sticky.
+Google Analytics (`G-BVPK300FQQ`): `gtag.js` is downloaded only after Accept (`carregarAnalytics` in each page's `<head>`, also called when `localStorage` key `consentimento` is `aceito`); Consent Mode defaults `analytics_storage` to `denied`. `consentimento.js` loads synchronously right after "Skip to content", so the banner is in place before first paint and never pushes content down. The banner is in the page flow at the top below 1100px, fixed at the bottom right from 1100px, and zoomed with `--z` on the canvas. It is next after "Skip to content" in the tab order.
 
 ## Performance
 
 Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and desktop 1366px, with gzip as GitHub Pages serves it.
 
-- **Fonts.** `fonts/*.woff2` are subset to Latin (U+0000–00FF and Google's Latin extras) plus the symbols the site uses (← → ↗ ↳ ≈ ≥ ▶ ★ ✓ ✦), keeping every OpenType feature and Urbanist's variable axis: 106KB → 65KB. The originals are not in the repo; to add a language, re-subset from the Google Fonts files. The five project pages (Color first, Masters, Sensa, Rudauana, Territories) preload only `SpaceMono-Regular.woff2`: without it their text reflowed on swap (CLS 0.05–0.09); the preload costs about 0.1s of first paint on slow mobile, and preloading all three faces cost about 0.5s. The home, About and 404 preload nothing: the home's loader covers the swap, and About and 404 do not shift.
-- **Consent banner.** `consentimento.js` loads synchronously right after "Skip to content", so the banner is in place before the first paint and never pushes content down.
-- **Images.** Lazy-load everything below the first screen, with `width` and `height`. The Territories illustration stays eager: it is in the first screen on desktop, and phones fetch it anyway. The JPEGs in `assets/rudauana`, `assets/sensa` and `tcc/` stay JPEG: WebP at quality 90 made them larger. The About photo is not lazy (it is the desktop LCP).
-- **Animation.** The loader animates `background-color` on purpose: an opacity cross-fade gives the same pixels but cost about twice the main-thread time. The hover halo animates a custom property only while hovered. The color simulation is an SVG `feColorMatrix` on the page (52–56fps while scrolling at 1366px with 4× CPU, 60fps on phones); `will-change` made it slower, so it is not used.
-- **CSS.** Inner pages load about 270–295KB of CSS (about 60KB gzipped), render-blocking, and use 14–25% of it on any one page; `style.css` alone is 184KB with 12–14% used. Splitting it per page is the largest remaining load win; it has not been done.
+- **Fonts.** Subset to Latin (U+0000–00FF and Google's Latin extras) plus the site's symbols, keeping every OpenType feature and Urbanist's variable axis: 106KB → 65KB. The originals are not in the repo. The five project pages preload only `SpaceMono-Regular.woff2`: without it their text reflowed (CLS 0.05–0.09); it costs about 0.1s of first paint on slow mobile, and preloading all three faces cost about 0.5s. The home, About and 404 preload nothing.
+- **Images.** Lazy-load everything below the first screen, always with `width` and `height`. The Territories illustration and the About photo stay eager (first screen on desktop; the About photo is the LCP). JPEGs stay JPEG: WebP at quality 90 made them larger. The Territories card on the home uses `image-set(... 1x, ... 2x)` and switches to the 1234px file from 2400px wide, because `image-set` follows pixel density, not CSS zoom.
+- **CSS.** Inner pages load about 270–295KB of render-blocking CSS (about 60KB gzipped) and use 14–25% of it; `style.css` alone is 184KB with 12–14% used. Splitting it per page is the largest remaining load win; it has not been done.
 
-## Elevation and shape
+## Project-specific variations
 
-- **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.
-- **Radii.** Pills use 999px: the home nav pills and work tabs. Cards, research tiles and the info box use 20px. Circles are used for section badges and the loader.
-- **Decorative forms.** The flower (`assets/prototipo/flor.svg`) and the eye icon appear on the home. The TCC uses its own arrow and divider assets in `assets/tcc/`.
+These differences are intentional. Keep them; do not "fix" them toward the shared system.
 
-## Motion
+| Variation | Where | Why |
+|---|---|---|
+| Absolutely positioned Figma boxes with their own type sizes | Color first Context, Diagnosis, Palette, Method; Masters VR panels; PDER cards | Reproduce the approved Figma frames at 1920 |
+| Title 70px, section heading 40px / 71px, lead 24px / 36px | Color first | The master Figma frame; case pages use 64px, 40px / 52px and 24px / 31px |
+| Opening 28px on the canvas | Territories, About | Longer openings; the others use 30px |
+| Canvas gallery background instead of Tangerine | Color first | The thesis is the neutral master |
+| PDER as four coloured cards with radius `0 60px` | Color first | The diagnosis composition; case pages use PDER buttons |
+| Green and yellow together; Palette yellow; Magenta tray | Color first section 04 | It documents the thesis palette |
+| Award pill in Award green `#1A3A06` | All headers | Set apart from the Lime-light category pill; still a literal (see Known gaps) |
+| Interactive VR study with light cards and an Ink focus ring | Masters | A prototype interface, kept legible in both themes |
+| Profile header with link pills and photo | About | A profile, not a case |
+| Honors and Awards cards in palette colours | About | A colour-coded record of awards |
+| No sidebar; large numbers and a game | 404 | An error page with a playful recovery |
+| Loader on every visit, minimum 5s | Home | The author's choice |
 
-- **Home loader.** A full-screen grid of circles cycles between `#FF6533` and `#9BA8EF` over 7.2s. It can be skipped by click, key or tap. It shows once per session (`sessionStorage` key `intro`) and is skipped under `prefers-reduced-motion`.
-- **Hover.** Nav and tab pills transition over 180ms ease.
-- **TCC Context boxes.** Height transitions over 320ms ease. Objective expands to 300px (Figma). Framework and Founding expand to fit their text.
-- **TCC arrow.** On open, only the arrow rotates 180° and moves 20.17px down over 360ms ease. The pill stays still. On close the animation runs in reverse.
-- **Reduced motion.** Every animation block is guarded by `prefers-reduced-motion`: 11 blocks in `prototipo.css`, 2 in `tcc.css`.
+## Do's and Don'ts
 
-## Themes
+### Building a new page
 
-- Light is the default. Dark is `:root[data-tema="escuro"]` on both layouts.
-- **Home.** The toggle is `.tema-alternar` in the work tabs. `home.js` saves the choice in `localStorage` under `tema`. Dark body is `#26030A`.
-- **TCC.** The toggle is `.tcc-barra-tema`. Dark body and gallery are `#26030A`. Section cards and the info box become `#5E012E`. Headings and labels become `#FFFFFF`. Context-box body text inherits the box colour, except Framework copy, which stays `#26030A` (`.tcc-etapa-texto--escuro`).
+Copy an existing page rather than starting from scratch: Sensa or Rudauana for a case, Color first only for a thesis-scale study.
 
-## Components
+1. Use the gallery layout: top bar, sidebar (add the new project to every page's list), then the cards in the editorial order above.
+2. Body classes `tcc-novo tcc-sistema` plus `pagina-<name>`. Load `tokens.css` first, then the same stylesheets as the page you copied (`style.css`, `tcc.css`, `caso.css` and the rest), keeping their order.
+3. Preload `fonts/SpaceMono-Regular.woff2`; put `consentimento.js` right after "Skip to content"; give `main` the id `conteudo`; set `lang="en"`.
+4. Write in natural English. Ask before changing factual copy.
+5. Check 320, 390, 768, 1024, 1366, 1920 and 2560px, both themes, keyboard focus and the Color Perception simulations before it ships.
 
-### Home
+### Do:
 
-- **Nav pill** (`.nav-pill`). 27px high, 999px radius, 18px Urbanist. Info uses lime text on Forest. Contact uses Forest text on lime.
-- **Outline button** (`.outline-button`). 34px high, 1px `currentColor` border, 20px radius, 13px Light. Variants: `--orange` (200px wide) and `--berry`.
-- **Research card** (`.research-card`). 20px radius, white text. The label is revealed on hover (`.card-hover-label`). The selected state is an inset 3px Blossom ring (`.is-selected`).
-- **Work tabs** (`.work-tabs button`). 27px pills in the work panel header.
-- **Theme switch** (`.tema-alternar`). A pill with a sun/moon knob (`.tema-knob`).
-- **Colour-perception panel** (`.sim-painel`), opened by the Color Perception tab. The `.convite` invitation is a separate hidden section.
-- **Footer.** `.site-footer`, plus `.top-button` (scroll to top) and `.pause-button` (`aria-pressed`) for the motion controls.
-- **Write pill** (`.write-pill`). A `mailto:` link to the contact address.
+- **Do** use the `tokens.css` variables for every colour, spacing step, radius and canvas width.
+- **Do** keep 8px between gallery cards and 18px of horizontal card padding.
+- **Do** keep pills as wide as their text below 1920.
+- **Do** keep the focus ring at 3px with a 3px offset, in the colours listed under States.
+- **Do** keep Objective at its 300px expanded height with the 196px body; Framework and Founding size to their text.
+- **Do** keep Context body text Indigo for Objective and Ink for Framework.
+- **Do** move only the arrow when a Context box opens; the pill stays still.
+- **Do** number sections 01 upward in document order.
+- **Do** give every image useful alt text, and every photo a "Read accessibility text" description.
+- **Do** keep every `prefers-reduced-motion` guard and the Pause motions control.
 
-### TCC
+### Don't:
 
-- **Sidebar item** (`.tcc-item`). A chapter link with year, title and pill. The pill is Periwinkle `#9BA8EF` with Ink text; the current page's pill is Orange `#FF6533`. On research pages the gallery background (`.tcc-galeria`, the Left Box) is Orange `#FF6533`. In the dark theme the pill is Orange `#FF6533` with White text, the current page's pill is Ink `#26030A`, and the gallery background is Ink `#26030A`.
-- **Info box** (`.caixa-info`). White, 1250 x 405px, with the title, quote, two meta pills and a list of four points.
-- **Section card** (`.tcc-novo .capitulo.caixa`). White, 20px radius. The section number is a 51px circle (`.cap-num`, `#BCF36C`) beside the heading (`.cap-cabeca h2`).
-- **Context box** (`.tcc-etapa-abre`, `data-caixa` 1 to 3). Collapsed at 80px. Objective expands to 300px with its 196px body. Framework and Founding expand to fit their text, with no scroll and no spare space. Objective: fill Mist `#D1D7F2`, text Indigo `#425399`. Framework: fill Periwinkle `#9BA8EF`, text Indigo. Founding criterion: fill Indigo `#425399`, text Mist `#D1D7F2`. Only one box is open at a time. Clicking the body text keeps the box open; clicking the title closes it.
-- **Arrow control** (`.tcc-seta-abre`). 72 x 72px. A static pill image with a masked hole, plus a 19.3 x 20.2px arrow mask from `assets/tcc/seta-setinha.svg`. Arrow colour is Indigo for boxes 1 and 2, Mist for box 3 and Ink on the palette pills.
-- **Palette pill** (`.tcc-pal-pilula`). 80px tall, fill `#F8D634`, Urbanist 600 34px/48px. The tray `.paleta-pilulas` is Magenta `#870842` with a 20px radius (desktop; mobile keeps its dark tray). The panel `.tcc-pal-painel` is Forest `#183900`.
-- **Diagnosis cards** (`.pder-item`). Four cards, 435px tall, each with an offset layer. Gauges are `.rng-grade`. Dividers `.tcc-linha-diag` are 598px wide and use `assets/tcc/linha-diagnostico.svg`.
-- **Launch gallery** (`.galeria`). A horizontal scroll strip of photos, 520px cards. Each photo has a "Read accessibility text" button (`aria-expanded`) that shows its description.
+- **Don't** add a hue or a literal hex value for a palette colour.
+- **Don't** add shadows to cards.
+- **Don't** let colour carry meaning alone.
+- **Don't** set running text in Space Mono or page and section titles in Urbanist.
+- **Don't** put green and yellow together outside the Color first palette section.
+- **Don't** create new absolutely positioned Figma boxes; new content flows in section cards.
+- **Don't** hide scrollbars with `::-webkit-scrollbar` or `scrollbar-width: none`. Fix horizontal overflow at its cause; `html, body { overflow-x: clip }` and the `.tcc-galeria` guard are a safety net only.
+- **Don't** use Tangerine for text or rings on white (2.9:1).
 
-## Shared editorial system (color-first master)
-
-`color-first.html` is the master reference for the editorial pages (TCC pages and the case pages). Tokens live in `tokens.css`. Values listed here were checked against the CSS. Canvas values (1920 px home, 1280 px gallery) stay in pixels.
-
-### Tokens
-
-| Group | Token | Value | Used for |
-|---|---|---|---|
-| Spacing | `--espaco-1` to `--espaco-6` | 8, 12, 16, 18, 24, 28 px | Mobile flow (1099 px and below). Desktop canvases keep px. |
-| Radius | `--raio-pilula` | 999 px | Pills, such as the `.foto-pilula` control on photo frames. |
-| Radius | `--raio-cartao` | 20 px | Cards: photo frames and cells (`.foto-caixa`, `.foto-celula`), quote box (`.g-citacao`), credits. |
-| Radius | `--raio-painel` | 30 px | Panels: `.lay-cabeca` / `.lay-indice` labels, first item of the PDER row. |
-| Radius | `--raio-grande` | 50 px | Large rounded blocks. |
-| Width | `--largura-canvas` | 1920 px | Home canvas (scaled by `--z`). |
-| Width | `--largura-galeria` | 1280 px | TCC gallery column. |
-| Width | `--largura-cartao` | 1250 px | TCC section bar and cards. |
-| Width | `--largura-lateral` | 640 px | Fixed sidebar of the TCC layout. |
-
-### Grid
-
-- **Desktop TCC.** A 640 px sidebar beside a 1280 px gallery, with 1250 px cards, inside the 1920 px canvas. Scaled with `zoom: var(--z)`.
-- **Mobile.** One column. Gallery padding is 8px and cards fill the width. Chapter (`.capitulo`) padding is 24px vertical, 18px horizontal (`--espaco-5`, `--espaco-4`).
-
-### Section headings and numbering
-
-- Number badge (`.cap-num`): Urbanist 700, 17.6 px / 21 px, background `--section-badge` (`#BCF36C`), 51 px square on the TCC caixa.
-- Heading (`.cap-cabeca h2`): Space Mono 700, 40 px / 71 px.
-- Lead under the heading (`.cap-cabeca p`): Urbanist 600, 24 px / 36 px.
-- Section labels (`.lay-cabeca`, `.lay-indice`): same style. Both 12 px, radius `--raio-painel`, padding 4px 12px.
-
-### Typography hierarchy
-
-- Heading: Space Mono 700, 40 px / 71 px (Color first); 40 px / 52 px on Masters, Sensa! and Rudauana.
-- Lead under the heading: Urbanist 600, 24 px.
-- **Body (flow prose and notes, every case page and About):** Urbanist 400. Desktop (1100 px and up): `max(18px, calc(15px / var(--z)))`, line height 1.65. Because the canvas is zoomed by `--z`, this renders at about 15 px on 1280–1440 screens and 18 px at 1920 (20 px / 33 px CSS at 1440). Phones: 18 px / 1.55. `text-wrap: pretty`. Consecutive paragraphs are 0.75 em apart. Lines fill the card (about 120–150 characters at desktop), a layout choice by the author; the larger leading compensates.
-- The Figma-positioned boxes (Color first context, diagnosis, palette and method; Masters VR panels; PDER cards) keep their own sizes. They are outside the body role.
-- Body in the PDER boxes: Urbanist 400, 14.07 px / 20 px (desktop); 14 px / 20.1 px inside the diagnostic box.
-- PDER tag: Urbanist 600, 18.33 px / 22 px, uppercase.
-- Dark theme: headings and key figures switch to `--neutro-claro`.
-
-### Buttons and pills
-
-- Pills use `--raio-pilula`.
-- Tap targets on phones: interactive controls get `min-height: 24px` (WCAG 2.5.8). The pause button on subpages is 44 px.
-
-### Page header and card rhythm (all subpages)
-
-- **Below 1920px every page header follows Color first:** title (Space Mono 700, `clamp(2.2rem, 9vw, 3rem)`, line height 1.05, no tracking), then the opening text (Space Mono 400, 19px / 27px, capped at 62ch from 1100px), then the pills, then the tags, 16px apart. Padding 24px / 18px, so header text lines up with the section cards.
-- **Header pills below 1920px:** as wide as their text. Category pill Lime, Space Mono 700 15px / 22px, padding 8px 16px. Award pill dark green `#1a3a06` with Lime text, 13px / 18px, 8px under the first pill. Tags Orange, 14px / 20px, padding 6px 14px, 8px apart. The 1920 canvas keeps its Figma sizes (title 70px, opening 28–30px, pills 17px and 13–15px, tags 16px).
-- **Card rhythm:** header, credits, Territories cover, section cards and Next project all span the gallery width, 8px apart, on every width (they used to be 44px narrower with 16–80px gaps below 1920).
-- **Next project** (`.proximo`): Forest card, 20px radius, padding 30px / 18px (24px / 18px below 1920), title in Urbanist 700; a title's `<em>` does not switch font. Color first gets the same card from `tcc.css`, because it does not load `caso.css`.
-- **Body text on the 1920 canvas** fills the card on every page (Color first's flow sections included).
-
-### Metadata components
-
-- `.case-meta` (case pages): flex row, 10px gap, each item `--t-lime` background, 22 px radius, padding 10px 20px, minimum width 200 px.
-- `.creditos`: `--raio-cartao`, padding 22px 28px.
-
-### Problem, Decision, Evidence and Result boxes
-
-- The PDER row sits in the diagnostic box (`.caixa-diagnostico`). Four items: Problem, Decision, Evidence, Result.
-- Each `.pder-item` gets its own card colour through `--cartao` and text colour through `--tx`.
-- `.pder-item` has the asymmetric radius `0 60px`. Kept as an intentional variation.
-- The row sits on a 4-column grid with 292.48 px columns and 6 px gaps (desktop). Phones stack it.
-
-### Image containers and captions
-
-- `.foto-caixa`: white, `--raio-cartao`, 5 px padding, 8 px grid gap.
-- `.foto-celula`: `--raio-cartao`, `overflow: hidden`, `--peri` background.
-- Captions: see `.lay-legenda` and the caption rules in `tcc.css`.
-
-### Borders, radii and interaction states
-
-- Focus: 3 px solid outline with 3 px offset, focus-visible only. Home: Tangerine `--orange`. Subpages, light theme: Ink by default (it stays visible on the orange gallery), Tangerine on the PDER buttons, photo controls and sidebar items. Subpages, dark theme: the generic Ink ring becomes Honey `--amber-claro` (Ink disappeared on Mulberry cards and the Ink gallery); component rings keep their own colour (Tangerine on photos, PDER buttons and sidebar items, Ink in the VR study), and the Lime bar pills (Contact, Color Perception) keep Ink because their ring is drawn on the Lime. Known weak rings, unchanged: Tangerine on white photo frames (about 2.9:1) and on the home's Lime and Periwinkle controls, and the VR buttons' Ink on Mulberry in dark theme. Pills pull the ring onto the visible pill with a negative offset.
-- Timeline items reveal their hidden text on `:focus-within` (`tcc.css`).
-- Animations: the timeline and theme knob run at 320 ms ease; the cut reveal runs at 240 ms ease. Reduced-motion removes the motion.
-
-### Register: variations kept and decisions pending
+## Known gaps and pending decisions
 
 | Item | Where | Status |
 |---|---|---|
-| `.case-meta` radius 22 px | Case metadata cards | Kept. Not the same as `--raio-cartao` (20 px). Pending: unify or keep. |
-| `.pder-item` radius `0 60px` | PDER boxes | Kept (intentional). |
-| Radius 24 px and 18 px | Several inner boxes | Pending: unify to a token, or keep. |
-| Section badge 17.6 px and PDER tag 18.33 px | Badge and tag | Pending: odd sizes, decide whether to round. |
-| Chapter padding on phones | 24px / 18px everywhere | Done. |
-
-## Do and don't
-
-- Reuse the tokens above. Do not add a hue.
-- Keep Context-box body text in Indigo `#425399` for Objective, and in Ink `#26030A` for Framework, as approved.
-- Keep Objective at its 300px expanded height with the 196px body. Framework and Founding size to their text.
-- Do not add shadows to cards.
-- Keep the focus ring at 3px with a 3px offset, in the colours listed under Borders, radii and interaction states.
-- Keep the `prefers-reduced-motion` guards.
-- When the arrow animates, move only the arrow. The pill stays still.
-- Section numbers run 01 to 09 in document order. Figma's own labels say 01 and 02; the user chose sequential numbering.
-- Do not add literal hex values for palette colours. Use the `tokens.css` variables. A colour outside the palette needs to be added to this file first.
-
-## Known gaps
-
-- Colours outside the palette are still literal: `#1C3F01`, `#8C9BEA`, `#5B3A44`, `#7A0A3B`, `#FC4D17`, `#EEBE55`, `#1A3A06`, plus one fallback in `tcc.css`. Add them to the palette in this file or replace them with a palette colour.
-- The Renner logo is clipped in the home brand strip. It is awaiting a decision.
+| Literal colours outside the palette: `#1C3F01`, `#8C9BEA`, `#5B3A44`, `#7A0A3B`, `#FC4D17`, `#EEBE55`, `#1A3A06`, plus one fallback in `tcc.css` | Various | Add to the palette or replace with a palette colour |
+| `.case-meta` radius 22px (not 20px) | Case metadata | Kept. Pending: unify or keep |
+| Radii 24px and 18px | Several inner boxes | Pending: unify to a token or keep |
+| Section badge 17.6px and PDER tag 18.33px | Badge, tag | Pending: round or keep |
+| Weak focus rings: Tangerine on white photo frames (about 2.9:1) and on the home's Lime-light and Periwinkle controls; VR buttons' Ink on Mulberry in the dark theme (1.4:1) | Photos, home, Masters | Unchanged |
+| Hover states not audited across pages | All | Pending |
+| Renner logo clipped in the brand strip | Home | Awaiting a decision |
+| Covers other than Territories need 2× exports for retina | Covers | Awaiting assets |
