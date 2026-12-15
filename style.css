@@ -2293,3 +2293,8 @@ body.pagina-sensa .lay-cabeca .lay-indice { color: var(--lime) !important; }
     @keyframes caso-painel-acende { from { opacity: .25; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* Sensa! e Rudauana no celular e tablet: o rótulo da seção (A / Concept…) fica sempre acima do título, em todas as seções da página */
+@media (max-width: 1099px) {
+  .pagina-sensa .lay-cabeca, .pagina-rudauana .lay-cabeca { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
