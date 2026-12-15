@@ -653,7 +653,8 @@ img {
   }
 
   .intro-rail {
-    grid-template-rows: 40px 100px 260px minmax(300px, 445px) 50px;
+    grid-template-columns: minmax(0, 1fr); /* a coluna segue os 320px da trilha; sem isso o conteúdo de 399px passava por baixo do painel de trabalhos */
+    grid-template-rows: 40px 100px auto auto 50px; /* bio e pesquisa crescem com o texto na coluna de 320px */
   }
 
   .presentation-card {
@@ -1730,10 +1731,29 @@ html.carregando .loader {
 .bio-card > p { font-size: 17px !important; line-height: 25px !important; }
 
 /* Caixa de pesquisa (Figma 53:34): 140px de altura, fundo lima, título e resumo nas posições do Figma, bloco de 26 x 24 no canto superior direito */
-.research-links .research-link--card { display: block; position: relative; height: 140px; min-height: 0; padding: 0; overflow: hidden; border-radius: 15px; background: #CBEE2F; color: #183900; }
-.research-links .research-link--card::after { content: ""; position: absolute; left: 370px; top: 10px; width: 26px; height: 24.24px; background: #183900; }
-.research-links .research-link--card .research-link-titulo { position: absolute; left: 12px; top: 9px; width: 345px; margin: 0; font: 600 12px/14.4px "Urbanist:SemiBold", sans-serif; word-wrap: break-word; }
-.research-links .research-link--card .research-link-texto { position: absolute; left: 12px; top: 61px; width: 384px; margin: 0; font: 400 9.5px/11px "Urbanist:Regular", sans-serif; text-align: justify; word-wrap: break-word; }
+.research-links .research-link--card { position: relative; align-items: stretch; justify-content: flex-start; border-radius: 15px; background: #CBEE2F; color: #183900; }
+.research-links .research-link--card::after { content: ""; position: absolute; right: 12px; top: 12px; width: 26px; height: 24.24px; background: #183900; }
+/* Celular: o cartão cresce com o texto; resumo em 13px, alinhado à esquerda, até 6 linhas (o cartão leva à matéria completa) */
+.research-links .research-link--card .research-link-titulo { padding-right: 34px; font: 600 15px/20px "Urbanist:SemiBold", sans-serif; }
+.research-links .research-link--card .research-link-texto { font: 400 13px/19px "Urbanist:Regular", sans-serif; text-align: left; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+/* Tablet (761–1100px, coluna de 320px): o cartão cresce com o título; resumo em 13px, 3 linhas */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .bio-actions { flex-wrap: wrap; gap: 10px 12px; }
+  /* o painel de trabalhos acompanha a altura da coluna da esquerda, mantendo a proporção 550:310 das duas linhas */
+  .work-panel { display: flex; flex-direction: column; }
+  .work-grid { flex: 1 1 auto; grid-template-rows: minmax(360px, 1.77fr) minmax(200px, 1fr); }
+  .research-links .research-link--card .research-link-texto { -webkit-line-clamp: 3; }
+}
+/* Desktop (1101px+): a coluna de pesquisa tem altura fixa (445px, três cartões de 140, canvas Figma 408 x 140):
+   título e resumo em fluxo, 8px entre eles; resumo em 12px, cortado nas linhas que cabem
+   (4 sob o título de 3 linhas da tese, 5 nos outros) */
+@media (min-width: 1101px) {
+  .research-links .research-link--card { height: 140px; min-height: 0; gap: 8px; padding: 9px 12px; overflow: hidden; }
+  .research-links .research-link--card::after { top: 10px; }
+  .research-links .research-link--card .research-link-titulo { margin: 0; padding: 0 39px 0 0; font: 600 12px/14.4px "Urbanist:SemiBold", sans-serif; word-wrap: break-word; }
+  .research-links .research-link--card .research-link-texto { margin: 0; font: 400 12px/15.5px "Urbanist:Regular", sans-serif; -webkit-line-clamp: 5; word-wrap: break-word; }
+  .research-links .research-link--tcc .research-link-texto { -webkit-line-clamp: 4; }
+}
 
 /* Start Here no desktop: 17px com entrelinha de 20px (Figma), dentro dos 161px do bloco */
 @media (min-width: 1101px) {
@@ -1769,3 +1789,13 @@ html.carregando .loader {
 .nav-pill, .work-tabs .tab-percepcao { margin: -3px; box-sizing: border-box; border: 3px solid transparent; background-clip: padding-box; }
 .nav-pill { height: 33px; }
 .work-tabs .tab-percepcao { width: 188px; height: 33px; }
+
+/* Celular estreito (320–360 px): as abas do cabeçalho quebram para a linha de baixo em vez de vazar da tela */
+@media (max-width: 1100px) {
+  .work-tabs { flex-wrap: wrap; height: auto; row-gap: 8px; }
+}
+
+/* Celular de 320–359 px: a arte "let's talk about accessible COLOR" (910 px de canvas) encolhe para caber na caixa do rodapé */
+@media (max-width: 359px) {
+  .contact-art { transform: translateX(-50%) scale(0.32); }
+}

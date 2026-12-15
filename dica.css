@@ -24,3 +24,8 @@
 }
 .dica-texto:focus-visible,
 .dica-fechar:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Celular: a dica desce para o rodapé da tela, acima do botão de pausa (44 px a 16 px da borda), e não cobre a barra Info/Contact */
+@media (max-width: 1099px) {
+  .dica-percepcao { top: auto; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); left: 16px; right: 16px; max-width: none; }
+}

@@ -94,8 +94,8 @@ simBotao.className = "sim-botao";
 simBotao.type = "button";
 simBotao.setAttribute("aria-expanded", "false");
 simBotao.setAttribute("aria-controls", "sim-painel");
-simBotao.innerHTML = icone + "<span>Color perception</span>";
-simBotao.setAttribute("aria-label", "Color perception");
+simBotao.innerHTML = icone + "<span>Color Perception</span>";
+simBotao.setAttribute("aria-label", "Color Perception");
 
 const painel = document.createElement("div");
 painel.className = "sim-painel";

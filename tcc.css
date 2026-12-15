@@ -848,3 +848,9 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 @media (min-width: 1100px) {
   body.pagina-cor .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { left: 18px !important; top: 1292px !important; width: 575px !important; }
 }
+
+/* Lateral (desktop): título longo termina em reticências em repouso; no hover/foco as reticências saem e o texto desliza como antes */
+@media (min-width: 1100px) {
+  .tcc-texto { overflow: hidden; text-overflow: ellipsis; }
+  .tcc-item:hover .tcc-texto, .tcc-item:focus-within .tcc-texto { overflow: visible; text-overflow: clip; }
+}

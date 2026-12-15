@@ -37,7 +37,7 @@ document.querySelectorAll("[data-project]").forEach((button) => {
 pauseButton?.addEventListener("click", () => {
   const paused = root.classList.toggle("motions-paused");
   pauseButton.setAttribute("aria-pressed", String(paused));
-  pauseButton.textContent = paused ? "Resume Motions" : "Pause Motions";
+  pauseButton.textContent = paused ? "Resume motions" : "Pause motions";
 });
 
 topButton?.addEventListener("click", () => {

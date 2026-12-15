@@ -8,7 +8,7 @@
 
   var dica = document.createElement("aside");
   dica.className = "dica-percepcao";
-  dica.setAttribute("aria-label", "Color perception tip");
+  dica.setAttribute("aria-label", "Color Perception tip");
   dica.hidden = true;
   dica.innerHTML =
     '<button type="button" class="dica-texto">See this page through other types of color vision. Try the color perception simulations.</button>' +
@@ -33,5 +33,11 @@
     if (e.key === "Escape" && !dica.hidden) fechar();
   });
 
-  setTimeout(function () { dica.hidden = false; }, 6000);
+  /* Some ao rolar a página (depois de 1,5 s visível), para não cobrir o conteúdo enquanto a pessoa lê */
+  var desde = 0;
+  document.addEventListener("scroll", function () {
+    if (!dica.hidden && desde && Date.now() - desde > 1500) fechar();
+  }, { capture: true, passive: true });
+
+  setTimeout(function () { dica.hidden = false; desde = Date.now(); }, 6000);
 })();
