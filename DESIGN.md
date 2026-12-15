@@ -119,12 +119,20 @@ Observed scale:
 
 ### Responsive bands and touch targets
 
-- **Bands.** Phone up to 699px, tablet 700–1099px, desktop canvas 1100px and up (the home uses 760 / 761–960 / 961–1100 / 1101+). Every subpage stylesheet, `vr.css` included, switches at 1099/1100; the canvas zoom must not meet a mobile rule at exactly 1100px.
+- **Bands.** Phone up to 699px, tablet 700–1099px, laptop 1100–1919px, desktop canvas 1920px and up (the home uses 760 / 761–960 / 961–1919 / 1920+). Below 1920 nothing is zoomed: the layout is fluid and `--z` is 1, so text keeps its CSS size and browser zoom (Ctrl+) enlarges it (WCAG 1.4.4). Every subpage stylesheet, `vr.css` included, switches at 1919/1920.
+- **Laptop 1100–1919px.** Case pages put the sidebar (`.tcc-lateral`) in a sticky first column, `clamp(260px, 22vw, 380px)` wide, with the project list stacked; the content runs in the second column. The Color Perception pill keeps its text width, right-aligned as on the canvas. The case lead is capped at 62ch. The color-simulation tabs (`.pp-sims`) wrap onto new lines instead of scrolling sideways.
+- **Desktop canvas 1920px and up.** The 1920 canvas is scaled with CSS `zoom: var(--z)`. `home.js` and `tcc-base.js` recompute `--z` on resize and through a `ResizeObserver`, so it updates when a scrollbar appears. On viewports wider than 2.2:1 (ultrawide, such as 3440×1440) the zoom is capped by height and the canvas is centred; `--z` never drops below 1. `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit beside it.
+- **No horizontal scroll.** Causes are fixed first; as a guard, `html, body { overflow-x: clip }` and `.tcc-galeria { overflow-x: hidden }`. Scrollbars are never hidden with `::-webkit-scrollbar` or `scrollbar-width: none`.
+- **Pause button and Color Perception tip on the canvas.** Both use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
 - **Home 761–960px.** The thesis card spans the top row and the other four projects sit in two columns, as on the phone, so award pills never wrap word by word.
 - **Case pages 700–1099px.** Running text is capped at 68ch. PDER cards sit in two columns and size to their text (no minimum height). The dot chart is capped at 560px. Context accordions run full width.
 - **VR study 700–1099px.** Live view spans the row; Scenario and Conditions sit side by side below it; the four message-path stages sit in two columns with Intended message full width.
-- **Touch targets.** Below 1100px, or on any touch screen, controls are at least 44px. On the zoomed desktop canvas they are at least 24px on screen: `calc(24px / var(--z))`. Pills (header pills, Color Perception, theme switch, the accessibility-text pill on photos) grow their hit area with a transparent border and `background-clip: padding-box`, with a matching negative margin, so the drawing and the layout do not move; their focus ring is pulled back onto the visible pill with a negative `outline-offset`. Rules that change an element's height apply only below 1100px, never by pointer type, so the desktop Figma boxes keep their geometry on touch laptops and tablets in landscape.
-- **2560px and up.** Case pages are the 1920 canvas at zoom 1.33, by design. The home keeps its 1900px maximum width.
+- **Touch targets.** Below 1920px, or on any touch screen, controls are at least 44px. On the zoomed desktop canvas they are at least 24px on screen: `calc(24px / var(--z))`. Pills (header pills, Color Perception, theme switch, the accessibility-text pill on photos) grow their hit area with a transparent border and `background-clip: padding-box`, with a matching negative margin, so the drawing and the layout do not move; their focus ring is pulled back onto the visible pill with a negative `outline-offset`.
+- **Images on 2K/4K and retina.** Cover images that have a larger version use `image-set(... 1x, ... 2x)` (Territories card on the home). Other covers need 2× exports.
+
+## Consent
+
+- Google Analytics (`G-BVPK300FQQ`) runs in Consent Mode. Each page's `<head>` sets `analytics_storage` to `denied` unless `localStorage` key `consentimento` is `aceito`. `consentimento.js` shows a small English banner (Accept / Decline) at the bottom right until a choice is saved; it sits right after "Skip to content" in the tab order, and its buttons are 44px tall.
 
 ## Elevation and shape
 

@@ -11,7 +11,7 @@
   function zoomCanvas() {
     var d = document.documentElement, w = d.clientWidth;
     // telas ultrawide (mais largas que 2,2:1): limitado pela altura e centralizado; nunca abaixo de 1 no canvas
-    var z = w < 1920 ? w / 1920 : Math.max(1, Math.min(w / 1920, d.clientHeight * 2.2 / 1920));
+    var z = w < 1920 ? 1 : Math.max(1, Math.min(w / 1920, d.clientHeight * 2.2 / 1920));
     document.documentElement.style.setProperty('--z', z);
     var ms = Math.min(1, (innerHeight / z) / 1065);
     document.documentElement.style.setProperty('--ms', ms);

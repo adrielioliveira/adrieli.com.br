@@ -137,11 +137,11 @@ topButton?.addEventListener("click", () => {
 
   const pagina = document.querySelector("main.site-shell");
   // canvas de 1920px escalado à largura da janela (desktop), como nas páginas do TCC
-  // Telas ultrawide (mais largas que 2,2:1, como 3440x1440): o zoom é limitado pela altura e o canvas fica centralizado; nunca abaixo de 1
+  // Abaixo de 1920 não há zoom (layout fluido), então --z vale 1. Telas ultrawide (mais largas que 2,2:1, como 3440x1440): o zoom é limitado pela altura e o canvas fica centralizado; nunca abaixo de 1
   const zoomCanvas = () => {
     const d = document.documentElement;
     const w = d.clientWidth;
-    d.style.setProperty("--z", w < 1920 ? w / 1920 : Math.max(1, Math.min(w / 1920, d.clientHeight * 2.2 / 1920)));
+    d.style.setProperty("--z", w < 1920 ? 1 : Math.max(1, Math.min(w / 1920, d.clientHeight * 2.2 / 1920)));
   };
   zoomCanvas();
   window.addEventListener("resize", zoomCanvas);

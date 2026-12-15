@@ -1626,6 +1626,8 @@ html.carregando .loader {
 /* Capa do bloco Territories (Home): imagem de fundo do bloco; as pílulas de título e ano ficam por cima */
 .research-card[data-project="editorial"] {
   background-image: url("assets/home/territories-capa-card.webp");
+  /* 2x para telas retina e 2K/4K: a mesma ilustração em 1234 px, já usada na página do projeto */
+  background-image: image-set(url("assets/home/territories-capa-card.webp") 1x, url("assets/home/territories-capa.webp") 2x);
   background-size: cover;
   background-position: center;
 }
@@ -1845,3 +1847,9 @@ html body .nav-pill:focus-visible, html body .work-tabs .tab-percepcao:focus-vis
 /* Nada no site rola na horizontal. clip (e não hidden) em html/body não cria contêiner de rolagem e não quebra position: sticky */
 html, body { overflow-x: clip; }
 .tcc-galeria { overflow-x: hidden; }
+
+/* Link "Skip to content" (mesmo padrão das páginas internas, style.css .pular) */
+.pular { position: absolute; left: 16px; top: -60px; z-index: 1001; background: #26030A; color: #FFFFFF; padding: .6rem 1rem; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; text-decoration: none; font-weight: 600; }
+.pular:focus { top: 16px; }
+.pular:focus-visible { outline: 3px solid #FFD283; outline-offset: 3px; }
+#conteudo:focus { outline: none; }
