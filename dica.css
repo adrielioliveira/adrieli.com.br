@@ -29,3 +29,12 @@
 @media (max-width: 1099px) {
   .dica-percepcao { top: auto; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); left: 16px; right: 16px; max-width: none; }
 }
+
+/* Notebook (1100–1919px, layout fluido, sem zoom): no alto à direita, abaixo da barra Info/Contact */
+@media (min-width: 1100px) and (max-width: 1919px) {
+  .dica-percepcao { top: var(--topo-caixa); }
+}
+/* Canvas (1920px+): a dica cresce com o zoom e fica alinhada à borda direita do canvas, também quando ele está centralizado */
+@media (min-width: 1920px) {
+  .dica-percepcao { zoom: var(--z, 1); top: var(--topo-caixa); right: calc((100vw / var(--z, 1) - 1920px) / 2 + 16px); max-width: 300px; }
+}

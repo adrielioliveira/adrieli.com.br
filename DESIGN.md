@@ -117,6 +117,23 @@ Observed scale:
 - **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
 - **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
 
+### Responsive bands and touch targets
+
+- **Bands.** Phone up to 699px, tablet 700–1099px, laptop 1100–1919px, desktop canvas 1920px and up (the home uses 760 / 761–960 / 961–1919 / 1920+). Below 1920 nothing is zoomed: the layout is fluid and `--z` is 1, so text keeps its CSS size and browser zoom (Ctrl+) enlarges it (WCAG 1.4.4). Every subpage stylesheet, `vr.css` included, switches at 1919/1920.
+- **Laptop 1100–1919px.** Case pages put the sidebar (`.tcc-lateral`) in a first column, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it), `clamp(260px, 22vw, 380px)` wide, with the project list stacked; the content runs in the second column. The Color Perception pill keeps its text width, right-aligned as on the canvas. The case lead is capped at 62ch. The color-simulation tabs (`.pp-sims`) wrap onto new lines instead of scrolling sideways.
+- **Desktop canvas 1920px and up.** The 1920 canvas is scaled with CSS `zoom: var(--z)`. `home.js` and `tcc-base.js` recompute `--z` on resize and through a `ResizeObserver`, so it updates when a scrollbar appears. On viewports wider than 2.2:1 (ultrawide, such as 3440×1440) the zoom is capped by height and the canvas is centred; `--z` never drops below 1. `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit beside it.
+- **No horizontal scroll.** Causes are fixed first; as a guard, `html, body { overflow-x: clip }` and `.tcc-galeria { overflow-x: hidden }`. Scrollbars are never hidden with `::-webkit-scrollbar` or `scrollbar-width: none`.
+- **Pause button and Color Perception tip on the canvas.** Both use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
+- **Home 761–960px.** The thesis card spans the top row and the other four projects sit in two columns, as on the phone, so award pills never wrap word by word.
+- **Case pages 700–1099px.** Running text is capped at 68ch. PDER cards sit in two columns and size to their text (no minimum height). The dot chart is capped at 560px. Context accordions run full width.
+- **VR study 700–1099px.** Live view spans the row; Scenario and Conditions sit side by side below it; the four message-path stages sit in two columns with Intended message full width.
+- **Touch targets.** Below 1920px, or on any touch screen, controls are at least 44px. On the zoomed desktop canvas they are at least 24px on screen: `calc(24px / var(--z))`. Pills (header pills, Color Perception, theme switch, the accessibility-text pill on photos) grow their hit area with a transparent border and `background-clip: padding-box`, with a matching negative margin, so the drawing and the layout do not move; their focus ring is pulled back onto the visible pill with a negative `outline-offset`.
+- **Images on 2K/4K and retina.** The Territories card on the home uses `image-set(... 1x, ... 2x)` for retina and switches to the 1234px file from 2400px wide, because `image-set` follows pixel density, not CSS zoom. Other covers need 2× exports.
+
+## Consent
+
+- Google Analytics (`G-BVPK300FQQ`): `gtag.js` is downloaded only after Accept (`carregarAnalytics` in each page's `<head>`, also called when `localStorage` key `consentimento` is `aceito`); Consent Mode defaults `analytics_storage` to `denied`. `consentimento.js` shows a small English banner (Accept / Decline) until a choice is saved: in the page flow at the top below 1100px, fixed at the bottom right from 1100px, zoomed with `--z` on the canvas. It sits right after "Skip to content" in the tab order, and its buttons are 44px tall. The `.tcc-galeria` guard is `overflow-x: hidden` only at 1920 and up (where it is the scroller) and `clip` below, so the laptop sidebar stays sticky.
+
 ## Elevation and shape
 
 - **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.

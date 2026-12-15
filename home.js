@@ -137,9 +137,17 @@ topButton?.addEventListener("click", () => {
 
   const pagina = document.querySelector("main.site-shell");
   // canvas de 1920px escalado à largura da janela (desktop), como nas páginas do TCC
-  const zoomCanvas = () => document.documentElement.style.setProperty("--z", document.documentElement.clientWidth / 1920);
+  // Abaixo de 1920 não há zoom (layout fluido), então --z vale 1. Telas ultrawide (mais largas que 2,2:1, como 3440x1440): o zoom é limitado pela altura e o canvas fica centralizado; nunca abaixo de 1
+  const zoomCanvas = () => {
+    const d = document.documentElement;
+    const w = d.clientWidth;
+    // innerWidth decide como o media query (conta a barra de rolagem); o zoom usa a largura útil (clientWidth)
+    d.style.setProperty("--z", innerWidth < 1920 ? 1 : Math.min(w / 1920, Math.max(1, d.clientHeight * 2.2 / 1920)));
+  };
   zoomCanvas();
   window.addEventListener("resize", zoomCanvas);
+  // a barra de rolagem vertical aparece quando o loader sai e não dispara resize: o ResizeObserver percebe a largura nova
+  if ("ResizeObserver" in window) new ResizeObserver(zoomCanvas).observe(document.documentElement);
   const aba = document.querySelector(".tab-percepcao");
   const painel = document.createElement("div");
   painel.className = "sim-painel";

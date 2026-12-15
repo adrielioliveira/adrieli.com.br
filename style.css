@@ -1030,7 +1030,7 @@ a.tile:hover .geleia { transform: rotate(14deg) scale(1.06); }
 .cap-corpo > .slot + .slot, .cap-corpo > .slot + .grade-2, .cap-corpo > .grade-2 + .slot, .cap-corpo > .grade-2 + .grade-3, .cap-corpo > .slot + .grade-3 { margin-top: 8px; }
 .capa-case { width: min(1100px, 100% - 32px); }
 
-@media (max-width: 1100px) { .pder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1919px) { .pder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .case-miolo { grid-template-columns: 1fr; grid-template-areas: "voltar" "num" "titulo" "lead" "formal" "meta" "blob"; }
   .case-hero .flutua { width: min(78%, 280px); margin: 2.4rem auto 0; }
@@ -1902,7 +1902,7 @@ body.pagina-paineis #work { display: none; }
 :root:root[data-tema="escuro"] body.pagina-paineis .voltar-topo::before { border-top-color: var(--cream-soft); }
 
 /* Tipografia (desktop, páginas de caso e demais páginas fora do Figma): texto um pouco menor e com mais respiro */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body:not(.tcc-novo) { font-size: 1rem; line-height: 1.62; }
   body:not(.tcc-novo) .cap-corpo > p:not(.nome-destaque) { font-size: 1.05rem; }
   body:not(.tcc-novo) .cap-cabeca h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
@@ -1912,7 +1912,7 @@ body.pagina-paineis #work { display: none; }
   body:not(.tcc-novo) .citacao { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
   body:not(.tcc-novo) .proximo strong { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body:not(.tcc-novo) .nav-links a { font-size: 1.02rem; }
 }
 
@@ -2098,7 +2098,7 @@ body.pagina-masters .capitulo .cap-corpo > p:not([style]) { max-width: none; }
 .pagina-sobre .about-perfil .creditos-faixa .creditos { display: grid; gap: 12px; }
 .pagina-sobre .about-perfil .sobre-foto { margin: 0; }
 .pagina-sobre .about-perfil .cx-pilulas { align-items: flex-start; }
-@media (max-width: 1099px) { .pagina-sobre .about-layout { grid-template-columns: 1fr; } }
+@media (max-width: 1919px) { .pagina-sobre .about-layout { grid-template-columns: 1fr; } }
 .pagina-sobre .about-layout > * { position: static !important; width: auto !important; min-width: 0; }
 .pagina-sobre .about-perfil .caixa-caso, .pagina-sobre .about-bio .capitulo { position: relative !important; width: 100% !important; height: auto !important; max-width: none; }
 .pagina-sobre .about-perfil .sobre-foto, .pagina-sobre .about-perfil .creditos-faixa { width: 100% !important; }
@@ -2130,7 +2130,7 @@ body.pagina-sobre #secao-1 .cap-corpo > p:last-child { margin-bottom: 0; }
 body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
 
 /* About: caixas alinhadas em topo, base e largura. No desktop a coluna de perfil e a caixa da biografia têm a mesma altura; a foto ocupa o que sobra. */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body.pagina-sobre .about-layout { align-items: stretch; }
   body.pagina-sobre .about-perfil { display: flex; flex-direction: column; gap: 9px; height: 100%; }
   body.pagina-sobre .about-perfil .caixa-caso,
@@ -2147,7 +2147,7 @@ body.pagina-sobre .about-layout { gap: 8px; }
 body.pagina-sobre .about-perfil { gap: 8px; }
 
 /* About (desktop): perfil em três caixas lado a lado no topo; biografia em uma caixa de 1250px embaixo, texto em duas colunas. 8px entre tudo. Canvas de 1250px, com o mesmo zoom das páginas de caso. */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body.pagina-sobre .about-layout { display: flex; flex-direction: column; gap: 8px; width: var(--largura-cartao); max-width: none; }
   body.pagina-sobre .about-perfil { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; height: auto; align-items: stretch; }
   body.pagina-sobre .about-perfil .sobre-foto { display: block; min-height: 0; }
@@ -2158,7 +2158,7 @@ body.pagina-sobre .about-perfil { gap: 8px; }
   body.pagina-sobre #secao-1 .cap-corpo > p { break-inside: avoid; }
 }
 body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capitulo { margin-left: 0 !important; margin-right: 0 !important; }
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body.pagina-sobre .about-perfil .creditos-faixa { display: flex; }
   body.pagina-sobre .about-perfil .creditos-faixa .creditos { flex: 1; height: 100%; align-content: center; }
 }
@@ -2176,7 +2176,7 @@ body.pagina-sobre .about-perfil .caixa-caso, body.pagina-sobre .about-bio .capit
 .caixa-sobre .cs-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 :root[data-tema="escuro"] .caixa-sobre { background: var(--pink-escuro); color: var(--neutro-claro); }
 :root[data-tema="escuro"] .caixa-sobre h1, :root[data-tema="escuro"] .caixa-sobre .cs-lead { color: var(--neutro-claro); }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .caixa-sobre { height: auto; padding: var(--espaco-5) 20px; display: flex; flex-direction: column; gap: 20px; }
   .caixa-sobre .cs-texto { position: static; display: grid; gap: 16px; }
   .caixa-sobre h1 { position: static; font-size: 40px; line-height: 44px; white-space: normal; }
@@ -2219,7 +2219,7 @@ body.pagina-sobre #secao-1 .cap-corpo > p, body.pagina-sobre #secao-1 .cap-corpo
 .premio--span4 .pr-titulo { flex: 1 1 320px; }
 .premio--span4 .pr-projeto { flex: 1 1 320px; }
 .premio--span4 .pr-meta { width: 100%; margin-top: 8px; }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .premios-grade { grid-template-columns: 1fr; }
   .premio--span1, .premio--span2, .premio--span4 { grid-column: auto; flex-direction: column; }
   .caixa-premios { padding: var(--espaco-4); }
@@ -2295,7 +2295,7 @@ body.pagina-sensa .lay-cabeca .lay-indice { color: var(--lime) !important; }
 }
 
 /* Sensa! e Rudauana no celular e tablet: o rótulo da seção (A / Concept…) fica sempre acima do título, em todas as seções da página */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .pagina-sensa .lay-cabeca, .pagina-rudauana .lay-cabeca { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
@@ -2313,7 +2313,7 @@ html body.tcc-novo .colunas-texto > p,
 html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p.nota {
   font-size: 18px; line-height: 1.55; text-wrap: pretty;
 }
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao):not(.pergunta-pesquisa):not(.amostra-texto):not(:has(> .btn)),
   html body.tcc-novo #secao-1 .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao),
   html body.tcc-novo .leitura-tecnica > p,
@@ -2329,3 +2329,138 @@ html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-
 html body.tcc-novo .cap-corpo > p + p:not(.nota):not(.citacao), html body.tcc-novo .lay-texto p + p, html body.tcc-novo .leitura-tecnica > p + p { margin-top: .75em; }
 /* Títulos em fluxo: quebra equilibrada (as caixas posicionadas da Figma ficam com a quebra original) */
 html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo :is(h3, h4) { text-wrap: balance; }
+
+/* ===== Adapt: alvos de toque =====
+   Celular e tablet (ou tela de toque): 44px. Desktop: pelo menos 24px na tela, descontando o zoom do canvas (--z).
+   Nas pílulas a área extra é borda transparente (background-clip), então o desenho não muda. */
+html body .tcc-barra a, html body .tcc-barra button {
+  --alvo-borda: max(3px, calc((24px / var(--z, 1) - 27px) / 2));
+  height: calc(27px + 2 * var(--alvo-borda)); border-width: var(--alvo-borda) 3px; margin: calc(-1 * var(--alvo-borda)) -3px;
+}
+html body .foto-caixa > .foto-celula > .foto-pilula {
+  --alvo-borda: max(0px, calc((26px / var(--z, 1) - 30px) / 2));
+  border: var(--alvo-borda) solid transparent; border-inline-width: 0; background-clip: padding-box; margin: calc(-1 * var(--alvo-borda)) 0;
+}
+@media (max-width: 1919px), (pointer: coarse) {
+  html body .tcc-barra a, html body .tcc-barra button { --alvo-borda: 8.5px; }
+  html body .foto-caixa > .foto-celula > .foto-pilula { --alvo-borda: 6px; }
+}
+/* Regras que mudam a altura dos elementos: só no layout de celular/tablet, para não mexer nas caixas do canvas */
+@media (max-width: 1919px) {
+  html body .pular, html body .tcc-voltar, html body.tcc-sistema .caso-caixa-botao, html body .vr-btn { min-height: 44px; }
+  html body .vr-estudo select { min-height: 44px; }
+  html body.tcc-novo dd a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .foto-ampliada-fechar { width: 44px; height: 44px; line-height: 44px; }
+  html body .foto-ampliada-botao { min-height: 44px; }
+  html body .sim-painel label { min-height: 44px; }
+}
+@media (min-width: 1920px) {
+  html body .vr-estudo select, html body .vr-btn { min-height: calc(24px / var(--z, 1)); }
+  html body.tcc-novo dd a { display: inline-flex; align-items: center; min-height: calc(24px / var(--z, 1)); }
+}
+
+/* ===== Adapt: Color first abaixo de 1100px ===== */
+@media (max-width: 1919px) {
+  /* Cabeçalho: as mesmas pílulas do desktop (lima, verde e laranja), em fluxo e com quebra */
+  html body .caixa-info .ci-pilula { position: static; justify-self: start; display: inline-flex; width: fit-content; margin: 0; padding: 8px 16px; border-radius: var(--raio-pilula); font: 700 15px/22px "Space Mono", monospace; white-space: normal; }
+  html body .caixa-info .ci-1 { background: var(--lime-claro); color: var(--red-escuro); }
+  html body .caixa-info .ci-2 { margin-top: -8px; background: #1a3a06; color: var(--lime-claro); font-weight: 400; font-size: 13px; line-height: 18px; }
+  html body .caixa-info .ci-laranjas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  html body .caixa-info .ci-laranjas li { padding: 6px 14px; border-radius: var(--raio-pilula); background: var(--orange); color: var(--red-escuro); font: 400 14px/20px "Space Mono", monospace; }
+  /* Mesmo recuo de texto das outras seções (o .container somava 16px de cada lado) */
+  html body.tcc-novo .capitulo.caixa > .cap-grid.container { width: auto; margin-inline: 0; }
+  /* Selos 03 e 04 com o círculo, como no desktop */
+  html body.tcc-novo .tcc-paleta .cap-num { background: var(--section-badge); color: var(--red-escuro); }
+  html body.tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-num { background: var(--pink-claro); color: var(--pink-escuro); }
+  /* Seção 04: os quatro cartões já mostram Problem, Decision, Evidence e Result; os botões que repetiam o mesmo texto ficam só no desktop */
+  html body .tcc-paleta .tcc-pilulas-pal, html body .tcc-paleta .tcc-pal-painel { display: none; }
+  /* Cartões com a altura do texto (o mínimo de 260px deixava faixas vazias) */
+  html body.tcc-novo .pder-item { min-height: 0; }
+  /* Método: espaço entre o texto de abertura e os cartões */
+  html body.tcc-novo .metodo-grade { margin-top: var(--espaco-4); }
+}
+/* Tablet (700–1099px): coluna de leitura com medida confortável, cartões em duas colunas, gráficos sem esticar */
+@media (min-width: 700px) and (max-width: 1919px) {
+  html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao):not(.pergunta-pesquisa):not(.amostra-texto),
+  html body.tcc-novo #secao-1 .cap-corpo > p, html body.tcc-novo .tcc-contexto p, html body.tcc-novo .caixa-diagnostico .cap-corpo > p,
+  html body.tcc-novo .tcc-paleta .cap-corpo > p, html body.tcc-novo .capitulo--pessoas .pessoas-texto > p, html body.tcc-novo .cap-cabeca > p { max-width: 68ch; }
+  html body.tcc-novo .caixa-diagnostico .pder, html body.tcc-novo .tcc-paleta .pder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.tcc-novo .tcc-etapa { max-width: none; }
+  html body.tcc-novo .pontos-lista { max-width: 560px; }
+}
+@media (min-width: 700px) and (max-width: 1919px) {
+  /* parágrafos que tinham largura liberada com !important para o canvas do desktop */
+  html body.tcc-novo .caixa-diagnostico .cap-corpo > p, html body.tcc-novo .amostra-texto p, html body.tcc-novo .metodo-escopo,
+  html body.tcc-novo .pessoas-guia p, html body.pagina-sobre #secao-1 .cap-corpo > p:not([style]),
+  html body.tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo:not([style]) { max-width: 68ch !important; }
+}
+
+/* ===== Adapt: estudo VR (mestrado) ===== */
+@media (max-width: 1919px) {
+  /* pílulas da sessão alinhadas à esquerda, junto do texto, em vez de empilhadas à direita */
+  html body .vr-topo { justify-content: flex-start; }
+}
+/* Tablet: a vista ao vivo ocupa a largura; cenário e condições lado a lado logo abaixo; etapas em duas colunas */
+@media (min-width: 700px) and (max-width: 1919px) {
+  html body .vr-linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "vista vista" "cenario condicoes"; }
+  html body .vr-cartao--vista { grid-area: vista; }
+  html body .vr-cartao--cenario { grid-area: cenario; }
+  html body .vr-cartao--condicoes { grid-area: condicoes; }
+  html body .vr-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .vr-pretendida { grid-column: 1 / -1; }
+}
+
+/* ===== Adapt: prêmios (About) =====
+   Abaixo de 1100px o cartão largo vira coluna; com align-items: flex-start o título ficava na largura do texto inteiro (≈970px) e era cortado */
+@media (max-width: 1919px) {
+  html body .premio--span4 { flex-wrap: nowrap; align-items: stretch; }
+  html body .premio--span4 > * { flex: 0 0 auto; }
+}
+/* O anel de foco acompanha a pílula desenhada, não a área clicável ampliada */
+html body .tcc-barra a:focus-visible, html body .tcc-barra button:focus-visible,
+html body .foto-caixa > .foto-celula > .foto-pilula:focus-visible { outline-offset: calc(2px - var(--alvo-borda)); }
+@media (min-width: 1920px) and (pointer: fine) {
+  html body .pp-sims button { min-height: calc(24px / var(--z, 1)); }
+}
+/* Painel de simulação em telas baixas: rola por dentro em vez de passar da borda */
+@media (max-width: 1919px) {
+  html body .sim-painel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* ===== Notebook e monitores até 1919px: layout fluido com menu lateral =====
+   O canvas de 1920px com zoom fica só a partir de 1920px (texto no tamanho real; o Ctrl+ do navegador funciona).
+   Aqui a página usa o layout fluido, e o menu de projetos volta a ser uma coluna à esquerda, fixa ao rolar, como no desktop. */
+@media (min-width: 1100px) and (max-width: 1919px) {
+  html body .tcc-galeria { display: grid; grid-template-columns: clamp(260px, 22vw, 380px) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  html body .tcc-galeria > * { grid-column: 2; }
+  html body .tcc-galeria > .tcc-lateral { grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 8px; align-self: start; }
+  html body .tcc-modulo { border-radius: var(--raio-cartao); }
+  html body .tcc-lista { flex-direction: column; overflow: visible; margin: 0; padding: 4px 0 0; scroll-snap-type: none; }
+  html body .tcc-item { height: auto; min-height: 56px; padding-block: 10px; }
+  html body .tcc-titulo, html body .tcc-texto { white-space: normal; }
+}
+
+/* Nada no site rola na horizontal. clip (e não hidden) em html/body não cria contêiner de rolagem e não quebra position: sticky */
+html, body { overflow-x: clip; }
+/* No canvas (1920+) a galeria é o próprio rolador: hidden. Abaixo, clip, que não vira contêiner de rolagem e mantém a lateral sticky */
+@media (min-width: 1920px) { .tcc-galeria { overflow-x: hidden; } }
+@media (max-width: 1919px) { .tcc-galeria { overflow-x: clip; } }
+
+/* Botão "Pause motions" no canvas (1920px+): cresce com o zoom e fica no alto da barra lateral, entre o olho e o BACK,
+   em vez de cobrir o último projeto do menu. Acompanha a escala da barra (--ms) em janelas baixas. */
+@media (min-width: 1920px) {
+  body > .pausar-movimento { zoom: var(--z, 1); bottom: auto; top: calc(15px * var(--ms, 1)); left: calc((100vw / var(--z, 1) - 1920px) / 2 + 640px - 551px * var(--ms, 1)); min-height: 40px; }
+}
+
+/* Faixa laptop (1100–1919): a pílula Color Perception volta ao tamanho do texto, alinhada à direita como no canvas,
+   e o parágrafo de abertura dos cases fica numa medida de leitura (antes passava de 120 caracteres por linha) */
+@media (min-width: 1100px) and (max-width: 1919px) {
+  html body .tcc-barra .tcc-barra-percepcao { flex: 0 0 auto; width: auto; margin-left: auto; padding-right: 16px; }
+  html body.tcc-sistema .caixa-caso .case-lead { max-width: 62ch; }
+}
+
+/* Faixa laptop em janelas baixas (menos de 660px de altura): a lateral (até ~540px) não caberia acima do botão de pausa,
+   então deixa de ser sticky e rola com a página, em vez de ficar presa sob o botão */
+@media (min-width: 1100px) and (max-width: 1919px) and (max-height: 659px) {
+  html body .tcc-galeria > .tcc-lateral { position: static; }
+}

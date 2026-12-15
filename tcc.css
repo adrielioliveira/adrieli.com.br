@@ -122,7 +122,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 /* Desktop: canvas de 1920px, reduzido com zoom (--z) para caber na janela.
    A página não rola: a barra lateral (640px) é fixa e estática, e a galeria (1280px) é o único elemento que rola. */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   html:has(.tcc-lateral), body:has(.tcc-lateral) { height: 100%; overflow: hidden; }
   .tcc-shell {
     position: relative;
@@ -191,7 +191,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .tcc-novo .capitulo .g-item figcaption strong { color: var(--neutro-claro); }
 
 /* Celular e telas menores que a galeria */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .caixa-info .case-lead { position: static; width: auto; }
   /* capítulos da Color first no celular: mesmo padding vertical dos outros casos (24px) */
   .tcc-novo .capitulo.caixa { padding: var(--espaco-5) var(--espaco-4); }
@@ -267,7 +267,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Figma 71:101 — método: grade de 3 cartões de 390 px; Framework, Contrast, Simulations e Grayscale em largura total */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .metodo-grade { grid-template-columns: repeat(3, 390px); gap: 20px 16px; margin: 64px 0 0 -20px; }
   .tcc-novo .metodo-card { border-radius: var(--raio-cartao); padding: 17px 23px; gap: 5px; min-height: 220px; }
   .tcc-novo .metodo-card h3 { font: 800 22px/27px "Urbanist", sans-serif; letter-spacing: 0; margin: 0; text-transform: uppercase; }
@@ -286,7 +286,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-etapa img { position: absolute; left: 422px; top: 4px; width: 72px; height: 72px; }
 :root[data-tema="escuro"] .tcc-contexto { background: var(--pink-escuro); }
 :root[data-tema="escuro"] .tcc-contexto h2, :root[data-tema="escuro"] .tcc-contexto-sub, :root[data-tema="escuro"] .tcc-contexto-texto { color: var(--neutro-claro); }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-contexto { width: 100%; height: auto; padding: var(--espaco-3) var(--espaco-3) var(--espaco-5); }
   .tcc-contexto > * { position: static !important; left: auto !important; top: auto !important; width: auto; }
   .tcc-contexto-cabeca { margin-bottom: var(--espaco-2); }
@@ -296,7 +296,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Figma 71:101 — nota "*Stage 1…" fica ao lado dos pontos, como texto pequeno (não é uma barra) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .caixa-diagnostico { position: relative; }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota { position: absolute; left: 435px; top: 1292px; width: 152px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; display: block; font: 400 10px/12px "Urbanist", sans-serif; color: var(--red-escuro); }
   .tcc-novo .caixa-diagnostico .cap-corpo > p.nota::before { display: none; }
@@ -305,7 +305,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: 8px; }
 
 /* ===== Figma 71:101 — posições exatas (desktop, ≥1100px). Coordenadas do próprio nó. ===== */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   /* Módulo (71:328, ajustado): 640 x 1065, branco, sem raio. Os cinco projetos ocupam a altura toda */
   .tcc-modulo { height: 1065px; border-radius: 0; }
 
@@ -398,7 +398,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Celular: a paleta volta ao fluxo normal, com as pílulas empilhadas */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-pilulas-pal { position: static; width: auto; height: auto; display: grid; gap: 8px; margin: var(--espaco-3) 0; }
   .tcc-pal-pilula { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: 56px; font-size: 26px; line-height: 56px; }
   .tcc-pal-seta { position: absolute !important; left: auto !important; right: 16px !important; top: 50% !important; margin-top: -20px; zoom: 0.5556; }
@@ -407,7 +407,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Ajustes finos do Figma 71:101 (desktop) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .caixa-diagnostico .pder-tag { display: block; }
   .tcc-paleta .paleta-pilulas { border: 0; color: var(--neutro-claro); }
   .tcc-paleta .paleta-pilulas h3 { color: var(--neutro-claro); }
@@ -417,7 +417,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca h2 { color: var(--neutro-claro); }
 
 /* Caixas da Context (Objective, Framework, Founding criterion): uma aberta por vez; as de baixo descem */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-contexto { height: calc(665px + var(--a1, 0px) + var(--a2, 0px) + var(--a3, 0px)); transition: height 320ms ease; }
   .tcc-etapa--2 { top: calc(374px + var(--a1, 0px)); transition: top 320ms ease; }
   .tcc-etapa--3 { top: calc(464px + var(--a1, 0px) + var(--a2, 0px)); transition: top 320ms ease; }
@@ -431,7 +431,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-etapa-texto--escuro { color: var(--red-escuro); }
   .tcc-etapa-abre[aria-expanded="true"] .tcc-etapa-texto { opacity: 1; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-etapa-abre { display: flex; flex-wrap: wrap; align-items: center; position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 80px; padding: 14px 20px; margin: 0; border: 0; text-align: left; cursor: pointer; overflow: visible; }
   .tcc-etapa-titulo { flex: 1; position: static; height: auto; line-height: 1.15; font: 600 28px/1.15 "Urbanist", sans-serif; color: inherit; }
   .tcc-etapa-texto { display: none; height: auto; overflow: visible; position: static; order: 3; flex-basis: 100%; width: auto; margin-top: var(--espaco-2); font: 600 18px/24px "Urbanist", sans-serif; color: inherit; }
@@ -452,7 +452,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 @keyframes seta-fecha { 0% { transform: translateY(20.17px) rotate(180deg); } 100% { transform: translateY(0) rotate(0deg); } }
 .animar[aria-expanded="true"] .tcc-seta-setinha { animation: seta-abre 360ms ease both; }
 .animar[aria-expanded="false"] .tcc-seta-setinha { animation: seta-fecha 360ms ease both; }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-etapa-abre .tcc-seta-abre { position: relative !important; left: auto !important; top: auto !important; zoom: 0.5556; margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -460,14 +460,14 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 }
 
 /* Celular (layout): título de seção cabe em uma linha; rótulo e texto dos cartões mais próximos; mesmo espaço antes de Method. O desktop segue as coordenadas do Figma. */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-novo .cap-cabeca h2 { font: 700 1.8rem/1.3 "Space Mono", monospace; }
   .tcc-novo .pder-item p { margin-top: 14px; }
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] { margin-top: var(--espaco-1); }
 }
 
 /* Celular (tipografia): piso de 12px nas amostras da paleta, com quebra de linha; cartões do Diagnosis em 16px, com um degrau a mais de peso nos cartões escuros; quebra de texto equilibrada nos títulos. O desktop segue o Figma. */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-novo .amostra-faixa { font-size: clamp(.75rem, 6cqi, .8rem); }
   .tcc-novo .amostra { aspect-ratio: auto; }
   .tcc-novo .amostra-txt { white-space: normal; }
@@ -496,7 +496,7 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 .tcc-novo .galeria > .g-row { display: contents; }
 .tcc-novo .galeria .g-item { flex: 0 0 min(520px, 80vw); scroll-snap-align: start; }
 .tcc-novo .galeria .g-item .slot-img { height: 360px; }
-@media (max-width: 1099px) { .tcc-novo .galeria .g-item .slot-img { height: auto; aspect-ratio: 4 / 3; } }
+@media (max-width: 1919px) { .tcc-novo .galeria .g-item .slot-img { height: auto; aspect-ratio: 4 / 3; } }
 .tcc-novo .galeria:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .tcc-novo .galeria .g-item figcaption { font: 400 14px/20px "Urbanist", sans-serif; }
 .tcc-novo .ler-acess { display: flex; width: fit-content; align-items: center; margin: 10px 0 0; padding: 6px 16px; border: 0; border-radius: var(--raio-pilula); background: var(--red-escuro); color: var(--neutro-claro); font: 600 14px/20px "Urbanist", sans-serif; cursor: pointer; }
@@ -510,13 +510,13 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 
 /* Celular, tema escuro: os chips são laranja e a página atual é tinta (no desktop as cores ficam na pílula) */
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   :root[data-tema="escuro"] .tcc-item { background: var(--orange); }
   :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: var(--red-escuro); }
 }
 
 /* Desktop: a caixa "próximo projeto" tem a largura das outras caixas da galeria (1250px, na mesma margem); a galeria tem 1280px */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .proximo { width: 100%; margin-left: 0; margin-right: 0; box-sizing: border-box; }
 }
 
@@ -532,7 +532,7 @@ body.tcc-novo.tcc-sistema .case-hero > .container { width: auto; max-width: none
 body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 
 /* Paleta (desktop): três colunas iguais, um par por coluna, com a forma em tamanho de leitura; a caixa usa a altura toda */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-paleta .paleta-pilulas { display: flex; flex-direction: column; padding: 18px; }
   .tcc-paleta .pp-topo { margin-bottom: 28px; }
   .tcc-paleta .pp-lista { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; align-items: stretch; }
@@ -565,7 +565,7 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-paleta .pp-legenda { max-width: none; width: 100%; }
 
 /* Galeria do Launch (desktop): mosaico de três colunas, ocupando a largura toda da caixa */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .galeria { display: block; column-count: 3; column-gap: 16px; overflow: visible; scroll-snap-type: none; padding: 0; margin-top: 16px; }
   .tcc-novo .galeria > .g-row { display: contents; }
   .tcc-novo .galeria .g-item { flex: none; display: block; width: auto; break-inside: avoid; margin: 0 0 16px; }
@@ -586,7 +586,7 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-novo .galeria--apresentacao .g-item a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 /* Páginas de caso (desktop): textos ocupam a largura toda da caixa branca, com 18px de margem em todos os lados */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   html body.tcc-sistema .case-hero,
   html body.tcc-sistema .capitulo { padding: 18px; }
   html body.tcc-sistema .case-hero p,
@@ -597,40 +597,40 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 
 
 /* Escopo do estudo: linha de leitura abaixo do cabeçalho do método (desktop) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .metodo-escopo { position: absolute; left: 0; top: 140px; width: 1214px; margin: 0; font: 400 16px/22px "Urbanist", sans-serif; color: var(--red-escuro); }
 }
 
 /* Piece vs. simulations (desktop): textos e cartões ocupam a largura toda da caixa, com 18px de margem */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p,
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > .leitura-tecnica,
   .tcc-novo .capitulo.caixa:has(.sim-grade) .cap-corpo > p.nota { width: 1214px; max-width: none; }
 }
 
 /* Subtítulos das seções: mesma distância do título em todas (95px), como nas seções 05 a 09 */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p,
   .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { margin-top: -2px; }
 }
 
 /* Pílulas da paleta (desktop): abrem no próprio lugar, com o mesmo mecanismo da caixa Objective */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-paleta .tcc-pal-pilula { padding: 0; overflow: hidden; transition: height 320ms ease; }
   .tcc-paleta .tcc-pal-rotulo { display: flex; align-items: center; height: 80px; padding-left: 25px; font: inherit; white-space: nowrap; }
   .tcc-paleta .tcc-pal-texto { display: block; box-sizing: border-box; padding: 0 25px 22px; font: 600 18px/26px "Urbanist", sans-serif; color: inherit; white-space: normal; opacity: 0; transition: opacity 240ms ease; }
   .tcc-paleta .tcc-pal-pilula[aria-expanded="true"] .tcc-pal-texto { opacity: 1; }
   .tcc-paleta .tcc-pal-pilula .tcc-seta-abre { position: absolute !important; top: 4px !important; right: 16px !important; left: auto !important; }
 }
-@media (max-width: 1099px) { .tcc-pal-texto { display: none; } }
+@media (max-width: 1919px) { .tcc-pal-texto { display: none; } }
 
 /* Alinhamento do texto corrido (desktop): mesma distância do subtítulo nas seções 04 e 07 */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-paleta .cap-corpo > p { top: 131px; }
 }
 
 /* Hierarquia das boxes (desktop): título → 10px → subtítulo → 10px → explicação, alinhados à margem de 18px */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa .cap-cabeca > p { top: 81px; }
   .tcc-novo .capitulo.caixa .cap-corpo > p:first-child { top: 145px; }
   .tcc-contexto-sub { top: 99px !important; }
@@ -644,7 +644,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 10px 0 0; }
 body.tcc-sistema .capitulo .cap-corpo { padding-top: 0; margin-top: 0; }
 body.tcc-sistema .capitulo .cap-corpo > :first-child { margin-top: 10px; }
 /* Hierarquia das boxes: título → 10px → subtítulo → 10px → explicação (fluxo e posições travadas) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta) .cap-cabeca > p { margin-top: 4px; }
   .tcc-novo .capitulo.caixa:not(.caixa-diagnostico):not(.tcc-paleta) .cap-corpo > p:first-child { margin-top: 10px; }
   .tcc-novo .capitulo.caixa.tcc-paleta .cap-cabeca > p { top: 83px !important; }
@@ -655,10 +655,10 @@ body.tcc-sistema .capitulo .cap-corpo > :first-child { margin-top: 10px; }
   .tcc-novo .capitulo.caixa[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo { top: 123px !important; }
 }
 body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .caixa-info .titulo-formal { top: 137px; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-novo .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { top: 1292px !important; }
 }
 
@@ -687,7 +687,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .foto-caixa > :nth-child(8n+8) { grid-column: 2 / span 2; grid-row: 4; }
 .fotos-legendas { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
 .fotos-legendas li { margin: 0; font: 400 14px/20px "Urbanist", sans-serif; }
-@media (max-width: 1099px) { .foto-caixa { --linha: 96px; } }
+@media (max-width: 1919px) { .foto-caixa { --linha: 96px; } }
 .galeria-caixa > .g-citacao { background: var(--pink-claro); color: var(--pink-escuro); border-radius: var(--raio-cartao); padding: 28px 24px; margin-bottom: 16px; }
 .galeria-caixa > .g-citacao .citacao { font: 700 24px/30px "Urbanist", sans-serif; margin: 0 0 14px; color: var(--pink-escuro); }
 .galeria-caixa > .g-citacao .citacao-autor { font: 400 16px/22px "Urbanist", sans-serif; margin: 0; color: var(--pink-escuro); }
@@ -706,7 +706,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .acess-dialog { position: fixed; top: 50%; left: 50%; right: auto; bottom: auto; margin: 0; transform: translate(-50%, -50%); }
 
 /* Espaço entre caixas na Left Box (galeria): 8px, sem margens extras. A barra de cima já dá os 8px da primeira caixa. */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-galeria > * + * { margin-top: 8px !important; margin-bottom: 0 !important; }
   .tcc-galeria > .tcc-barra + * { margin-top: 0 !important; }
   .tcc-galeria > .container.creditos-faixa { margin-left: 0; margin-right: 0; }
@@ -735,7 +735,7 @@ body.tcc-sistema .capitulo .cap-cabeca > p { margin: 4px 0 0; }
 .tcc-novo .capitulo--pessoas .pessoas-fatos li:nth-child(4) { background: var(--lime-claro); }
 .tcc-novo .capitulo--pessoas .fato-rotulo { font: 700 12px/16px "Space Mono", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 .tcc-novo .capitulo--pessoas .fato-valor { font: 600 18px/25px "Urbanist", sans-serif; }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .tcc-novo .capitulo--pessoas .cap-grid { grid-template-columns: minmax(0, 1fr); }
   .tcc-novo .capitulo--pessoas .pessoas-coluna, .tcc-novo .capitulo--pessoas .pessoas-figura, .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-column: 1; grid-row: auto; }
   .tcc-novo .capitulo--pessoas .pessoas-fatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -812,13 +812,13 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 #videos .foto-caixa { display: block; columns: 3; column-gap: 8px; padding: 0; background: none; }
 #videos .foto-caixa > * { display: block; width: 100%; grid-column: auto !important; grid-row: auto !important; aspect-ratio: auto !important; break-inside: avoid; margin: 0 0 8px; border-radius: 12px; background: var(--peri-claro); }
 #videos .foto-caixa > * img, #videos .foto-caixa > * video { display: block; width: 100%; height: auto; object-fit: contain; }
-@media (max-width: 1099px) { #videos .foto-caixa { columns: 2; } }
+@media (max-width: 1919px) { #videos .foto-caixa { columns: 2; } }
 @media (max-width: 600px) { #videos .foto-caixa { columns: 1; } }
 /* Cartões Problem / Decision / Evidence / Result fechados: distância até o painel da paleta (sem sobreposição) */
 .pagina-cor .pder { margin-bottom: 28px; }
 
 /* Cabeçalho da Color first: etiquetas em linha (com quebra) e pílulas com largura pelo texto; a fonte Space Mono é mais larga */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .caixa-info .ci-laranjas { left: 38px !important; top: 270px !important; right: 40px; bottom: auto; display: flex; flex-wrap: wrap; gap: 10px; }
   .caixa-info .ci-laranjas li { position: relative !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-height: 44px; padding: 8px 18px !important; font-size: 16px !important; line-height: 22px !important; white-space: nowrap; }
   .caixa-info .ci-1 { width: auto !important; right: 36px; left: auto !important; font-size: 17px !important; line-height: 24px !important; padding: 10px 20px !important; white-space: nowrap; }
@@ -828,6 +828,8 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 /* Paleta: os filtros de simulação ficam em uma linha só; a faixa rola na horizontal em vez de quebrar ou cortar os botões */
 .pp-sims { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
 .pp-sims > * { flex: 0 0 auto; white-space: nowrap; }
+/* No layout fluido (abaixo de 1920) as abas quebram linha: nenhuma barra de rolagem horizontal (varredura 2, item 0) */
+@media (max-width: 1919px) { .pp-sims { flex-wrap: wrap; overflow-x: visible; } }
 
 /* Etapas da paleta (Problem, Decision, Evidence, Results): os botões não herdam a fonte por padrão e caíam em Arial abaixo de 1100px */
 .tcc-pal-rotulo, .tcc-pal-texto { font-family: "Urbanist", sans-serif; }
@@ -836,7 +838,7 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: 75ch; }
 
 /* Paleta (desktop): as quatro etapas formam uma fileira que ocupa a largura do painel, com 16px até o painel; a posição inline de cada uma não entra */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-paleta .tcc-pilulas-pal { top: 223px; left: 18px; width: 1214px; height: auto; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .tcc-paleta .tcc-pal-pilula { position: relative !important; left: auto !important; top: auto !important; width: auto !important; }
 }
@@ -845,12 +847,12 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .pagina-cor .galeria-caixa .g-citacao .citacao { color: #5F0330; }
 
 /* Color first: nota do diagnóstico alinhada à borda esquerda do bloco de pontos, abaixo dele (desktop, canvas de 1920) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   body.pagina-cor .capitulo.caixa.caixa-diagnostico .cap-corpo > p.nota { left: 18px !important; top: 1292px !important; width: 575px !important; }
 }
 
 /* Lateral (desktop): título longo termina em reticências em repouso; no hover/foco as reticências saem e o texto desliza como antes */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .tcc-texto { overflow: hidden; text-overflow: ellipsis; }
   .tcc-item:hover .tcc-texto, .tcc-item:focus-within .tcc-texto { overflow: visible; text-overflow: clip; }
 }

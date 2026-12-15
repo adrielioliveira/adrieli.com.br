@@ -9,14 +9,27 @@
   });
 
   function zoomCanvas() {
-    var z = document.documentElement.clientWidth / 1920;
+    var d = document.documentElement, w = d.clientWidth;
+    // telas ultrawide (mais largas que 2,2:1): limitado pela altura e centralizado; nunca abaixo de 1 no canvas
+    var z = innerWidth < 1920 ? 1 : Math.min(w / 1920, Math.max(1, d.clientHeight * 2.2 / 1920));
     document.documentElement.style.setProperty('--z', z);
     var ms = Math.min(1, (innerHeight / z) / 1065);
     document.documentElement.style.setProperty('--ms', ms);
     document.documentElement.style.setProperty('--lat-bg', ms < 1 ? '#fff' : 'transparent');
   }
+  // A barra de rolagem da galeria ocupa largura: o recuo da direita diminui na mesma medida, e o conteúdo mantém os 1250px do canvas
+  function encaixeGaleria() {
+    var g = document.querySelector('.tcc-galeria');
+    if (!g) return;
+    g.style.paddingRight = '';
+    if (!window.matchMedia('(min-width: 1920px)').matches) return;
+    var barra = g.offsetWidth - g.clientWidth;
+    if (barra > 0) g.style.paddingRight = Math.max(0, 15 - barra) + 'px';
+  }
   zoomCanvas();
-  window.addEventListener('resize', zoomCanvas);
+  encaixeGaleria();
+  window.addEventListener('resize', function () { zoomCanvas(); encaixeGaleria(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { zoomCanvas(); encaixeGaleria(); }).observe(document.documentElement);
 
   function corteDosProjetos() {
     document.querySelectorAll('.tcc-item').forEach(function (item) {
@@ -33,7 +46,7 @@
 
   // celular: a faixa de projetos abre com a página atual à vista, com um pedaço do item anterior à esquerda
   var lista = document.querySelector('.tcc-lista'), atual = document.querySelector('.tcc-item[aria-current]');
-  if (lista && atual && window.innerWidth < 1100) {
+  if (lista && atual && window.innerWidth < 1920) {
     lista.scrollLeft += atual.getBoundingClientRect().left - lista.getBoundingClientRect().left - 56;
   }
 

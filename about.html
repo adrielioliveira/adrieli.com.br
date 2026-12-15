@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BVPK300FQQ"></script>
+  <meta charset="utf-8">
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var consentimento=null;try{consentimento=localStorage.getItem('consentimento')}catch(e){}
+  gtag('consent','default',{analytics_storage:consentimento==='aceito'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js', new Date());
   gtag('config', 'G-BVPK300FQQ');
+  // gtag.js só é baixado depois do Accept (consentimento.js); antes disso nada é enviado ao Google
+  window.carregarAnalytics=function(){if(window.analyticsCarregado)return;window.analyticsCarregado=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BVPK300FQQ';document.head.appendChild(s)};
+  if(consentimento==='aceito')carregarAnalytics();
 </script>
-  <meta charset="utf-8">
+<script src="consentimento.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About me • adrieli • portfolio</title>
   <meta name="description" content="About me: I study accessibility in visual communication, specifically how messages reach, or fail to reach, people with color vision deficiency.">
