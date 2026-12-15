@@ -366,3 +366,15 @@ body.tcc-sistema .caixa-caso .cx-pilula-2 { white-space: nowrap !important; widt
 @media (max-width: 760px) {
   body.tcc-sistema .caixa-caso .cx-pilula-2 { white-space: normal !important; max-width: 100% !important; }
 }
+
+/* Polish: abaixo de 1920 o cabeçalho dos cases segue o da Color first (página modelo):
+   título, texto de abertura, pílulas do tamanho do próprio texto (a de prêmio em verde-escuro, como no canvas) e tags; 16px entre eles. */
+@media (max-width: 1919px) {
+  html body.tcc-sistema .caixa-caso { margin-top: 0; padding: var(--espaco-5) var(--espaco-4); row-gap: var(--espaco-3); }
+  html body.tcc-sistema .caixa-caso h1 { top: 0; }
+  html body.tcc-sistema .caixa-caso .case-lead { margin: 0; }
+  html body.tcc-sistema .caixa-caso .cx-pilula { justify-self: start; min-height: 0; height: auto !important; padding: 8px 16px !important; border-radius: var(--raio-pilula); font: 700 15px/22px "Space Mono", monospace !important; letter-spacing: 0; }
+  html body.tcc-sistema .caixa-caso .cx-pilula-2 { margin-top: -8px; background: #1a3a06; color: var(--lime-claro); font-weight: 400 !important; font-size: 13px !important; line-height: 18px !important; }
+  html body.tcc-sistema .caixa-caso .cx-tags { margin: 0; gap: 8px; }
+  html body.tcc-sistema .caixa-caso .cx-tags li { padding: 6px 14px; border-radius: var(--raio-pilula); font-size: 14px !important; line-height: 20px !important; letter-spacing: 0; }
+}
