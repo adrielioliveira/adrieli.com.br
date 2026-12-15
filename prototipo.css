@@ -1815,10 +1815,13 @@ html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .
 }
 html body .work-tabs .tema-alternar { width: 60px; }
 @media (min-width: 1101px) {
-  html body .top-button { min-height: calc(24px / var(--z, 1)); }
+  html body .top-button, html body .outline-button { min-height: calc(24px / var(--z, 1)); }
 }
 @media (max-width: 1100px), (pointer: coarse) {
   html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar { --alvo-borda: 8.5px; }
+}
+/* Regras que mudam a altura dos elementos: só no layout de celular/tablet */
+@media (max-width: 1100px) {
   html body .outline-button, html body .linkedin-link, html body .pause-button, html body .top-button { min-height: 44px; height: auto; }
   html body .email-link { min-height: 44px; box-sizing: border-box; padding-block: 12px; margin-block: -4px 5px; }
   html body .bio-actions { padding-top: 12px; }
@@ -1832,4 +1835,9 @@ html body .work-tabs .tema-alternar { width: 60px; }
   .work-grid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(360px, 1.5fr) repeat(2, minmax(230px, 1fr)); }
   .research-card--thesis { grid-column: 1 / -1; }
   .work-tile--portrait, .work-tile--archive, .work-tile--experiments, .work-tile--editorial { grid-column: auto; grid-row: auto; }
+}
+/* O anel de foco acompanha a pílula desenhada, não a área clicável ampliada */
+html body .nav-pill:focus-visible, html body .work-tabs .tab-percepcao:focus-visible, html body .work-tabs .tema-alternar:focus-visible { outline-offset: calc(2px - var(--alvo-borda)); }
+@media (max-width: 1100px) {
+  html body .sim-painel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
 }

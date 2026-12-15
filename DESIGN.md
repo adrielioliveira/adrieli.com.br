@@ -117,6 +117,15 @@ Observed scale:
 - **Fixed-size sections.** Sections are sized to the Figma frame. The info box `.caixa-info` is 1250 x 405px. The diagnosis card is 1250 x 1380px. The Method and Palette cards are 1250 x 1229px. The Context section is 1250 x 665px. Children are absolutely positioned in Figma coordinates.
 - **Mobile (1099px and below).** Sections stack in a single column. The sidebar becomes a static list of 128px items, the module has 16px padding, and the gallery is full width.
 
+### Responsive bands and touch targets
+
+- **Bands.** Phone up to 699px, tablet 700–1099px, desktop canvas 1100px and up (the home uses 760 / 761–960 / 961–1100 / 1101+). Every subpage stylesheet, `vr.css` included, switches at 1099/1100; the canvas zoom must not meet a mobile rule at exactly 1100px.
+- **Home 761–960px.** The thesis card spans the top row and the other four projects sit in two columns, as on the phone, so award pills never wrap word by word.
+- **Case pages 700–1099px.** Running text is capped at 68ch. PDER cards sit in two columns and size to their text (no minimum height). The dot chart is capped at 560px. Context accordions run full width.
+- **VR study 700–1099px.** Live view spans the row; Scenario and Conditions sit side by side below it; the four message-path stages sit in two columns with Intended message full width.
+- **Touch targets.** Below 1100px, or on any touch screen, controls are at least 44px. On the zoomed desktop canvas they are at least 24px on screen: `calc(24px / var(--z))`. Pills (header pills, Color Perception, theme switch, the accessibility-text pill on photos) grow their hit area with a transparent border and `background-clip: padding-box`, with a matching negative margin, so the drawing and the layout do not move; their focus ring is pulled back onto the visible pill with a negative `outline-offset`. Rules that change an element's height apply only below 1100px, never by pointer type, so the desktop Figma boxes keep their geometry on touch laptops and tablets in landscape.
+- **2560px and up.** Case pages are the 1920 canvas at zoom 1.33, by design. The home keeps its 1900px maximum width.
+
 ## Elevation and shape
 
 - **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.

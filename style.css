@@ -2344,6 +2344,9 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
 @media (max-width: 1099px), (pointer: coarse) {
   html body .tcc-barra a, html body .tcc-barra button { --alvo-borda: 8.5px; }
   html body .foto-caixa > .foto-celula > .foto-pilula { --alvo-borda: 6px; }
+}
+/* Regras que mudam a altura dos elementos: só no layout de celular/tablet, para não mexer nas caixas do canvas */
+@media (max-width: 1099px) {
   html body .pular, html body .tcc-voltar, html body.tcc-sistema .caso-caixa-botao, html body .vr-btn { min-height: 44px; }
   html body .vr-estudo select { min-height: 44px; }
   html body.tcc-novo dd a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -2354,7 +2357,6 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
 @media (min-width: 1100px) {
   html body .vr-estudo select, html body .vr-btn { min-height: calc(24px / var(--z, 1)); }
   html body.tcc-novo dd a { display: inline-flex; align-items: center; min-height: calc(24px / var(--z, 1)); }
-  html body .pp-sims button { min-height: calc(24px / var(--z, 1)); }
 }
 
 /* ===== Adapt: Color first abaixo de 1100px ===== */
@@ -2413,4 +2415,14 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
 @media (max-width: 1099px) {
   html body .premio--span4 { flex-wrap: nowrap; align-items: stretch; }
   html body .premio--span4 > * { flex: 0 0 auto; }
+}
+/* O anel de foco acompanha a pílula desenhada, não a área clicável ampliada */
+html body .tcc-barra a:focus-visible, html body .tcc-barra button:focus-visible,
+html body .foto-caixa > .foto-celula > .foto-pilula:focus-visible { outline-offset: calc(2px - var(--alvo-borda)); }
+@media (min-width: 1100px) and (pointer: fine) {
+  html body .pp-sims button { min-height: calc(24px / var(--z, 1)); }
+}
+/* Painel de simulação em telas baixas: rola por dentro em vez de passar da borda */
+@media (max-width: 1099px) {
+  html body .sim-painel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
 }
