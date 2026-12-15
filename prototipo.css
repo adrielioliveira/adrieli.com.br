@@ -534,6 +534,7 @@ img {
   font-size: 57px;
 }
 
+.email-link, .top-button, .write-pill, .tema-alternar { min-height: 24px; }
 .write-pill {
   height: 31px;
   border: 1px solid var(--lime-claro);

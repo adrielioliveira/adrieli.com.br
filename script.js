@@ -327,30 +327,6 @@ if (!semMovimento && ponteiroFino) {
   addEventListener("keydown", sair, { once: true });
 })();
 
-/* ---------------------------------------------------------
-   Pausar movimento (WCAG 2.2.2): botão no rodapé de cada
-   página. Pausa faixa, flutuantes, selo e adesivos.
-   --------------------------------------------------------- */
-(function () {
-  const raiz = document.documentElement;
-  const rodape = document.querySelector(".rodape, .rodape-simples");
-  if (!rodape) return;
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "pausar-movimento";
-  const aplicar = (pausado) => {
-    raiz.classList.toggle("pausado", pausado);
-    b.setAttribute("aria-pressed", pausado);
-    b.textContent = pausado ? "Resume motions" : "Pause motions";
-    try { sessionStorage.setItem("pausado", pausado ? "1" : ""); } catch (e) {}
-  };
-  b.addEventListener("click", () => aplicar(!raiz.classList.contains("pausado")));
-  rodape.appendChild(b);
-  let inicial = false;
-  try { inicial = sessionStorage.getItem("pausado") === "1"; } catch (e) {}
-  aplicar(inicial);
-})();
-
 /* o olho segue o cursor: a pupila anda até 6px do centro, com o cursor a meia largura do olho */
 (function () {
   const olho = document.querySelector(".fl-olho svg");
