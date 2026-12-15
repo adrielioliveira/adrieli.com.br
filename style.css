@@ -2238,7 +2238,7 @@ body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-wi
 /* Faixas (título + texto em duas colunas): título e texto começam na mesma linha de base */
 .pagina-rudauana .lay-painel--faixa h3, .pagina-rudauana .lay-painel--fim h3, .pagina-sensa .lay-painel--faixa h3, .pagina-sensa .lay-painel--fim h3,
 .pagina-rudauana .cap-corpo .lay-painel--faixa h3, .pagina-rudauana .cap-corpo .lay-painel--fim h3, .pagina-sensa .cap-corpo .lay-painel--faixa h3, .pagina-sensa .cap-corpo .lay-painel--fim h3 { margin: 0 !important; font-size: 22px; line-height: 25px; }
-.pagina-rudauana .lay-painel--faixa .lay-texto p, .pagina-rudauana .lay-painel--fim .lay-texto p, .pagina-sensa .lay-painel--faixa .lay-texto p, .pagina-sensa .lay-painel--fim .lay-texto p { margin: 0; line-height: 25px; }
+.pagina-rudauana .lay-painel--faixa .lay-texto p, .pagina-rudauana .lay-painel--fim .lay-texto p, .pagina-sensa .lay-painel--faixa .lay-texto p, .pagina-sensa .lay-painel--fim .lay-texto p { margin: 0; }
 
 /* Modo escuro: cores pedidas para os títulos e textos das páginas de caso */
 :root[data-tema="escuro"] .ebook-link { color: #CBEE31; }
@@ -2298,3 +2298,34 @@ body.pagina-sensa .lay-cabeca .lay-indice { color: var(--lime) !important; }
 @media (max-width: 1099px) {
   .pagina-sensa .lay-cabeca, .pagina-rudauana .lay-cabeca { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+/* Texto corrido dos estudos de caso (papel "corpo"): mesma família, tamanho e entrelinha em todas as páginas.
+   Desktop: o canvas é escalado por --z, então o corpo cresce para aparecer com pelo menos ~15px na tela (18px a 1920);
+   as linhas são longas (a caixa inteira), por isso a entrelinha é 1,65. Celular: 18px e entrelinha 1,55.
+   Só texto em fluxo: as caixas posicionadas da Figma (contexto, diagnóstico, método, PDER) ficam como estão. */
+html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao):not(.pergunta-pesquisa):not(.amostra-texto):not(:has(> .btn)),
+html body.tcc-novo #secao-1 .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao),
+html body.tcc-novo .leitura-tecnica > p,
+html body.tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead),
+html body.tcc-novo .lay-texto p,
+html body.tcc-novo .lay-painel--base p,
+html body.tcc-novo .colunas-texto > p,
+html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p.nota {
+  font-size: 18px; line-height: 1.55; text-wrap: pretty;
+}
+@media (min-width: 1100px) {
+  html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao):not(.pergunta-pesquisa):not(.amostra-texto):not(:has(> .btn)),
+  html body.tcc-novo #secao-1 .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao),
+  html body.tcc-novo .leitura-tecnica > p,
+  html body.tcc-novo .capitulo--pessoas .pessoas-texto > p:not(.pessoas-lead),
+  html body.tcc-novo .lay-texto p,
+  html body.tcc-novo .lay-painel--base p,
+  html body.tcc-novo .colunas-texto > p,
+  html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p.nota {
+    font-size: max(18px, calc(15px / var(--z, 1))); line-height: 1.65;
+  }
+}
+/* Ritmo entre parágrafos seguidos do corpo: 0,75 de linha */
+html body.tcc-novo .cap-corpo > p + p:not(.nota):not(.citacao), html body.tcc-novo .lay-texto p + p, html body.tcc-novo .leitura-tecnica > p + p { margin-top: .75em; }
+/* Títulos em fluxo: quebra equilibrada (as caixas posicionadas da Figma ficam com a quebra original) */
+html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo :is(h3, h4) { text-wrap: balance; }

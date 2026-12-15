@@ -193,8 +193,10 @@ Observed scale:
 
 ### Typography hierarchy
 
-- Heading: Space Mono 700, 40 px / 71 px.
-- Lead: Urbanist 600, 24 px / 36 px.
+- Heading: Space Mono 700, 40 px / 71 px (Color first); 40 px / 52 px on Masters, Sensa! and Rudauana.
+- Lead under the heading: Urbanist 600, 24 px.
+- **Body (flow prose and notes, every case page and About):** Urbanist 400. Desktop (1100 px and up): `max(18px, calc(15px / var(--z)))`, line height 1.65. Because the canvas is zoomed by `--z`, this renders at about 15 px on 1280–1440 screens and 18 px at 1920 (20 px / 33 px CSS at 1440). Phones: 18 px / 1.55. `text-wrap: pretty`. Consecutive paragraphs are 0.75 em apart. Lines fill the card (about 120–150 characters at desktop), a layout choice by the author; the larger leading compensates.
+- The Figma-positioned boxes (Color first context, diagnosis, palette and method; Masters VR panels; PDER cards) keep their own sizes. They are outside the body role.
 - Body in the PDER boxes: Urbanist 400, 14.07 px / 20 px (desktop); 14 px / 20.1 px inside the diagnostic box.
 - PDER tag: Urbanist 600, 18.33 px / 22 px, uppercase.
 - Dark theme: headings and key figures switch to `--neutro-claro`.
