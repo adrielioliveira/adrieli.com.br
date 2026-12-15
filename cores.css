@@ -26,7 +26,7 @@
 /* Verificação completa: textos com contraste abaixo de AA. */
 :root[data-tema="escuro"] .tcc-item:not([aria-current="page"]) :is(.tcc-ano, .tcc-titulo, .tcc-texto, a) { color: #26030A !important; } /* antes #FFFFFF sobre laranja */
 :root[data-tema="escuro"] .tcc-item:not([aria-current="page"]) .tcc-linha { border-color: #26030A !important; }
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   :root[data-tema="escuro"] .tcc-novo .btn-escuro { color: #4C0610 !important; } /* antes #FFFFFF sobre Honey */
 }
 :root[data-tema="escuro"] .pular:focus, :root[data-tema="escuro"] .pular:focus-visible { color: #4C0610 !important; } /* antes #FFFFFF sobre Honey */

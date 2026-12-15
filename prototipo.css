@@ -648,7 +648,7 @@ img {
   transition-duration: 0.001ms !important;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1919px) {
   .portfolio-grid {
     grid-template-columns: 320px minmax(0, 1fr);
   }
@@ -1257,7 +1257,7 @@ html.carregando .loader {
 }
 
 /* Start Here nas medidas do Figma; no celular o cartão segue o fluxo normal */
-@media (min-width: 1101px) {
+@media (min-width: 1920px) {
   .bio-card > p {
     position: absolute;
     left: 21px;
@@ -1276,7 +1276,7 @@ html.carregando .loader {
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1919px) {
   .flor {
     display: none;
   }
@@ -1614,8 +1614,8 @@ html.carregando .loader {
 }
 
 /* Home (desktop): canvas de 1920px, ocupando a largura da janela (zoom --z, como nas páginas do TCC) */
-@media (min-width: 1100px) {
-  .site-shell { width: 1920px; max-width: none; zoom: var(--z, 1); }
+@media (min-width: 1920px) {
+  .site-shell { width: 1920px; max-width: none; box-sizing: border-box; margin-inline: auto; zoom: var(--z, 1); }
 }
 
 /* Blocos da galeria da Home: título + info nas pílulas, como o bloco da tese (tamanho ajustado à célula) */
@@ -1662,7 +1662,7 @@ html.carregando .loader {
 }
 
 /* Galeria da Home (desktop): tese 904px e Master's 550px; os demais blocos mantêm as larguras anteriores (300, 850 e 300) */
-@media (min-width: 1100px) {
+@media (min-width: 1920px) {
   .work-grid { grid-template-columns: 300px 599px 246px 299px; justify-content: start; }
   .work-tile--archive { grid-column: 1; }
   .work-tile--experiments { grid-column: 2 / 4; }
@@ -1738,7 +1738,7 @@ html.carregando .loader {
 .research-links .research-link--card .research-link-titulo { padding-right: 34px; font: 600 15px/20px "Urbanist:SemiBold", sans-serif; }
 .research-links .research-link--card .research-link-texto { font: 400 13px/19px "Urbanist:Regular", sans-serif; text-align: left; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 /* Tablet (761–1100px, coluna de 320px): o cartão cresce com o título; resumo em 13px, 3 linhas */
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 761px) and (max-width: 1919px) {
   .bio-actions { flex-wrap: wrap; gap: 10px 12px; }
   /* o painel de trabalhos acompanha a altura da coluna da esquerda, mantendo a proporção 550:310 das duas linhas */
   .work-panel { display: flex; flex-direction: column; }
@@ -1748,7 +1748,7 @@ html.carregando .loader {
 /* Desktop (1101px+): a coluna de pesquisa tem altura fixa (445px, três cartões de 140, canvas Figma 408 x 140):
    título e resumo em fluxo, 8px entre eles; resumo em 12px, cortado nas linhas que cabem
    (4 sob o título de 3 linhas da tese, 5 nos outros) */
-@media (min-width: 1101px) {
+@media (min-width: 1920px) {
   .research-links .research-link--card { height: 140px; min-height: 0; gap: 8px; padding: 9px 12px; overflow: hidden; }
   .research-links .research-link--card::after { top: 10px; }
   .research-links .research-link--card .research-link-titulo { margin: 0; padding: 0 39px 0 0; font: 600 12px/14.4px "Urbanist:SemiBold", sans-serif; word-wrap: break-word; }
@@ -1757,7 +1757,7 @@ html.carregando .loader {
 }
 
 /* Start Here no desktop: 17px com entrelinha de 20px (Figma), dentro dos 161px do bloco */
-@media (min-width: 1101px) {
+@media (min-width: 1920px) {
   .bio-card > p { line-height: 20px !important; }
 }
 
@@ -1792,7 +1792,7 @@ html.carregando .loader {
 .work-tabs .tab-percepcao { width: 188px; height: 33px; }
 
 /* Celular estreito (320–360 px): as abas do cabeçalho quebram para a linha de baixo em vez de vazar da tela */
-@media (max-width: 1100px) {
+@media (max-width: 1919px) {
   .work-tabs { flex-wrap: wrap; height: auto; row-gap: 8px; }
 }
 
@@ -1814,14 +1814,14 @@ html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .
   background-clip: padding-box; margin: calc(-1 * var(--alvo-borda)) -3px;
 }
 html body .work-tabs .tema-alternar { width: 60px; }
-@media (min-width: 1101px) {
+@media (min-width: 1920px) {
   html body .top-button, html body .outline-button { min-height: calc(24px / var(--z, 1)); }
 }
-@media (max-width: 1100px), (pointer: coarse) {
+@media (max-width: 1919px), (pointer: coarse) {
   html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar { --alvo-borda: 8.5px; }
 }
 /* Regras que mudam a altura dos elementos: só no layout de celular/tablet */
-@media (max-width: 1100px) {
+@media (max-width: 1919px) {
   html body .outline-button, html body .linkedin-link, html body .pause-button, html body .top-button { min-height: 44px; height: auto; }
   html body .email-link { min-height: 44px; box-sizing: border-box; padding-block: 12px; margin-block: -4px 5px; }
   html body .bio-actions { padding-top: 12px; }
@@ -1838,6 +1838,10 @@ html body .work-tabs .tema-alternar { width: 60px; }
 }
 /* O anel de foco acompanha a pílula desenhada, não a área clicável ampliada */
 html body .nav-pill:focus-visible, html body .work-tabs .tab-percepcao:focus-visible, html body .work-tabs .tema-alternar:focus-visible { outline-offset: calc(2px - var(--alvo-borda)); }
-@media (max-width: 1100px) {
+@media (max-width: 1919px) {
   html body .sim-painel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* Nada no site rola na horizontal. clip (e não hidden) em html/body não cria contêiner de rolagem e não quebra position: sticky */
+html, body { overflow-x: clip; }
+.tcc-galeria { overflow-x: hidden; }

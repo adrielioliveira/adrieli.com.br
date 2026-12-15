@@ -75,7 +75,7 @@
 .vr-pretendida header p { margin: 0; font-size: 14px; }
 .vr-pretendida blockquote { margin: 0; flex: 1; padding: 14px; border-radius: 12px; background: var(--neutro-claro); color: var(--red-escuro); font-weight: 700; font-size: 16px; }
 
-@media (max-width: 1099px) {
+@media (max-width: 1919px) {
   .vr-linha { flex-direction: column; }
   .vr-cartao--cenario, .vr-cartao--condicoes { width: 100%; }
   .vr-etapas { grid-template-columns: 1fr; }
