@@ -1804,3 +1804,32 @@ html.carregando .loader {
 /* "Write to me" é um rótulo (o e-mail logo abaixo é o link): sem cursor de clique nem animação de hover */
 span.write-pill { display: inline-flex; align-items: center; box-sizing: border-box; cursor: default; }
 span.write-pill::before, span.write-pill::after { display: none; }
+
+/* ===== Adapt: alvos de toque na home =====
+   Pílulas do topo: a área clicável cresce com borda transparente, o desenho fica igual.
+   Celular/tablet ou tela de toque: 44px. Desktop: pelo menos 24px na tela, descontando o zoom (--z). */
+html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar {
+  --alvo-borda: max(3px, calc((24px / var(--z, 1) - 27px) / 2));
+  height: calc(27px + 2 * var(--alvo-borda)); box-sizing: border-box; border: var(--alvo-borda) solid transparent; border-inline-width: 3px;
+  background-clip: padding-box; margin: calc(-1 * var(--alvo-borda)) -3px;
+}
+html body .work-tabs .tema-alternar { width: 60px; }
+@media (min-width: 1101px) {
+  html body .top-button { min-height: calc(24px / var(--z, 1)); }
+}
+@media (max-width: 1100px), (pointer: coarse) {
+  html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar { --alvo-borda: 8.5px; }
+  html body .outline-button, html body .linkedin-link, html body .pause-button, html body .top-button { min-height: 44px; height: auto; }
+  html body .email-link { min-height: 44px; box-sizing: border-box; padding-block: 12px; margin-block: -4px 5px; }
+  html body .bio-actions { padding-top: 12px; }
+  html body .sim-painel label { min-height: 44px; }
+}
+
+/* ===== Adapt: tablet estreito (761–960px) =====
+   O painel de trabalhos tem ~420px: três colunas deixavam as laterais com 100px e as pílulas de prêmio quebrando palavra a palavra.
+   Aqui a tese ocupa a linha de cima e os outros quatro projetos ficam em duas colunas, como no celular. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .work-grid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(360px, 1.5fr) repeat(2, minmax(230px, 1fr)); }
+  .research-card--thesis { grid-column: 1 / -1; }
+  .work-tile--portrait, .work-tile--archive, .work-tile--experiments, .work-tile--editorial { grid-column: auto; grid-row: auto; }
+}
