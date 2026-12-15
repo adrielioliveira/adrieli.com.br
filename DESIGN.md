@@ -261,7 +261,7 @@ Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and d
 
 ### Borders, radii and interaction states
 
-- Focus: 3 px solid outline with 3 px offset, focus-visible only. Home: Tangerine `--orange`. Subpages, light theme: Ink by default (it stays visible on the orange gallery), Tangerine on the PDER buttons, photo controls and sidebar items. Subpages, dark theme: Honey `--amber-claro` everywhere (Ink disappeared on Mulberry cards and the Ink gallery), except the VR study, whose cards stay light and keep the Ink ring. Pills pull the ring onto the visible pill with a negative offset.
+- Focus: 3 px solid outline with 3 px offset, focus-visible only. Home: Tangerine `--orange`. Subpages, light theme: Ink by default (it stays visible on the orange gallery), Tangerine on the PDER buttons, photo controls and sidebar items. Subpages, dark theme: the generic Ink ring becomes Honey `--amber-claro` (Ink disappeared on Mulberry cards and the Ink gallery); component rings keep their own colour (Tangerine on photos, PDER buttons and sidebar items, Ink in the VR study), and the Lime bar pills (Contact, Color Perception) keep Ink because their ring is drawn on the Lime. Known weak rings, unchanged: Tangerine on white photo frames (about 2.9:1) and on the home's Lime and Periwinkle controls, and the VR buttons' Ink on Mulberry in dark theme. Pills pull the ring onto the visible pill with a negative offset.
 - Timeline items reveal their hidden text on `:focus-within` (`tcc.css`).
 - Animations: the timeline and theme knob run at 320 ms ease; the cut reveal runs at 240 ms ease. Reduced-motion removes the motion.
 

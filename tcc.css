@@ -872,8 +872,10 @@ body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 @media (max-width: 1919px) { body.pagina-cor .proximo { padding: var(--espaco-5) var(--espaco-4); } }
 /* Canvas 1920: o texto corrido ocupa o cartão inteiro em todas as páginas (escolha da autora, como em Masters e About) */
 @media (min-width: 1920px) { .tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: none; } }
-/* Tema escuro: o anel de foco Ink sumia sobre os cartões Mulberry e a galeria Ink; passa a Honey (como o "Skip to content" escuro). O estudo de VR mantém cartões claros e o anel Ink. */
-:root[data-tema="escuro"] body.tcc-novo :focus-visible { outline-color: var(--amber-claro); }
-:root[data-tema="escuro"] body.tcc-novo .vr-estudo :focus-visible { outline-color: var(--red-escuro); }
+/* Tema escuro: o anel de foco Ink genérico sumia sobre os cartões Mulberry e a galeria Ink; passa a Honey (como o "Skip to content" escuro).
+   :where() mantém a especificidade do anel genérico, então os anéis próprios dos componentes (laranja nas fotos, PDER, lateral; Ink no estudo de VR) continuam valendo.
+   As pílulas lima da barra (Contact, Color Perception) desenham o anel sobre o próprio lima e ficam com Ink. */
+:where(:root[data-tema="escuro"] body.tcc-novo) :focus-visible { outline-color: var(--amber-claro); }
+:where(:root[data-tema="escuro"] body.tcc-novo) :is(.tcc-barra-contato, .tcc-barra-percepcao):focus-visible { outline-color: var(--red-escuro); }
 /* "Next project": o título inteiro em Urbanist negrito; o <em> copiado do título da página trocava parte dele (ou tudo, em Rudauana) para Space Mono fina */
 .tcc-novo .proximo strong em { font: inherit; letter-spacing: inherit; }
