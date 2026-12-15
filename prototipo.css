@@ -1800,3 +1800,7 @@ html.carregando .loader {
 @media (max-width: 359px) {
   .contact-art { transform: translateX(-50%) scale(0.32); }
 }
+
+/* "Write to me" é um rótulo (o e-mail logo abaixo é o link): sem cursor de clique nem animação de hover */
+span.write-pill { display: inline-flex; align-items: center; box-sizing: border-box; cursor: default; }
+span.write-pill::before, span.write-pill::after { display: none; }
