@@ -2442,7 +2442,9 @@ html body .foto-caixa > .foto-celula > .foto-pilula:focus-visible { outline-offs
 
 /* Nada no site rola na horizontal. clip (e não hidden) em html/body não cria contêiner de rolagem e não quebra position: sticky */
 html, body { overflow-x: clip; }
-.tcc-galeria { overflow-x: hidden; }
+/* No canvas (1920+) a galeria é o próprio rolador: hidden. Abaixo, clip, que não vira contêiner de rolagem e mantém a lateral sticky */
+@media (min-width: 1920px) { .tcc-galeria { overflow-x: hidden; } }
+@media (max-width: 1919px) { .tcc-galeria { overflow-x: clip; } }
 
 /* Botão "Pause motions" no canvas (1920px+): cresce com o zoom e fica no alto da barra lateral, entre o olho e o BACK,
    em vez de cobrir o último projeto do menu. Acompanha a escala da barra (--ms) em janelas baixas. */
@@ -2455,4 +2457,10 @@ html, body { overflow-x: clip; }
 @media (min-width: 1100px) and (max-width: 1919px) {
   html body .tcc-barra .tcc-barra-percepcao { flex: 0 0 auto; width: auto; margin-left: auto; padding-right: 16px; }
   html body.tcc-sistema .caixa-caso .case-lead { max-width: 62ch; }
+}
+
+/* Faixa laptop em janelas baixas (menos de 660px de altura): a lateral (até ~540px) não caberia acima do botão de pausa,
+   então deixa de ser sticky e rola com a página, em vez de ficar presa sob o botão */
+@media (min-width: 1100px) and (max-width: 1919px) and (max-height: 659px) {
+  html body .tcc-galeria > .tcc-lateral { position: static; }
 }

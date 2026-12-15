@@ -1,5 +1,5 @@
-/* Consentimento do Google Analytics (Consent Mode). O gtag começa com analytics_storage negado
-   (ver o <head> de cada página); este banner só aparece enquanto não há escolha salva. */
+/* Consentimento do Google Analytics. O gtag.js só é baixado depois do Accept (ver o <head> de cada página,
+   carregarAnalytics); este banner só aparece enquanto não há escolha salva. */
 (function () {
   var CHAVE = "consentimento";
   var salvo = null;
@@ -17,7 +17,10 @@
     ".consentimento .aceitar{background:#CBEE2F;color:#26030A;border:1.5px solid #CBEE2F}" +
     ".consentimento .recusar{background:transparent;color:#FFFFFF;border:1.5px solid #FFFFFF}" +
     ".consentimento button:focus-visible{outline:3px solid #FFD283;outline-offset:3px}" +
-    "@media (max-width:699px){.consentimento{left:12px;right:12px;bottom:12px;max-width:none}}" +
+    // Abaixo de 1100 o banner entra no fluxo, no topo: não cobre a barra de dica nem o botão de pausa, que ficam embaixo
+    "@media (max-width:1099px){.consentimento{position:relative;right:auto;bottom:auto;max-width:none;margin:12px;box-shadow:none}}" +
+    // No canvas (1920+) acompanha o zoom, como o botão de pausa e a dica
+    "@media (min-width:1920px){.consentimento{zoom:var(--z,1)}}" +
     "@media print{.consentimento{display:none}}";
   document.head.appendChild(css);
 
@@ -32,7 +35,10 @@
 
   function escolher(valor) {
     try { localStorage.setItem(CHAVE, valor); } catch (e) {}
-    if (valor === "aceito" && typeof gtag === "function") gtag("consent", "update", { analytics_storage: "granted" });
+    if (valor === "aceito") {
+      if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: "granted" });
+      if (typeof window.carregarAnalytics === "function") window.carregarAnalytics();
+    }
     var foco = caixa.contains(document.activeElement);
     caixa.remove();
     // Devolve o foco ao conteúdo para o teclado não ficar perdido

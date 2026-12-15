@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BVPK300FQQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -10,6 +9,9 @@
   gtag('consent','default',{analytics_storage:consentimento==='aceito'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js', new Date());
   gtag('config', 'G-BVPK300FQQ');
+  // gtag.js só é baixado depois do Accept (consentimento.js); antes disso nada é enviado ao Google
+  window.carregarAnalytics=function(){if(window.analyticsCarregado)return;window.analyticsCarregado=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BVPK300FQQ';document.head.appendChild(s)};
+  if(consentimento==='aceito')carregarAnalytics();
 </script>
 <script src="consentimento.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">

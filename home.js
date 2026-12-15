@@ -141,7 +141,8 @@ topButton?.addEventListener("click", () => {
   const zoomCanvas = () => {
     const d = document.documentElement;
     const w = d.clientWidth;
-    d.style.setProperty("--z", w < 1920 ? 1 : Math.max(1, Math.min(w / 1920, d.clientHeight * 2.2 / 1920)));
+    // innerWidth decide como o media query (conta a barra de rolagem); o zoom usa a largura útil (clientWidth)
+    d.style.setProperty("--z", innerWidth < 1920 ? 1 : Math.min(w / 1920, Math.max(1, d.clientHeight * 2.2 / 1920)));
   };
   zoomCanvas();
   window.addEventListener("resize", zoomCanvas);
