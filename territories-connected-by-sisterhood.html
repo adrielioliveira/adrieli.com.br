@@ -13,7 +13,6 @@
   window.carregarAnalytics=function(){if(window.analyticsCarregado)return;window.analyticsCarregado=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BVPK300FQQ';document.head.appendChild(s)};
   if(consentimento==='aceito')carregarAnalytics();
 </script>
-<script src="consentimento.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Territories Connected by Sisterhood • adrieli • portfolio</title>
   <meta name="description" content="Territories Connected by Sisterhood, 2024: an accessible e-book on communication science, funded by the FAPERGS/CNPq call 07/2022.">
@@ -31,6 +30,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||"claro"}catch(e){document.documentElement.dataset.tema="claro"}try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("carregando")}catch(e){}</script>
+  <link rel="preload" href="fonts/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tcc.css">
@@ -62,6 +62,7 @@
   var V=["#FF6533","#9BA8EF","#F7BB39","#D1D7F2","#FEB3D2","#FF6533","#CBEE2F"];f+='<div class="lc" style="--d:'+d+'s;--d2:'+(-(r+k)*.6).toFixed(1)+'s;--sd:'+sd.toFixed(2)+'s;--c2:'+V[(r+2*k)%V.length]+'"><i></i>'+(par?'<i></i>':'')+'</div>';}
   g.innerHTML=f;g.style.gridTemplateColumns="repeat("+cols+","+c+"px)";g.style.gridAutoRows=c+"px";document.getElementById("loader-status").textContent="Loading portfolio";})();</script>
     <a class="pular" href="#conteudo">Skip to content</a>
+    <script src="consentimento.js"></script>
   <div class="tcc-shell">
     <main id="conteudo" class="tcc-galeria">
       <nav class="tcc-barra" aria-label="Page">
@@ -107,7 +108,7 @@
     <div class="container creditos-faixa"><dl class="creditos" aria-label="Project details"><div><dt>Publication</dt><dd><a href="https://www.ufsm.br/editoras/facos/territorios-conectados-pela-sororidade" target="_blank" rel="noopener">FACOS, UFSM ↗</a></dd></div><div><dt>Role</dt><dd>Editorial layout and typesetting, with Dora Luiza Alves Rodrigues and Lucas Silva Dias</dd></div><div><dt>Output</dt><dd>“Popularizing Communication Science: An Accessible Guide from the Territories Connected by Sisterhood Project”, e-book, UFSM, November 2024</dd></div><div><dt>Funding</dt><dd>FAPERGS/CNPq call 07/2022, Program to Support the Retention of Young PhD Researchers in Brazil</dd></div><div><dt>Network</dt><dd>UFSM, UFRGS Coastal Campus, UNILA, FURG and FAO (United Nations)</dd></div></dl></div>
 
     <figure class="slot capa-case">
-      <div class="slot-img ar-pano"><img src="assets/home/territories-capa.webp" width="1234" height="1275" alt="Illustration of several women in profile looking up, in colorful patterned clothing, against a blue background." style="object-fit: cover"></div>
+      <div class="slot-img ar-pano"><img src="assets/home/territories-capa.webp" width="1234" height="1275" alt="Illustration of several women in profile looking up, in colorful patterned clothing, against a blue background." style="object-fit: cover" loading="lazy" decoding="async"></div>
     </figure>
 
     <section class="capitulo" id="secao-1">

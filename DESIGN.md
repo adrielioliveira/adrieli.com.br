@@ -134,6 +134,15 @@ Observed scale:
 
 - Google Analytics (`G-BVPK300FQQ`): `gtag.js` is downloaded only after Accept (`carregarAnalytics` in each page's `<head>`, also called when `localStorage` key `consentimento` is `aceito`); Consent Mode defaults `analytics_storage` to `denied`. `consentimento.js` shows a small English banner (Accept / Decline) until a choice is saved: in the page flow at the top below 1100px, fixed at the bottom right from 1100px, zoomed with `--z` on the canvas. It sits right after "Skip to content" in the tab order, and its buttons are 44px tall. The `.tcc-galeria` guard is `overflow-x: hidden` only at 1920 and up (where it is the scroller) and `clip` below, so the laptop sidebar stays sticky.
 
+## Performance
+
+Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and desktop 1366px, with gzip as GitHub Pages serves it.
+
+- **Fonts.** `fonts/*.woff2` are subset to Latin (U+0000–00FF and Google's Latin extras) plus the symbols the site uses (← → ↗ ↳ ≈ ≥ ▶ ★ ✓ ✦), keeping every OpenType feature and Urbanist's variable axis: 106KB → 65KB. The originals are not in the repo; to add a language, re-subset from the Google Fonts files. Inner pages preload only `SpaceMono-Regular.woff2` (the swap of that face caused most layout shift; preloading all three cost ~0.5s of first paint on slow mobile). The home preloads nothing: its loader covers the swap.
+- **Consent banner.** `consentimento.js` loads synchronously right after "Skip to content", so the banner is in place before the first paint and never pushes content down.
+- **Images.** Lazy-load everything below the first screen, with `width` and `height`. The JPEGs in `assets/rudauana`, `assets/sensa` and `tcc/` stay JPEG: WebP at quality 90 made them larger. The About photo is not lazy (it is the desktop LCP).
+- **Animation.** The loader animates `background-color` on purpose: an opacity cross-fade gives the same pixels but cost about twice the main-thread time. The hover halo animates a custom property only while hovered. The color simulation is an SVG `feColorMatrix` on the page; `will-change` made scrolling slower, so it is not used.
+
 ## Elevation and shape
 
 - **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.
