@@ -134,6 +134,16 @@ Observed scale:
 
 - Google Analytics (`G-BVPK300FQQ`): `gtag.js` is downloaded only after Accept (`carregarAnalytics` in each page's `<head>`, also called when `localStorage` key `consentimento` is `aceito`); Consent Mode defaults `analytics_storage` to `denied`. `consentimento.js` shows a small English banner (Accept / Decline) until a choice is saved: in the page flow at the top below 1100px, fixed at the bottom right from 1100px, zoomed with `--z` on the canvas. It sits right after "Skip to content" in the tab order, and its buttons are 44px tall. The `.tcc-galeria` guard is `overflow-x: hidden` only at 1920 and up (where it is the scroller) and `clip` below, so the laptop sidebar stays sticky.
 
+## Performance
+
+Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and desktop 1366px, with gzip as GitHub Pages serves it.
+
+- **Fonts.** `fonts/*.woff2` are subset to Latin (U+0000–00FF and Google's Latin extras) plus the symbols the site uses (← → ↗ ↳ ≈ ≥ ▶ ★ ✓ ✦), keeping every OpenType feature and Urbanist's variable axis: 106KB → 65KB. The originals are not in the repo; to add a language, re-subset from the Google Fonts files. The five project pages (Color first, Masters, Sensa, Rudauana, Territories) preload only `SpaceMono-Regular.woff2`: without it their text reflowed on swap (CLS 0.05–0.09); the preload costs about 0.1s of first paint on slow mobile, and preloading all three faces cost about 0.5s. The home, About and 404 preload nothing: the home's loader covers the swap, and About and 404 do not shift.
+- **Consent banner.** `consentimento.js` loads synchronously right after "Skip to content", so the banner is in place before the first paint and never pushes content down.
+- **Images.** Lazy-load everything below the first screen, with `width` and `height`. The Territories illustration stays eager: it is in the first screen on desktop, and phones fetch it anyway. The JPEGs in `assets/rudauana`, `assets/sensa` and `tcc/` stay JPEG: WebP at quality 90 made them larger. The About photo is not lazy (it is the desktop LCP).
+- **Animation.** The loader animates `background-color` on purpose: an opacity cross-fade gives the same pixels but cost about twice the main-thread time. The hover halo animates a custom property only while hovered. The color simulation is an SVG `feColorMatrix` on the page (52–56fps while scrolling at 1366px with 4× CPU, 60fps on phones); `will-change` made it slower, so it is not used.
+- **CSS.** Inner pages load about 270–295KB of CSS (about 60KB gzipped), render-blocking, and use 14–25% of it on any one page; `style.css` alone is 184KB with 12–14% used. Splitting it per page is the largest remaining load win; it has not been done.
+
 ## Elevation and shape
 
 - **Flat.** Cards are separated by colour and radius, not by shadows. The few shadows in `prototipo.css` are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at `.35`.
