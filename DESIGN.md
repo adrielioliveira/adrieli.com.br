@@ -77,7 +77,7 @@ Roles in use:
 - **Canvas.** `#F1F1F1` is the page background on both layouts, and the gallery background on the TCC page. Dark theme uses `#26030A`.
 - **Text.** Home body text is `#212121`. TCC headings use Ink `#26030A`. The info box uses `#10121B`. Context body text uses Indigo `#425399`, except the Framework copy, which uses `#26030A`.
 - **Accent.** Lime-claro `#CBEE2F` with Forest `#183900` text marks the primary actions: nav pills and lime labels.
-- **Focus and motion accent.** Tangerine `#FF6533` is the focus ring and the loader colour.
+- **Focus and motion accent.** Tangerine `#FF6533` is the loader colour and the focus ring on the home. Subpages use an Ink ring by default (see Borders, radii and interaction states).
 - **Peri pair.** Mist `#D1D7F2` and Periwinkle `#9BA8EF` drive the loader background and the Context boxes. Indigo `#425399` is their text colour.
 - **Palette section (TCC 04).** Pills are `#F8D634` on a tray of Magenta `#870842` (desktop), with white `#FFFFFF` text on the tray. The panel is Forest `#183900`.
 - **Section badges (TCC).** Number circles are `#BCF36C` with Ink text. The Method cards use a Blossom badge.
@@ -233,6 +233,14 @@ Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and d
 - Pills use `--raio-pilula`.
 - Tap targets on phones: interactive controls get `min-height: 24px` (WCAG 2.5.8). The pause button on subpages is 44 px.
 
+### Page header and card rhythm (all subpages)
+
+- **Below 1920px every page header follows Color first:** title (Space Mono 700, `clamp(2.2rem, 9vw, 3rem)`, line height 1.05, no tracking), then the opening text (Space Mono 400, 19px / 27px, capped at 62ch from 1100px), then the pills, then the tags, 16px apart. Padding 24px / 18px, so header text lines up with the section cards.
+- **Header pills below 1920px:** as wide as their text. Category pill Lime, Space Mono 700 15px / 22px, padding 8px 16px. Award pill dark green `#1a3a06` with Lime text, 13px / 18px, 8px under the first pill. Tags Orange, 14px / 20px, padding 6px 14px, 8px apart. The 1920 canvas keeps its Figma sizes (title 70px, opening 28–30px, pills 17px and 13–15px, tags 16px).
+- **Card rhythm:** header, credits, Territories cover, section cards and Next project all span the gallery width, 8px apart, on every width (they used to be 44px narrower with 16–80px gaps below 1920).
+- **Next project** (`.proximo`): Forest card, 20px radius, padding 30px / 18px (24px / 18px below 1920), title in Urbanist 700; a title's `<em>` does not switch font. Color first gets the same card from `tcc.css`, because it does not load `caso.css`.
+- **Body text on the 1920 canvas** fills the card on every page (Color first's flow sections included).
+
 ### Metadata components
 
 - `.case-meta` (case pages): flex row, 10px gap, each item `--t-lime` background, 22 px radius, padding 10px 20px, minimum width 200 px.
@@ -253,7 +261,7 @@ Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and d
 
 ### Borders, radii and interaction states
 
-- Focus: 3 px solid outline with 3 px offset. `--orange` on the TCC and case pages, `--tinta` on the home. Focus-visible only.
+- Focus: 3 px solid outline with 3 px offset, focus-visible only. Home: Tangerine `--orange`. Subpages, light theme: Ink by default (it stays visible on the orange gallery), Tangerine on the PDER buttons, photo controls and sidebar items. Subpages, dark theme: the generic Ink ring becomes Honey `--amber-claro` (Ink disappeared on Mulberry cards and the Ink gallery); component rings keep their own colour (Tangerine on photos, PDER buttons and sidebar items, Ink in the VR study), and the Lime bar pills (Contact, Color Perception) keep Ink because their ring is drawn on the Lime. Known weak rings, unchanged: Tangerine on white photo frames (about 2.9:1) and on the home's Lime and Periwinkle controls, and the VR buttons' Ink on Mulberry in dark theme. Pills pull the ring onto the visible pill with a negative offset.
 - Timeline items reveal their hidden text on `:focus-within` (`tcc.css`).
 - Animations: the timeline and theme knob run at 320 ms ease; the cut reveal runs at 240 ms ease. Reduced-motion removes the motion.
 
@@ -273,7 +281,7 @@ Measured on a first visit (no cache), mobile 390px on slow 4G with 4× CPU and d
 - Keep Context-box body text in Indigo `#425399` for Objective, and in Ink `#26030A` for Framework, as approved.
 - Keep Objective at its 300px expanded height with the 196px body. Framework and Founding size to their text.
 - Do not add shadows to cards.
-- Keep the focus ring at 3px `#FF6533` with a 3px offset.
+- Keep the focus ring at 3px with a 3px offset, in the colours listed under Borders, radii and interaction states.
 - Keep the `prefers-reduced-motion` guards.
 - When the arrow animates, move only the arrow. The pill stays still.
 - Section numbers run 01 to 09 in document order. Figma's own labels say 01 and 02; the user chose sequential numbering.

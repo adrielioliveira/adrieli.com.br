@@ -219,8 +219,11 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
   .tcc-barra a, .tcc-barra button { position: relative; top: auto; left: auto !important; }
   .tcc-barra-percepcao { flex: 1 1 auto; }
   .tcc-barra, .caixa-info, .tcc-novo .capitulo.caixa, .tcc-novo .rodape-simples { width: 100%; }
-  .caixa-info { height: auto; padding: var(--espaco-5); display: grid; gap: 16px; }
+  .caixa-info { height: auto; padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 16px; }
   .caixa-info h1, .caixa-info .titulo-formal, .caixa-info .case-meta { position: static; width: auto; }
+  /* Mesma escala do cabeçalho das páginas de projeto abaixo de 1920 (título 48px, abertura 19px) */
+  .caixa-info h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.05; }
+  .caixa-info .titulo-formal { font-size: 19px; line-height: 27px; }
   .tcc-novo .rng-grade, .tcc-novo .grade-pontos-wrap, .tcc-novo .pder { grid-template-columns: minmax(0, 1fr); }
   .tcc-novo .pder-item { height: auto; min-height: 260px; }
   .tcc-novo .pontos-lista { grid-template-columns: repeat(10, minmax(0, 1fr)); }
@@ -856,3 +859,23 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
   .tcc-texto { overflow: hidden; text-overflow: ellipsis; }
   .tcc-item:hover .tcc-texto, .tcc-item:focus-within .tcc-texto { overflow: visible; text-overflow: clip; }
 }
+
+/* ===== Polish ===== */
+/* Abaixo de 1920, créditos, capa do caso e "next project" têm a largura dos outros cartões da galeria e 8px entre cartões, como no canvas (antes ficavam 44px mais estreitos, com 16–80px de margem). */
+@media (max-width: 1919px) {
+  .tcc-novo .tcc-galeria > .creditos-faixa, .tcc-novo .tcc-galeria > .capa-case, .tcc-novo .tcc-galeria > .proximo { width: auto; max-width: none; margin: var(--espaco-1) 0 0; }
+  .tcc-novo .tcc-galeria > .creditos-faixa .creditos { margin: 0; padding-inline: var(--espaco-4); }
+}
+/* "Next project" da Color first igual ao das outras páginas (a Color first não carrega caso.css) */
+body.pagina-cor .proximo { padding: 30px var(--espaco-4); border: 0; border-radius: var(--raio-cartao); background: var(--lime); color: var(--lime-claro); }
+body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+@media (max-width: 1919px) { body.pagina-cor .proximo { padding: var(--espaco-5) var(--espaco-4); } }
+/* Canvas 1920: o texto corrido ocupa o cartão inteiro em todas as páginas (escolha da autora, como em Masters e About) */
+@media (min-width: 1920px) { .tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: none; } }
+/* Tema escuro: o anel de foco Ink genérico sumia sobre os cartões Mulberry e a galeria Ink; passa a Honey (como o "Skip to content" escuro).
+   :where() mantém a especificidade do anel genérico, então os anéis próprios dos componentes (laranja nas fotos, PDER, lateral; Ink no estudo de VR) continuam valendo.
+   As pílulas lima da barra (Contact, Color Perception) desenham o anel sobre o próprio lima e ficam com Ink. */
+:where(:root[data-tema="escuro"] body.tcc-novo) :focus-visible { outline-color: var(--amber-claro); }
+:where(:root[data-tema="escuro"] body.tcc-novo) :is(.tcc-barra-contato, .tcc-barra-percepcao):focus-visible { outline-color: var(--red-escuro); }
+/* "Next project": o título inteiro em Urbanist negrito; o <em> copiado do título da página trocava parte dele (ou tudo, em Rudauana) para Space Mono fina */
+.tcc-novo .proximo strong em { font: inherit; letter-spacing: inherit; }
