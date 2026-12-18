@@ -1689,7 +1689,7 @@ html.carregando .loader {
   background-position: center;
 }
 .research-card[data-project="portrait"] {
-  background-image: url("assets/home/portrait-capa.webp");
+  background-image: url("assets/home/portrait-capa.webp?v=2");
   background-size: cover;
   background-position: center;
 }
