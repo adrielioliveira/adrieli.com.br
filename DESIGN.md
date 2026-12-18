@@ -247,7 +247,7 @@ Every subpage stylesheet, `vr.css` included, switches at 1919/1920. The home use
 - `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit.
 - On the canvas `.tcc-galeria` is the scroller (`overflow-x: hidden`); below 1920 it uses `clip`, so the laptop sidebar stays sticky.
 - Inside the canvas the Figma boxes are absolutely positioned in Figma coordinates; everything else flows. Fixed Figma sizes: the Color first info box 1250 × 405px, the diagnosis card 1250 × 1380px, the Method and Palette cards 1250 × 1229px, the Context section 1250 × 665px.
-- The pause button and the Color Perception tip use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
+- The pause button and the Color Perception tip use `zoom: var(--z)`. The pause button sits at the top of the sidebar, 8px to the left of BACK, on its line and at its height (its right edge is anchored, so "Resume motions" grows to the left); the tip sits under the top bar at the canvas's right edge. Neither covers a card.
 
 ### Gallery layout
 

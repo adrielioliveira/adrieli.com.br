@@ -2446,10 +2446,11 @@ html, body { overflow-x: clip; }
 @media (min-width: 1920px) { .tcc-galeria { overflow-x: hidden; } }
 @media (max-width: 1919px) { .tcc-galeria { overflow-x: clip; } }
 
-/* Botão "Pause motions" no canvas (1920px+): cresce com o zoom e fica no alto da barra lateral, entre o olho e o BACK,
-   em vez de cobrir o último projeto do menu. Acompanha a escala da barra (--ms) em janelas baixas. */
+/* Botão "Pause motions" no canvas (1920px+): cresce com o zoom e fica colado à esquerda do BACK (8px), na mesma linha
+   e altura, em vez de cobrir o último projeto do menu. A borda direita é ancorada (translateX(-100%)), então
+   "Resume motions", mais longo, cresce para a esquerda. Acompanha a escala da barra (--ms, origem no canto superior direito). */
 @media (min-width: 1920px) {
-  body > .pausar-movimento { zoom: var(--z, 1); bottom: auto; top: calc(15px * var(--ms, 1)); left: calc((100vw / var(--z, 1) - 1920px) / 2 + 640px - 551px * var(--ms, 1)); min-height: 40px; }
+  body > .pausar-movimento { zoom: var(--z, 1); bottom: auto; top: calc(16px * var(--ms, 1)); left: calc((100vw / var(--z, 1) - 1920px) / 2 + 640px - 162px * var(--ms, 1)); transform: translateX(-100%); height: calc(43px * var(--ms, 1)); min-height: 0; }
 }
 
 /* Faixa laptop (1100–1919): a pílula Color Perception volta ao tamanho do texto, alinhada à direita como no canvas,
