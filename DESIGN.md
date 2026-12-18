@@ -28,6 +28,7 @@ colors:
   case-text: "#10121B"
   palette-yellow: "#F8D634"
   section-badge: "#BCF36C"
+  pause-pill: "#99A6EC"
   award-green: "#1A3A06"
 typography:
   display: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 77px, letterSpacing: 0 }
@@ -116,7 +117,7 @@ Six hues, each in three tints (light, base, dark), plus three neutrals. Saturate
 
 Neutrals: White `#FFFFFF` (`--neutro-claro`), Canvas `#F1F1F1` (`--canvas`), Cream soft `#F9F2ED` (`--cream-soft`). The former cream `#F4E7DC` was removed from the site.
 
-Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, home body copy), Case text `#10121B` (`--case-text`, the Color first info box), Palette yellow `#F8D634` (`--palette-yellow`, the thesis palette pills), Section badge `#BCF36C` (`--section-badge`). Award green `#1A3A06` is still a literal (see Known gaps).
+Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, home body copy), Case text `#10121B` (`--case-text`, the Color first info box), Palette yellow `#F8D634` (`--palette-yellow`, the thesis palette pills), Section badge `#BCF36C` (`--section-badge`), Pause pill `#99A6EC` (`--pause-pill`, the canvas Pause motions button; a shade of Periwinkle chosen by the author). Award green `#1A3A06` is still a literal (see Known gaps).
 
 `style.css` keeps its own semantic variables for the themes; for example `--tinta` is Magenta on the home, Ink on subpages and Honey in the dark theme.
 
@@ -150,6 +151,7 @@ Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, h
 | Indigo and Mist | 5.0 | Objective and Founding boxes |
 | Ink on Palette yellow | 13.3 | Palette pills |
 | Ink on Section badge | 14.7 | Section numbers |
+| Case text on Pause pill | 8.0 | Pause motions on the canvas |
 | Indigo on Periwinkle | 3.2 | Large text only |
 | Tangerine on White | 2.9 | **Not allowed** for text or rings |
 
@@ -247,7 +249,7 @@ Every subpage stylesheet, `vr.css` included, switches at 1919/1920. The home use
 - `tcc-base.js` (`encaixeGaleria`) trims the gallery's right padding by the scrollbar width so the 1250px cards fit.
 - On the canvas `.tcc-galeria` is the scroller (`overflow-x: hidden`); below 1920 it uses `clip`, so the laptop sidebar stays sticky.
 - Inside the canvas the Figma boxes are absolutely positioned in Figma coordinates; everything else flows. Fixed Figma sizes: the Color first info box 1250 × 405px, the diagnosis card 1250 × 1380px, the Method and Palette cards 1250 × 1229px, the Context section 1250 × 665px.
-- The pause button and the Color Perception tip use `zoom: var(--z)`. The pause button sits at the top of the sidebar, between the eye and BACK; the tip sits under the top bar at the canvas's right edge. Neither covers a card.
+- The pause button and the Color Perception tip use `zoom: var(--z)`. The pause button sits at the top of the sidebar, 18px to the left of BACK, on its line (its right edge is anchored, so "Resume motions" grows to the left); the tip sits under the top bar at the canvas's right edge. Neither covers a card.
 
 ### Gallery layout
 
@@ -362,7 +364,7 @@ The system is flat. Cards are separated from the gallery by colour and radius, n
 
 ### Shared controls
 
-- **Pause motions** (`.pausar-movimento` on subpages): white pill with an Ink outline, 44px tall; stops every looping animation.
+- **Pause motions** (`.pausar-movimento` on subpages): stops every looping animation. On the canvas, on pages with a sidebar, it copies BACK: Pause pill `#99A6EC`, Case text, Urbanist 400 24.6px, 43px tall, same hover glow, 18px left of BACK. Below 1920 and on the 404 it is a white pill with an Ink outline, 44px tall (bottom left below 1920).
 - **Skip to content** (`.pular`): the first focusable element on every page, jumping to `#conteudo`. Dark theme: Honey with Wine text.
 - **Consent banner** (`consentimento.js`): an Ink card with Accept (Lime-light) and Decline (outline) buttons, 44px tall. See Consent.
 

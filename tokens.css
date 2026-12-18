@@ -18,7 +18,7 @@
   /* Branco e neutros */
   --neutro-claro: #FFFFFF; --cream-soft: #F9F2ED; --canvas: #F1F1F1;
   /* Textos e acentos usados em um só lugar */
-  --home-text: #212121; --case-text: #10121B; --palette-yellow: #F8D634; --section-badge: #BCF36C;
+  --home-text: #212121; --case-text: #10121B; --palette-yellow: #F8D634; --section-badge: #BCF36C; --pause-pill: #99A6EC;
   /* Escala de espaçamento do fluxo mobile (valores já usados no site; só mobile, canvas de desktop fica em px) */
   --espaco-1: 8px; --espaco-2: 12px; --espaco-3: 16px; --espaco-4: 18px; --espaco-5: 24px; --espaco-6: 28px;
   /* Raios de borda: os quatro valores que dominam o site (ver DESIGN.md, "Sistema editorial compartilhado") */
