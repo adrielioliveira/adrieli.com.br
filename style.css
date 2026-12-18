@@ -2342,7 +2342,7 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
   border: var(--alvo-borda) solid transparent; border-inline-width: 0; background-clip: padding-box; margin: calc(-1 * var(--alvo-borda)) 0;
 }
 @media (max-width: 1919px), (pointer: coarse) {
-  html body .tcc-barra a, html body .tcc-barra button { --alvo-borda: 8.5px; }
+  html body .tcc-barra a, html body .tcc-barra button { --alvo-borda: 9px; } /* 9 e não 8.5: a borda arredondava para 8 e o trilho ficava 1px mais alto que a bolinha do tema */
   html body .foto-caixa > .foto-celula > .foto-pilula { --alvo-borda: 6px; }
 }
 /* Regras que mudam a altura dos elementos: só no layout de celular/tablet, para não mexer nas caixas do canvas */

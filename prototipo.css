@@ -1820,7 +1820,7 @@ html body .work-tabs .tema-alternar { width: 60px; }
   html body .top-button, html body .outline-button { min-height: calc(24px / var(--z, 1)); }
 }
 @media (max-width: 1919px), (pointer: coarse) {
-  html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar { --alvo-borda: 8.5px; }
+  html body .nav-pill, html body .work-tabs .tab-percepcao, html body .work-tabs .tema-alternar { --alvo-borda: 9px; } /* 9 e não 8.5: a borda arredondava para 8 e o trilho ficava 1px mais alto que a bolinha do tema */
 }
 /* Regras que mudam a altura dos elementos: só no layout de celular/tablet */
 @media (max-width: 1919px) {
