@@ -2446,11 +2446,28 @@ html, body { overflow-x: clip; }
 @media (min-width: 1920px) { .tcc-galeria { overflow-x: hidden; } }
 @media (max-width: 1919px) { .tcc-galeria { overflow-x: clip; } }
 
-/* Botão "Pause motions" no canvas (1920px+): cresce com o zoom e fica colado à esquerda do BACK (8px), na mesma linha
-   e altura, em vez de cobrir o último projeto do menu. A borda direita é ancorada (translateX(-100%)), então
-   "Resume motions", mais longo, cresce para a esquerda. Acompanha a escala da barra (--ms, origem no canto superior direito). */
+/* Botão "Pause motions" no canvas (1920px+): mesmo desenho do BACK (pílula, Urbanist 24.6/30, 43px de altura,
+   texto em --case-text, brilho no hover) na cor --pause-pill, a 18px à esquerda do BACK, na mesma linha.
+   A borda direita é ancorada (translateX(-100%)), então "Resume motions", mais longo, cresce para a esquerda.
+   Fica fora do .tcc-modulo, por isso repete a escala da barra (--ms, origem no canto superior direito). */
 @media (min-width: 1920px) {
-  body > .pausar-movimento { zoom: var(--z, 1); bottom: auto; top: calc(16px * var(--ms, 1)); left: calc((100vw / var(--z, 1) - 1920px) / 2 + 640px - 162px * var(--ms, 1)); transform: translateX(-100%); height: calc(43px * var(--ms, 1)); min-height: 0; }
+  body > .pausar-movimento { zoom: var(--z, 1); bottom: auto; top: calc(16px * var(--ms, 1)); left: calc((100vw / var(--z, 1) - 1920px) / 2 + 640px - 172px * var(--ms, 1)); transform: translateX(-100%); min-height: 40px; }
+  /* Páginas com a barra lateral (o 404 não tem BACK e mantém a pílula branca na barra do topo) */
+  body:has(.tcc-voltar) > .pausar-movimento {
+    height: calc(43px * var(--ms, 1)); min-height: 0; padding: 0 calc(22px * var(--ms, 1)); border: 0; isolation: isolate;
+    background: var(--pause-pill); color: var(--case-text); font: 400 calc(24.6px * var(--ms, 1))/1 "Urbanist", sans-serif; letter-spacing: 0; white-space: nowrap; }
+  body:has(.tcc-voltar) > .pausar-movimento:hover { color: var(--case-text); }
+  body:has(.tcc-voltar) > .pausar-movimento::before, body:has(.tcc-voltar) > .pausar-movimento::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px;
+    background: conic-gradient(from var(--halo), transparent 0deg 120deg, var(--orange) 160deg, var(--orange-claro) 190deg, var(--pink-claro) 220deg, var(--neutro-claro) 250deg, var(--peri-claro) 270deg, var(--peri) 300deg, var(--pink-claro) 330deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; pointer-events: none; transition: opacity 240ms ease; }
+  body:has(.tcc-voltar) > .pausar-movimento::after { inset: -4px; padding: 4px; filter: blur(12px) saturate(1.6) brightness(1.2); }
+  body:has(.tcc-voltar) > .pausar-movimento:hover::before, body:has(.tcc-voltar) > .pausar-movimento:hover::after { opacity: 1; animation: halo-gira 2.4s linear infinite; }
+}
+@media (min-width: 1920px) and (prefers-reduced-motion: reduce) {
+  body:has(.tcc-voltar) > .pausar-movimento:hover::before, body:has(.tcc-voltar) > .pausar-movimento:hover::after { animation: none; }
 }
 
 /* Faixa laptop (1100–1919): a pílula Color Perception volta ao tamanho do texto, alinhada à direita como no canvas,
