@@ -364,7 +364,7 @@ The system is flat. Cards are separated from the gallery by colour and radius, n
 
 ### Shared controls
 
-- **Pause motions** (`.pausar-movimento` on subpages): stops every looping animation. On the canvas, on pages with a sidebar, it copies BACK: Pause pill `#99A6EC`, Case text, Urbanist 400 24.6px, 43px tall, same hover glow, 18px left of BACK. Below 1920 and on the 404 it is a white pill with an Ink outline, 44px tall (bottom left below 1920).
+- **Pause motions** (`.pausar-movimento` on subpages): stops every looping animation. On the canvas, on pages with a sidebar, it copies BACK: Pause pill `#99A6EC`, Case text, Urbanist 400 24.6px, 43px tall, same hover glow, 18px left of BACK. Below 1920 it is a white pill with an Ink outline, 44px tall, at the bottom left. It exists only on the five project pages: About and the 404 have no looping animation and no button.
 - **Skip to content** (`.pular`): the first focusable element on every page, jumping to `#conteudo`. Dark theme: Honey with Wine text.
 - **Consent banner** (`consentimento.js`): an Ink card with Accept (Lime-light) and Decline (outline) buttons, 44px tall. See Consent.
 

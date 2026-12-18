@@ -82,8 +82,10 @@
   new MutationObserver(espelhar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
 })();
 
-/* Pausar movimento nas páginas de caso (WCAG 2.2.2): botão fixo no canto inferior esquerdo, o mesmo estado da home */
+/* Pausar movimento nas páginas de caso (WCAG 2.2.2): botão fixo no canto inferior esquerdo, o mesmo estado da home.
+   Só nos cinco projetos (os que têm BACK); About e 404 não têm animação em loop e ficam sem o botão. */
 (function () {
+  if (!document.querySelector('.tcc-voltar') || document.body.classList.contains('pagina-sobre')) return;
   var b = document.createElement('button');
   b.type = 'button';
   b.className = 'pausar-movimento';
