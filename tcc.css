@@ -587,7 +587,7 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-novo .galeria--apresentacao .g-item a { display: block; }
 .tcc-novo .galeria--apresentacao .g-item a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-/* Páginas de caso (desktop): textos ocupam a largura toda da caixa branca, com 18px de margem em todos os lados */
+/* Páginas de caso (desktop): 18px de margem em todos os lados; textos dos cartões ocupam a caixa, o texto corrido para na medida de leitura */
 @media (min-width: 1920px) {
   html body.tcc-sistema .case-hero,
   html body.tcc-sistema .capitulo { padding: 18px; }
@@ -884,11 +884,16 @@ body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
    As notas são caixas: a caixa mantém a largura do bloco e o texto para na medida (folga à direita).
    Exceção: os blocos posicionados por coordenadas do Figma em Color first a 1920 (ver DESIGN.md, Exceções). */
 html body.tcc-novo .capitulo .lay-painel p, html body.tcc-novo .capitulo .lay-texto p, html body.tcc-novo .capitulo .colunas-texto p,
-html body.tcc-novo .capitulo .cap-corpo > p.leitores-legenda { max-width: var(--medida-leitura); }
+html body.tcc-novo .capitulo .cap-corpo > p.leitores-legenda, html body.tcc-novo .capitulo .lay-grupo > p,
+html body.tcc-novo .capitulo .slot figcaption { max-width: var(--medida-leitura); }
 html body.tcc-sistema .capitulo .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))) !important; }
 
 /* Componentes equivalentes com os mesmos valores (sistema editorial):
    cartões internos no raio do cartão; legendas no papel Caption (14/20) em todas as larguras abaixo do canvas */
 html body.tcc-novo .capitulo .cap-corpo > p.nota, html body.tcc-novo .capitulo li.passo { border-radius: var(--raio-cartao); }
 html body.tcc-novo .capitulo .sim-grade figcaption { font-size: 14px; line-height: 20px; }
-@media (max-width: 1919px) { html body.tcc-novo .tcc-paleta .pp-legenda { font-size: 14px; line-height: 20px; } }
+@media (max-width: 1919px) { html body.tcc-novo .tcc-paleta .pp-legenda { font-size: 14px; line-height: 20px; max-width: var(--medida-leitura); } }
+/* Medida de leitura também nos blocos de texto que fluem dentro de cartões largos (Color first, Master's research) */
+html body.tcc-novo .capitulo :is(.leitura-tecnica, .pessoas-texto, .pessoas-guia, .identidade-bloco, .autoria) p,
+html body.tcc-novo .capitulo .referencias li { max-width: var(--medida-leitura); }
+html body.pagina-cor .capitulo:not(.caixa-diagnostico) .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))); }
