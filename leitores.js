@@ -23,7 +23,7 @@
   vitrine.setAttribute('aria-hidden', 'true'); // a grade acessível continua no DOM
   var esq = el('div', 'vl-lista'), trilho = el('div', 'vl-trilho');
   for (var v = 0; v < VOLTAS; v++) dados.forEach(function (d, i) {
-    var p = el('div', 'vl-pilula', '<img src="' + d.img + '" alt="" width="30" height="30"><span>' + esc(d.nome) + '</span>');
+    var p = el('div', 'vl-pilula', esc(d.nome));
     p.dataset.i = i;
     trilho.appendChild(p);
   });
