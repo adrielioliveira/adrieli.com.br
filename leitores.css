@@ -110,12 +110,15 @@ body.pagina-masters .autoria p { margin: 0; max-width: 72ch; font: 400 16px/23px
 body.pagina-masters .faixa-variaveis { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); }
 body.pagina-masters .faixa-rotulo { margin-bottom: 22px; }
 body.pagina-masters .faixa-variaveis ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: center; }
-body.pagina-masters .faixa-variaveis img { display: block; height: 150px; width: auto; max-width: 100%; margin: 0 auto 10px; object-fit: contain; }
+body.pagina-masters .faixa-variaveis img { display: block; height: 150px; width: auto; max-width: 100%; margin: 40px auto 10px; object-fit: contain; object-position: center bottom; }
+/* a dupla Buzz e Echo é maior e passa do topo dos outros; as bases ficam alinhadas */
+body.pagina-masters .faixa-variaveis img.variavel-dupla { height: 190px; margin-top: 0; }
 body.pagina-masters .cap-corpo .faixa-variaveis h3 { margin: 0; font-size: 18px; line-height: 24px; }
 body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 760px) {
   body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.pagina-masters .faixa-variaveis img { height: 110px; }
+  body.pagina-masters .faixa-variaveis img { height: 110px; margin-top: 30px; }
+  body.pagina-masters .faixa-variaveis img.variavel-dupla { height: 140px; margin-top: 0; }
 }
 
 /* 02: vitrine animada dos leitores (leitores.js). Cores fixas nos dois temas, como uma peça. */
