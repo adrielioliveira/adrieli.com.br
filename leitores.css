@@ -68,17 +68,48 @@ body.pagina-masters .cap-corpo > p.leitores-legenda { font-style: italic; opacit
 }
 
 /* 03: como os leitores foram feitos */
-body.pagina-masters .etapas-leitores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-body.pagina-masters .etapas-leitores li { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
-body.pagina-masters .etapas-leitores b { display: block; margin-bottom: 8px; font: 700 20px/1 "Space Mono", monospace; }
+/* Processo: linha do tempo com marcador, título curto, prova visual de cada etapa e quem fez */
+body.pagina-masters .etapas-leitores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+body.pagina-masters .etapas-leitores li { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+body.pagina-masters .etapas-leitores li::before { content: ""; position: absolute; top: 20px; left: 44px; right: -16px; border-top: 2px dashed rgba(38, 3, 10, .25); }
+body.pagina-masters .etapas-leitores li:last-child::before { display: none; }
+:root[data-tema="escuro"] body.pagina-masters .etapas-leitores li::before { border-color: rgba(255, 248, 240, .3); }
+body.pagina-masters .etapa-num { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #CBEE2F; color: #26030A; font: 700 13px/1 "Space Mono", monospace; }
+body.pagina-masters .etapa-visual { display: flex; align-items: center; justify-content: center; height: 84px; padding: 0 14px; border-radius: 14px; background: var(--l-painel); }
+body.pagina-masters .cap-corpo .etapas-leitores h4 { margin: 4px 0 0; font: 700 18px/24px "Space Mono", monospace; color: var(--t-ink); }
+body.pagina-masters .etapas-leitores p { margin: 0; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .etapa-autoria { align-self: flex-start; margin-top: auto; padding: 3px 10px; border-radius: 999px; border: 1.5px solid currentColor; font: 700 11px/16px "Urbanist", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--l-rotulo); }
+body.pagina-masters .etapa-ia { background: #425399; border-color: #425399; color: #FFF8F0; }
+:root[data-tema="escuro"] body.pagina-masters .etapa-ia { background: #9BA8EF; border-color: #9BA8EF; color: #26030A; }
+.etapa-pares { display: flex; gap: 6px; }
+.etapa-pares i { width: 30px; height: 30px; border-radius: 6px; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px rgba(38, 3, 10, .12); }
+.etapa-visual > img { width: 70px; height: 70px; object-fit: contain; }
+.etapa-regras { display: grid; gap: 6px; width: 70px; }
+.etapa-regras i { height: 6px; border-radius: 3px; background: #425399; }
+.etapa-regras i:nth-child(2) { width: 80%; } .etapa-regras i:nth-child(3) { width: 55%; }
+.etapa-um-a-um { display: flex; gap: 6px; }
+.etapa-um-a-um i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #425399; }
+.etapa-um-a-um i.on { background: #425399; }
+.etapa-pilha { display: flex; }
+.etapa-pilha img { width: 46px; height: 46px; object-fit: contain; margin-right: -14px; }
+.etapa-pilha img:last-child { margin-right: 0; }
+@media (max-width: 1100px) { .etapa-pilha img { width: 36px; height: 36px; margin-right: -12px; } .etapa-pares i { width: 26px; height: 26px; } }
+:root[data-tema="escuro"] .etapa-regras i, :root[data-tema="escuro"] .etapa-um-a-um i.on { background: #9BA8EF; }
+:root[data-tema="escuro"] .etapa-um-a-um i { border-color: #9BA8EF; }
 body.pagina-masters .regras-leitores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 body.pagina-masters .regras-leitores dt { font: 700 16px/22px "Space Mono", monospace; color: var(--t-ink); }
 body.pagina-masters .regras-leitores dd { margin: 4px 0 0; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 1100px) {
-  body.pagina-masters .etapas-leitores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.pagina-masters .etapas-leitores { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body.pagina-masters .etapas-leitores li { display: grid; grid-template-columns: 36px 170px minmax(0, 1fr); grid-template-areas: "n v t" "n v p" "n v a"; column-gap: 16px; row-gap: 4px; align-items: start; }
+  body.pagina-masters .etapa-num { grid-area: n; } body.pagina-masters .etapa-visual { grid-area: v; } body.pagina-masters .cap-corpo .etapas-leitores h4 { grid-area: t; margin: 0; } body.pagina-masters .etapas-leitores p { grid-area: p; } body.pagina-masters .etapa-autoria { grid-area: a; margin-top: 4px; justify-self: start; }
+  body.pagina-masters .etapas-leitores li::before { top: 40px; bottom: -24px; left: 17px; right: auto; border-top: 0; border-left: 2px dashed rgba(38, 3, 10, .25); }
   body.pagina-masters .regras-leitores { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) { body.pagina-masters .etapas-leitores { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  body.pagina-masters .etapas-leitores li { grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "n v" "n t" "n p" "n a"; }
+  body.pagina-masters .etapa-visual { justify-self: start; width: 190px; }
+}
 
 body.pagina-masters .identidade-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 body.pagina-masters .identidade-bloco { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-card); }
