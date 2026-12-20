@@ -885,7 +885,8 @@ body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 html body.tcc-novo .capitulo .lay-painel p, html body.tcc-novo .capitulo .lay-texto p, html body.tcc-novo .capitulo .colunas-texto p,
 html body.tcc-novo .capitulo .cap-corpo > p.leitores-legenda, html body.tcc-novo .capitulo .lay-grupo > p,
 html body.tcc-novo .capitulo .slot figcaption { max-width: var(--medida-leitura); }
-html body.tcc-sistema .capitulo .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))) !important; }
+/* só nas notas que ocupam a largura do bloco (Sensa, aviso do protótipo de VR); as outras já têm a caixa na medida */
+html body.pagina-sensa .capitulo .cap-corpo > p.nota, html body.pagina-masters #secao-6 .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))) !important; }
 
 /* Componentes equivalentes com os mesmos valores (sistema editorial):
    cartões internos no raio do cartão; legendas no papel Caption (14/20) em todas as larguras abaixo do canvas */
@@ -895,4 +896,5 @@ html body.tcc-novo .capitulo .sim-grade figcaption { font-size: 14px; line-heigh
 /* Medida de leitura também nos blocos de texto que fluem dentro de cartões largos (Color first, Master's research) */
 html body.tcc-novo .capitulo :is(.leitura-tecnica, .pessoas-texto, .pessoas-guia, .identidade-bloco, .autoria) p,
 html body.tcc-novo .capitulo .referencias li { max-width: var(--medida-leitura); }
-html body.pagina-cor .capitulo:not(.caixa-diagnostico) .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))); }
+/* só a 1920 a nota ocupa a largura do bloco; abaixo disso a caixa já fica na medida */
+@media (min-width: 1920px) { html body.pagina-cor .capitulo:not(.caixa-diagnostico) .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))); } }
