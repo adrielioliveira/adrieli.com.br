@@ -109,11 +109,11 @@ body.pagina-masters .autoria p { margin: 0; max-width: 72ch; font: 400 16px/23px
 /* 04: faixa das quatro variáveis com os leitores */
 body.pagina-masters .faixa-variaveis { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); }
 body.pagina-masters .faixa-rotulo { margin-bottom: 22px; }
-body.pagina-masters .faixa-variaveis ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: center; }
+body.pagina-masters .faixa-variaveis ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; text-align: center; container-type: inline-size; }
 /* personagens das variáveis: assento colorido, personagem maior que o assento, sombra embaixo (Figma, PDF p. 15).
    Tudo em unidades do diâmetro do assento (--s); --sx/--sy deslocam o assento, --ix/--ib/--h posicionam o personagem. */
-body.pagina-masters .faixa-variaveis li { container-type: inline-size; }
-.var-fig { --s: min(130px, 44cqi); position: relative; height: calc(var(--s) * 1.81); margin-bottom: 0; }
+/* --s vem da largura da faixa (não da coluna), então todos os personagens têm a mesma escala; a coluna da dupla é 1,4× mais larga para caber Buzz e Echo */
+.var-fig { --s: min(160px, 15cqi); position: relative; height: calc(var(--s) * 1.81); margin-bottom: 0; }
 .var-assento, .var-sombra { position: absolute; left: calc(50% + var(--sx) * var(--s)); transform: translateX(-50%); }
 .var-assento { top: calc(var(--s) * (.43 + var(--sy))); width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); }
 .var-sombra { top: calc(var(--s) * (1.37 + var(--sy))); width: calc(var(--s) * .72); height: calc(var(--s) * .12); border-radius: 50%; background: rgba(38, 3, 10, .14); filter: blur(3px); }
@@ -121,7 +121,8 @@ body.pagina-masters .faixa-variaveis li { container-type: inline-size; }
 body.pagina-masters .cap-corpo .faixa-variaveis h3 { margin: 0; font-size: 18px; line-height: 24px; }
 body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 760px) {
-  body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.pagina-masters .faixa-variaveis ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .var-fig { --s: 28cqi; }
 }
 
 /* 02: vitrine animada dos leitores (leitores.js). Cores fixas nos dois temas, como uma peça. */
