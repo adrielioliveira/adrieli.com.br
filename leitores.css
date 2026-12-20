@@ -1,9 +1,12 @@
 /* Masters research: identidade dos leitores (personagens), espelhando o PDF do portfólio, p. 11 a 15 */
+/* Medidas do site: cartão = padding de .creditos (22px 28px; 18px 20px abaixo de 1919), raio var(--raio-cartao),
+   grades com gap 16px, ritmo de 22px entre blocos (.cap-corpo > * + *), texto de cartão 16/23 como .passo p */
 body.pagina-masters {
   --l-card: #FFF8F0;          /* Cream */
-  --l-rotulo: #425399;        /* Indigo: 6,9:1 sobre Cream */
+  --l-rotulo: #425399;        /* Indigo: 6,9:1 sobre Cream, 5,0:1 sobre Mist */
   --l-painel: #D1D7F2;        /* Mist */
-    --l-zero: #870842;          /* Magenta */
+  --l-zero: #870842;          /* Magenta */
+  --l-pad: 22px 28px;         /* = .creditos */
 }
 :root[data-tema="escuro"] body.pagina-masters {
   --l-card: rgba(255, 255, 255, .07);
@@ -11,10 +14,13 @@ body.pagina-masters {
   --l-painel: rgba(255, 255, 255, .07);
   --l-zero: #FEB3D2;
 }
+@media (max-width: 1919px) {
+  body.pagina-masters { --l-pad: var(--espaco-4) 20px; } /* = .creditos abaixo de 1919 */
+}
 
 @media (min-width: 1920px) {
-  /* a caixa deixa as posições fixas do Figma 181:219 e passa a fluir: o lead e as tags novos têm outro tamanho */
-  body.tcc-sistema .caixa-research { height: auto; padding: 36px 38px 38px; }
+  /* a caixa deixa as posições fixas do Figma 181:219 e passa a fluir; o recuo repete o das outras caixas (h1 a 38,35) */
+  body.tcc-sistema .caixa-research { height: auto; padding: 35px 38px 38px; }
   body.tcc-sistema .caixa-research h1,
   body.tcc-sistema .caixa-research .case-lead,
   body.tcc-sistema .caixa-research .cx-tags { position: static; }
@@ -25,9 +31,21 @@ body.pagina-masters {
 
 /* Créditos com quatro colunas */
 body.tcc-sistema .creditos-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-body.tcc-sistema .creditos-4 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+body.tcc-sistema .creditos-4 dd a { display: inline; padding: 0; margin: 0; line-height: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) { body.tcc-sistema .creditos-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { body.tcc-sistema .creditos-4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Listas e grades novas: só zera o recuo e a margem de baixo; a de cima vem do ritmo da coluna */
+body.pagina-masters .leitores,
+body.pagina-masters .etapas-leitores,
+body.pagina-masters .regras-leitores { margin-bottom: 0; padding: 0; list-style: none; }
+
+/* Rótulos: o estilo do dt de .creditos (12px, 700, .12em, caixa alta) */
+body.pagina-masters .leitor-condicao,
+body.pagina-masters .faixa-rotulo,
+body.pagina-masters .autoria b { display: block; font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+body.pagina-masters .leitor-condicao,
+body.pagina-masters .faixa-rotulo { color: var(--l-rotulo); }
 
 /* 01: destaque numérico */
 body.pagina-masters .destaque-numeros { display: flex; flex-wrap: wrap; gap: 24px 48px; }
@@ -37,26 +55,23 @@ body.pagina-masters .destaque-zero { color: var(--l-zero); }
 body.pagina-masters .destaque-legenda { font: 500 16px/22px "Urbanist", sans-serif; color: var(--t-ink); }
 
 /* 02: os seis leitores */
-body.pagina-masters .leitores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-body.pagina-masters .leitor { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; border-radius: var(--raio-cartao); background: var(--l-card); }
+body.pagina-masters .leitores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+body.pagina-masters .leitor { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-card); }
 body.pagina-masters .leitor img { width: 132px; height: auto; }
-body.pagina-masters .leitor-condicao { display: block; font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--l-rotulo); }
 body.pagina-masters .cap-corpo .leitor h3 { margin: 4px 0 6px; font-size: 20px; line-height: 26px; }
 body.pagina-masters .leitor p { margin: 0; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
-body.pagina-masters .cap-corpo > p.leitores-legenda { font-size: 14px; line-height: 20px; font-style: italic; opacity: .85; }
-@media (max-width: 900px) {
-  body.pagina-masters .leitores { grid-template-columns: minmax(0, 1fr); }
-}
+body.pagina-masters .cap-corpo > p.leitores-legenda { font-style: italic; opacity: .85; }
+@media (max-width: 900px) { body.pagina-masters .leitores { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) {
-  body.pagina-masters .leitor { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  body.pagina-masters .leitor { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
   body.pagina-masters .leitor img { width: 96px; }
 }
 
 /* 03: como os leitores foram feitos */
-body.pagina-masters .etapas-leitores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-body.pagina-masters .etapas-leitores li { padding: 16px; border-radius: 16px; background: var(--l-painel); font: 400 16px/22px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .etapas-leitores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+body.pagina-masters .etapas-leitores li { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 body.pagina-masters .etapas-leitores b { display: block; margin-bottom: 8px; font: 700 20px/1 "Space Mono", monospace; }
-body.pagina-masters .regras-leitores { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+body.pagina-masters .regras-leitores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 body.pagina-masters .regras-leitores dt { font: 700 16px/22px "Space Mono", monospace; color: var(--t-ink); }
 body.pagina-masters .regras-leitores dd { margin: 4px 0 0; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 1100px) {
@@ -66,38 +81,39 @@ body.pagina-masters .regras-leitores dd { margin: 4px 0 0; font: 400 16px/23px "
 @media (max-width: 560px) { body.pagina-masters .etapas-leitores { grid-template-columns: minmax(0, 1fr); } }
 
 body.pagina-masters .identidade-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
-body.pagina-masters .identidade-bloco { padding: 20px; border-radius: var(--raio-cartao); background: var(--l-card); }
-body.pagina-masters .identidade-bloco h3 { margin: 0 0 16px; }
-body.pagina-masters .identidade-bloco > p { margin: 16px 0 0; font: 400 15px/21px "Urbanist", sans-serif; color: var(--t-ink); }
-body.pagina-masters .paleta-coloradd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-body.pagina-masters .paleta-coloradd li { display: grid; justify-items: center; gap: 2px; text-align: center; font: 400 13px/18px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .identidade-bloco { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-card); }
+body.pagina-masters .identidade-bloco h3 { margin: 0; }
+body.pagina-masters .identidade-bloco > * + * { margin-top: 22px; }
+body.pagina-masters .identidade-bloco > p { margin-bottom: 0; max-width: 72ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .paleta-coloradd { list-style: none; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+body.pagina-masters .paleta-coloradd li { display: grid; justify-items: center; gap: 2px; text-align: center; font: 400 15px/22px "Urbanist", sans-serif; color: var(--t-ink); }
 body.pagina-masters .paleta-disco { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(38, 3, 10, .12); }
 body.pagina-masters .paleta-disco img { width: 30px; height: 30px; }
 body.pagina-masters .paleta-coloradd b { font-weight: 700; }
 body.pagina-masters .paleta-coloradd code { font: 400 12px/16px "Space Mono", monospace; }
-body.pagina-masters .pares-contraste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
-body.pagina-masters .pares-contraste li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; font: 400 13px/18px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .pares-contraste { list-style: none; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+body.pagina-masters .pares-contraste li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; font: 400 15px/22px "Urbanist", sans-serif; color: var(--t-ink); }
 body.pagina-masters .par-chip { grid-row: 1 / 3; display: flex; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(38, 3, 10, .12); }
 body.pagina-masters .par-chip i { width: 26px; height: 40px; }
 body.pagina-masters .pares-contraste b { font: 700 15px/20px "Space Mono", monospace; }
 @media (max-width: 1100px) { body.pagina-masters .identidade-grade { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { body.pagina-masters .paleta-coloradd { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; } }
+@media (max-width: 560px) {
+  body.pagina-masters .paleta-coloradd { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.pagina-masters .pares-contraste { grid-template-columns: minmax(0, 1fr); }
+}
 
-body.pagina-masters .autoria { max-width: 520px; padding: 20px 22px; border-radius: var(--raio-cartao); background: #425399; color: #D1D7F2; }
-body.pagina-masters .autoria b { display: block; margin-bottom: 6px; font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-body.pagina-masters .autoria p { margin: 0; font: 400 15px/22px "Urbanist", sans-serif; }
+body.pagina-masters .autoria { padding: var(--l-pad); border-radius: var(--raio-cartao); background: #425399; color: #D1D7F2; }
+body.pagina-masters .autoria b { margin-bottom: 6px; }
+body.pagina-masters .autoria p { margin: 0; max-width: 72ch; font: 400 16px/23px "Urbanist", sans-serif; }
 
 /* 04: faixa das quatro variáveis com os leitores */
-body.pagina-masters .faixa-variaveis { padding: 22px 22px 26px; border-radius: var(--raio-cartao); background: var(--l-painel); }
-body.pagina-masters .faixa-rotulo { display: block; margin-bottom: 14px; font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--l-rotulo); }
-:root[data-tema="claro"] body.pagina-masters .faixa-variaveis .faixa-rotulo { color: #425399; } /* Indigo sobre Mist: 5,0:1 */
+body.pagina-masters .faixa-variaveis { padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); }
+body.pagina-masters .faixa-rotulo { margin-bottom: 22px; }
 body.pagina-masters .faixa-variaveis ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: center; }
 body.pagina-masters .faixa-variaveis img { display: block; height: 150px; width: auto; max-width: 100%; margin: 0 auto 10px; object-fit: contain; }
 body.pagina-masters .cap-corpo .faixa-variaveis h3 { margin: 0; font-size: 18px; line-height: 24px; }
-body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; font: 400 15px/21px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 760px) {
-  body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.pagina-masters .faixa-variaveis img { height: 110px; }
 }
-body.tcc-sistema .creditos-4 dd a { display: inline; padding: 0; margin: 0; line-height: inherit; }
-body.pagina-masters .cinza-bloco > p { margin: 0; max-width: 72ch; }
