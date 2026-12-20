@@ -3,8 +3,7 @@ body.pagina-masters {
   --l-card: #FFF8F0;          /* Cream */
   --l-rotulo: #425399;        /* Indigo: 6,9:1 sobre Cream */
   --l-painel: #D1D7F2;        /* Mist */
-  --l-capa: #F2EFF1;          /* fundo das imagens de composição, igual nos dois temas */
-  --l-zero: #870842;          /* Magenta */
+    --l-zero: #870842;          /* Magenta */
 }
 :root[data-tema="escuro"] body.pagina-masters {
   --l-card: rgba(255, 255, 255, .07);
@@ -13,11 +12,8 @@ body.pagina-masters {
   --l-zero: #FEB3D2;
 }
 
-/* Capa: composição de bolhas abaixo do lead */
-body.tcc-sistema .capa-leitores { margin: 32px 0 0; border-radius: var(--raio-cartao); overflow: hidden; background: var(--l-capa); }
-body.tcc-sistema .capa-leitores img { display: block; width: 100%; height: auto; }
 @media (min-width: 1920px) {
-  /* a caixa deixa as posições fixas do Figma 181:219 e passa a fluir, para caber a capa */
+  /* a caixa deixa as posições fixas do Figma 181:219 e passa a fluir: o lead e as tags novos têm outro tamanho */
   body.tcc-sistema .caixa-research { height: auto; padding: 36px 38px 38px; }
   body.tcc-sistema .caixa-research h1,
   body.tcc-sistema .caixa-research .case-lead,
@@ -87,9 +83,6 @@ body.pagina-masters .pares-contraste b { font: 700 15px/20px "Space Mono", monos
 @media (max-width: 1100px) { body.pagina-masters .identidade-grade { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { body.pagina-masters .paleta-coloradd { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; } }
 
-body.pagina-masters .cinza-figura { margin: 0; }
-body.pagina-masters .cinza-figura img { display: block; width: 100%; height: auto; border-radius: var(--raio-cartao); background: var(--l-capa); }
-body.pagina-masters .cinza-figura figcaption { margin-top: 10px; max-width: 72ch; font: 400 15px/21px "Urbanist", sans-serif; color: var(--t-ink); }
 body.pagina-masters .autoria { max-width: 520px; padding: 20px 22px; border-radius: var(--raio-cartao); background: #425399; color: #D1D7F2; }
 body.pagina-masters .autoria b { display: block; margin-bottom: 6px; font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 body.pagina-masters .autoria p { margin: 0; font: 400 15px/22px "Urbanist", sans-serif; }
@@ -106,5 +99,5 @@ body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; fo
   body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
   body.pagina-masters .faixa-variaveis img { height: 110px; }
 }
-body.pagina-masters .cinza-figura img { max-width: 880px; }
 body.tcc-sistema .creditos-4 dd a { display: inline; padding: 0; margin: 0; line-height: inherit; }
+body.pagina-masters .cinza-bloco > p { margin: 0; max-width: 72ch; }
