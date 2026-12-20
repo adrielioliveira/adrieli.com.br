@@ -409,3 +409,43 @@ body.tcc-sistema .linha-editorial li {
 @media (max-width: 760px) { body.tcc-sistema .linha-editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { body.tcc-sistema .linha-editorial { grid-template-columns: 1fr; } }
 body.tcc-sistema .numeros-guia + h3 { margin-top: 36px; }
+
+/* Fotos ao lado das afirmações que provam (Sensa, Rudauana): uma foto-guia por grupo; a galeria segue completa */
+body.tcc-sistema .prova { margin: 0; min-width: 0; }
+body.tcc-sistema .prova img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio-cartao); }
+@media (min-width: 761px) {
+  body.tcc-sistema .lay-grid--prova > .prova { grid-column: 1; grid-row: 1 / span 3; }
+  body.tcc-sistema .lay-grid--prova:has(> article:nth-of-type(2):last-child) > .prova { grid-row: 1 / span 2; }
+  body.tcc-sistema .lay-grid--prova > article { grid-column: 2; }
+  body.tcc-sistema .lay-grid--prova > .lay-painel--faixa,
+  body.tcc-sistema .lay-painel--meia { grid-column: auto; grid-template-columns: 1fr; gap: 10px; }
+  body.tcc-sistema .lay-grid--prova > .lay-painel--faixa { grid-column: 2; }
+}
+@media (max-width: 760px) { body.tcc-sistema .prova img { height: auto; } }
+
+/* Sensa, o artigo: texto e manual lado a lado a partir de 1101 px */
+body.tcc-sistema .cap-corpo h3 + .prova-par { margin-top: 12px; }
+body.tcc-sistema .prova-par { display: grid; gap: 22px; }
+@media (min-width: 1101px) {
+  body.tcc-sistema .prova-par { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  body.tcc-sistema .prova-par .colunas-texto { columns: 1; }
+  body.tcc-sistema .prova-par .prova img { height: auto; }
+}
+
+/* Rudauana: o nome em escala de título, as quatro etapas e a frase final */
+body.tcc-sistema .nome-destaque p.nome-escala { margin: 4px 0 14px; font: 700 clamp(36px, 5vw, 64px)/1.05 "Space Mono", monospace; letter-spacing: -.04em; }
+body.tcc-sistema .processo { display: grid; gap: 16px; }
+@media (min-width: 1101px) { body.tcc-sistema .processo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } }
+body.tcc-sistema .etapas-processo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: etapa; }
+body.tcc-sistema .etapas-processo li {
+  counter-increment: etapa; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  padding: 18px 22px; border-radius: var(--raio-cartao); background: var(--lime-claro); color: var(--lime);
+  font: 700 22px/27px "Space Mono", monospace; letter-spacing: -.02em;
+}
+body.tcc-sistema .etapas-processo li::before { content: counter(etapa, decimal-leading-zero); font: 700 12px/1 "Urbanist", sans-serif; letter-spacing: .12em; }
+body.tcc-sistema .cap-corpo > p.frase-fecho { margin-top: 44px; max-width: none; font: 700 clamp(40px, 7vw, 96px)/1 "Space Mono", monospace; letter-spacing: -.04em; color: var(--t-ink); }
+/* a regra geral de parágrafos do tcc-novo usa !important; a frase final precisa ficar em escala de título */
+body.tcc-sistema .cap-corpo > p.frase-fecho { font-size: clamp(40px, 7vw, 96px) !important; line-height: 1 !important; }
+@media (max-width: 560px) { body.tcc-sistema .etapas-processo li { padding: 16px; font-size: 18px; line-height: 23px; } }
+@media (max-width: 359px) { body.tcc-sistema .etapas-processo { grid-template-columns: 1fr; } }
+body.tcc-sistema .cap-corpo > .frase-fecho + .galeria-caixa { margin-top: 44px; }
