@@ -252,13 +252,13 @@ Canvas values (1920 and up) first; "fluid" values apply at every width below 192
 - **Opening** (Space Mono 400; canvas 28–30px; fluid 19px / 27px, capped at 62ch from 1100px): the sentence under the title. On Color first it is the formal thesis title in quotes (canvas 28px / 35px).
 - **Headline, section heading** (Space Mono 700; canvas 40px / 52px, 40px / 71px on Color first; fluid `clamp(24px, 7.2vw, 30px)` / 36px): beside the numbered badge.
 - **Section lead** (Urbanist 600; canvas 24px / 31px, 24px / 36px on Color first; fluid 20px / 27px): one line under the heading.
-- **Body** (Urbanist 400, `max(18px, calc(15px / var(--z)))`, line height 1.65 from 1100px; 18px / 1.55 on phones; `text-wrap: pretty`; paragraphs 0.75em apart): all running text on project pages and About. On the canvas it fills the card on every page (about 120–150 characters), a choice by the author; the larger leading compensates. Below 1920 it is capped at 68–75ch.
+- **Body** (Urbanist 400, `max(18px, calc(15px / var(--z)))`, line height 1.65 from 1100px; 18px / 1.55 on phones; `text-wrap: pretty`; paragraphs 0.75em apart): all running text on project pages and About. Capped at `--medida-leitura` (56ch of Urbanist, about 75 real characters per line) at every width, canvas included (author's decision, December 2026). The card keeps its width; only the text stops at the measure. The same measure applies to the section lead, panel text (`.lay-painel p`, `.lay-texto p`, `.colunas-texto p`) and the readers caption. Notes (`p.nota`) are boxes: the box keeps the full block width and a right padding stops the text at the measure.
 - **Label** (Urbanist 700, 12px / 18px, uppercase, 0.12em tracking): credit labels (`.creditos dt`), caption labels (`.lay-legenda`). The next-project label is Urbanist 600, 12.8px, uppercase. Section labels `.lay-cabeca` and `.lay-indice` are 12px with 4px 12px padding.
 - **Pill** (Space Mono 700, 15px / 22px; canvas 17px / 24px): category pills. Award pills are Space Mono 400, 13px / 18px (canvas 13–15px).
 - **Tag** (Space Mono 400, 14px / 20px; canvas 16px / 22px): keyword tags.
 - **Card body** (Urbanist 400, 16px / 23px): text inside cards and panels nested in a section card (`.passo p`, `.caso-caixa-texto p`, the PDER card text and every inner card on Master's research). Never below 15px; 15px / 22px is the floor, used for swatch and contrast-pair captions and for the showcase card below 1100px.
 - **Key figure** (Space Mono 700, 64px / 1): the large numbers in the Master's research highlight (`.destaque-num`), with a 16px / 22px Urbanist 500 caption under each.
-- **Captions:** 14px / 20px.
+- **Captions:** Urbanist 14px / 20px everywhere, including the simulation grid and the palette legend below the canvas (they used to be 14.08px from `.88rem`).
 - **Figma boxes** keep their own Figma sizes and sit outside the roles above: Context body Urbanist 600 18px / 26px; Method card title Urbanist 800 22px / 27px uppercase; palette pill Urbanist 600 34px / 48px; section badge Urbanist 700 17.6px / 21px; PDER body Urbanist 400 14.07px / 20px (14px / 20.1px in the diagnostic box); PDER tag Urbanist 600 18.33px / 22px uppercase.
 
 ### Hierarchy (home)
@@ -299,13 +299,14 @@ The tokens rule the fluid layout. The 1920 canvas keeps Figma pixel values.
 | `--largura-galeria` | 1280px | The gallery column on the canvas |
 | `--largura-cartao` | 1250px | Cards on the canvas |
 | `--largura-lateral` | 640px | The sidebar on the canvas |
+| `--medida-leitura` | 56ch | Reading measure for running text at every width (about 75 characters of Urbanist; `75ch` gives about 90) |
 
 ### Responsive bands
 
 | Band | Width | Behaviour |
 |---|---|---|
 | Phone | up to 699px | One column. The sidebar becomes a strip of project pills (current page in Tangerine). The top bar wraps. Gallery padding 8px. |
-| Tablet | 700–1099px | One column. Running text capped at 68ch. PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
+| Tablet | 700–1099px | One column. Running text capped at `--medida-leitura` (about 75 characters). PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
 | Laptop | 1100–1919px | Sidebar (`.tcc-lateral`) in a first column, `clamp(260px, 22vw, 380px)` wide, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it); content in the second column. Page openings capped at 62ch. Color Perception pill at its text width, right-aligned. Simulation tabs (`.pp-sims`) wrap. |
 | Desktop canvas | 1920px and up | The 1920 canvas scaled with CSS `zoom: var(--z)`. |
 
@@ -378,7 +379,7 @@ The readers showcase is the one sanctioned exception on a subpage: its cards are
 
 ### Sidebar (`.tcc-lateral`, `.tcc-item`)
 
-- Each item is a pill with the year, a divider and the title. Periwinkle with Ink text; the current page (`aria-current="page"`) is Tangerine. Dark theme: Tangerine with White text; current page Ink.
+- Each item is a pill with the year, a divider and the title. Periwinkle with Ink text; the current page (`aria-current="page"`) is Tangerine. Dark theme below 1920: items stay Periwinkle with Ink text (8.4:1); the current page is Ink with White text (19.1:1). This rule was dropped by a stray `}` in `tcc.css` until December 2026, which left the current item Tangerine with White text (2.9:1).
 - Hover and focus slide a long title sideways to reveal it (240ms). On phones the list is a horizontal strip.
 - The BACK pill (Tangerine, "← BACK") and the eye sit at the top.
 
@@ -560,6 +561,15 @@ Copy an existing page rather than starting from scratch: Sensa or Rudauana for a
 - **Don't** hide scrollbars with `::-webkit-scrollbar` or `scrollbar-width: none`. Fix horizontal overflow at its cause; `html, body { overflow-x: clip }` and the `.tcc-galeria` guard are a safety net only.
 - **Don't** use Tangerine for text or rings on white (2.9:1).
 
+## Intentional exceptions to the system
+
+These stay outside the shared roles on purpose; do not normalise them.
+
+- **Color first at 1920.** The Diagnosis, Method and Palette boxes are placed by Figma coordinates. Their paragraphs keep the full box width (`tcc.css`, the 1920 exception next to the measure rules), because a narrower measure would add lines and push text into the blocks below.
+- **Openings on the canvas.** The Territories, Sensa and Rudauana opening boxes at 1920 are Figma boxes with fixed positions and their own sizes (Territories: lead 28px / 33.6px, title line height 66.5px for a two-line title).
+- **Expressive type.** The research question on Master's research, the readers showcase, the PDER tags, the name highlight (`.nome-destaque`) and the 404 title keep their own scale.
+- **Home.** `prototipo.css` follows the home's own canvas and is outside the gallery roles.
+
 ## Known gaps and pending decisions
 
 | Item | Where | Status |
@@ -568,10 +578,10 @@ Copy an existing page rather than starting from scratch: Sensa or Rudauana for a
 | Literal hex values in `leitores.css`: palette colours repeated as hex (Ink, Indigo, Periwinkle, Mist, Magenta, Blossom) plus Cream `#FFF8F0`, Showcase stage `#F2EFF1` and the name-pill hover `#E8EBFA` | Master's research | Pending: move Cream and Showcase stage into `tokens.css`, reference the palette through variables, and decide whether `#E8EBFA` joins the palette |
 | Showcase card radius 16px (not 20px) | Master's research | Pending: unify or keep |
 | `.case-meta` radius 22px (not 20px) | Case metadata | Kept. Pending: unify or keep |
-| Radii 24px and 18px | Several inner boxes | Pending: unify to a token or keep |
+| Radii 24px and 18px | Several inner boxes | Notes (`p.nota`, was 18px) and process steps (`li.passo`, was 22px) now use `--raio-cartao`. Color first's Method cards (24px) and palette figure (28px) keep their Figma radii |
 | Section badge 17.6px and PDER tag 18.33px | Badge, tag | Pending: round or keep |
 | Weak focus rings: Tangerine on white photo frames (about 2.9:1) and on the home's Lime-light and Periwinkle controls; VR buttons' Ink on Mulberry in the dark theme (1.4:1) | Photos, home, Masters | Unchanged |
 | Hover states not audited across pages | All | Pending |
 | Renner logo clipped in the brand strip | Home | Awaiting a decision |
 | Covers other than Territories need 2× exports for retina | Covers | Awaiting assets |
-| Page openings set as running text in Space Mono, against the Mono Voice Rule | All case pages | Site-wide question for the author; do not change one page alone |
+| Page openings set in Space Mono | All case pages | Decided December 2026: kept in Space Mono. They are one or two sentences, not extended reading |

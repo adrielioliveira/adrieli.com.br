@@ -24,5 +24,7 @@
   /* Raios de borda: os quatro valores que dominam o site (ver DESIGN.md, "Sistema editorial compartilhado") */
   --raio-pilula: 999px; --raio-cartao: 20px; --raio-painel: 30px; --raio-grande: 50px;
   /* Larguras de contêiner do TCC (1920 px é o canvas; 1280 a galeria; 1250 os cartões; 640 a lateral) */
+  /* Medida de leitura do texto corrido: 56ch de Urbanist ≈ 75 caracteres reais por linha (75ch davam ~90), em todas as larguras */
+  --medida-leitura: 56ch;
   --largura-canvas: 1920px; --largura-galeria: 1280px; --largura-cartao: 1250px; --largura-lateral: 640px;
 }

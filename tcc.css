@@ -509,12 +509,10 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 :root[data-tema="escuro"] .tcc-novo .acess-texto { color: var(--neutro-claro); }
 :root[data-tema="escuro"] .tcc-novo .ler-acess { background: var(--neutro-claro); color: var(--red-escuro); }
 
-}
 
 
-/* Celular, tema escuro: os chips são laranja e a página atual é tinta (no desktop as cores ficam na pílula) */
+/* Abaixo de 1920, tema escuro: só a página atual muda para tinta (Tangerine com texto branco dava 2,9:1); os outros chips ficam Periwinkle */
 @media (max-width: 1919px) {
-  :root[data-tema="escuro"] .tcc-item { background: var(--orange); }
   :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: var(--red-escuro); }
 }
 
@@ -588,14 +586,14 @@ body.tcc-novo .rodape-simples { padding-left: 18px; padding-right: 18px; }
 .tcc-novo .galeria--apresentacao .g-item a { display: block; }
 .tcc-novo .galeria--apresentacao .g-item a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-/* Páginas de caso (desktop): textos ocupam a largura toda da caixa branca, com 18px de margem em todos os lados */
+/* Páginas de caso (desktop): 18px de margem em todos os lados; textos dos cartões ocupam a caixa, o texto corrido para na medida de leitura */
 @media (min-width: 1920px) {
   html body.tcc-sistema .case-hero,
   html body.tcc-sistema .capitulo { padding: 18px; }
   html body.tcc-sistema .case-hero p,
   html body.tcc-sistema .case-hero .case-lead,
-  html body.tcc-sistema .capitulo p,
-  html body.tcc-sistema .capitulo .cap-corpo > p { max-width: none; }
+  html body.tcc-sistema .capitulo p { max-width: none; }
+  html body.tcc-sistema .capitulo .cap-corpo > p, html body.tcc-sistema .cap-cabeca > p { max-width: var(--medida-leitura); }
 }
 
 
@@ -755,7 +753,7 @@ body.tcc-sistema .cap-corpo > .galeria-caixa { margin: 5px 0; }
 body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top: 5px; }
 
 /* Color First (ajustes de layout): textos da caixa preenchem a largura com margem de 18px; cartões do diagnóstico do tamanho do texto; citação da galeria ocupa a caixa; pessoas: dados ao lado do texto, sem vazios */
-.pagina-cor .capitulo.caixa .cap-corpo > p:not(.nota) { max-width: none; }
+.pagina-cor .capitulo.caixa .cap-corpo > p:not(.nota) { max-width: var(--medida-leitura); }
 .pagina-cor .pder { align-items: start; }
 .pagina-cor .galeria-caixa .g-citacao .citacao { max-width: none; }
 .tcc-novo.pagina-cor .capitulo--pessoas .pessoas-coluna { gap: 22px; }
@@ -838,7 +836,7 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 .tcc-pal-rotulo, .tcc-pal-texto { font-family: "Urbanist", sans-serif; }
 
 /* Medida de leitura: parágrafos de corpo em fluxo normal ficam até 75 caracteres (blocos posicionados por coordenadas não mudam) */
-.tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: 75ch; }
+.tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: var(--medida-leitura); }
 
 /* Paleta (desktop): as quatro etapas formam uma fileira que ocupa a largura do painel, com 16px até o painel; a posição inline de cada uma não entra */
 @media (min-width: 1920px) {
@@ -870,8 +868,9 @@ body.tcc-sistema .capitulo .cap-corpo > .galeria-caixa:first-child { margin-top:
 body.pagina-cor .proximo { padding: 30px var(--espaco-4); border: 0; border-radius: var(--raio-cartao); background: var(--lime); color: var(--lime-claro); }
 body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 @media (max-width: 1919px) { body.pagina-cor .proximo { padding: var(--espaco-5) var(--espaco-4); } }
-/* Canvas 1920: o texto corrido ocupa o cartão inteiro em todas as páginas (escolha da autora, como em Masters e About) */
-@media (min-width: 1920px) { .tcc-novo .capitulo .cap-corpo > p:not([style]) { max-width: none; } }
+/* Canvas 1920: o texto corrido segue a mesma medida de leitura das outras larguras (decisão da autora, dez. 2026) */
+/* Exceção: Color first a 1920 é um canvas com posições fixas do Figma; texto mais estreito ganharia linhas e invadiria os blocos abaixo */
+@media (min-width: 1920px) { .pagina-cor .capitulo.caixa:is(.caixa-diagnostico, .tcc-paleta, [aria-labelledby="metodo-titulo"]) :is(.cap-corpo, .cap-cabeca) > p { max-width: none; } }
 /* Tema escuro: o anel de foco Ink genérico sumia sobre os cartões Mulberry e a galeria Ink; passa a Honey (como o "Skip to content" escuro).
    :where() mantém a especificidade do anel genérico, então os anéis próprios dos componentes (laranja nas fotos, PDER, lateral; Ink no estudo de VR) continuam valendo.
    As pílulas lima da barra (Contact, Color Perception) desenham o anel sobre o próprio lima e ficam com Ink. */
@@ -879,3 +878,21 @@ body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 :where(:root[data-tema="escuro"] body.tcc-novo) :is(.tcc-barra-contato, .tcc-barra-percepcao):focus-visible { outline-color: var(--red-escuro); }
 /* "Next project": o título inteiro em Urbanist negrito; o <em> copiado do título da página trocava parte dele (ou tudo, em Rudauana) para Space Mono fina */
 .tcc-novo .proximo strong em { font: inherit; letter-spacing: inherit; }
+
+/* Medida de leitura (todas as larguras): o texto corrido dentro de painéis e colunas segue --medida-leitura.
+   As notas são caixas: a caixa mantém a largura do bloco e o texto para na medida (folga à direita).
+   Exceção: os blocos posicionados por coordenadas do Figma em Color first a 1920 (ver DESIGN.md, Exceções). */
+html body.tcc-novo .capitulo .lay-painel p, html body.tcc-novo .capitulo .lay-texto p, html body.tcc-novo .capitulo .colunas-texto p,
+html body.tcc-novo .capitulo .cap-corpo > p.leitores-legenda, html body.tcc-novo .capitulo .lay-grupo > p,
+html body.tcc-novo .capitulo .slot figcaption { max-width: var(--medida-leitura); }
+html body.tcc-sistema .capitulo .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))) !important; }
+
+/* Componentes equivalentes com os mesmos valores (sistema editorial):
+   cartões internos no raio do cartão; legendas no papel Caption (14/20) em todas as larguras abaixo do canvas */
+html body.tcc-novo .capitulo .cap-corpo > p.nota, html body.tcc-novo .capitulo li.passo { border-radius: var(--raio-cartao); }
+html body.tcc-novo .capitulo .sim-grade figcaption { font-size: 14px; line-height: 20px; }
+@media (max-width: 1919px) { html body.tcc-novo .tcc-paleta .pp-legenda { font-size: 14px; line-height: 20px; max-width: var(--medida-leitura); } }
+/* Medida de leitura também nos blocos de texto que fluem dentro de cartões largos (Color first, Master's research) */
+html body.tcc-novo .capitulo :is(.leitura-tecnica, .pessoas-texto, .pessoas-guia, .identidade-bloco, .autoria) p,
+html body.tcc-novo .capitulo .referencias li { max-width: var(--medida-leitura); }
+html body.pagina-cor .capitulo:not(.caixa-diagnostico) .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))); }
