@@ -149,7 +149,7 @@ body.pagina-masters .vl-card h3 { color: #26030A; margin: 0; font: 700 32px/38px
 .vl-card > * { transition: opacity .35s; }
 .vl-card:not([data-pos="frente"]) > * { opacity: 0; }
 @media (max-width: 1100px) {
-  .vl-card { padding: 18px 18px 16px; }
+  .vl-card { padding: 18px; }
   .vl-card > img { height: 170px; }
   body.pagina-masters .vl-card h3 { font-size: 24px !important; line-height: 30px !important; }
   .vl-card p { font-size: 15px; line-height: 22px; }
