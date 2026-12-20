@@ -121,6 +121,38 @@ The character is **graphic and playful, but rigorous**. Saturated pills, flat ca
 5. **Play is small and tactile.** A 3px lift, a slight turn, an eye that follows the cursor. Never motion behind reading.
 6. **The same story, every project.** A fixed editorial order (header, credits, numbered sections, next project) so a reader learns the pattern once.
 
+### Editorial principles (from the portfolio PDF)
+
+Observed in the refined portfolio PDF (Figma file "Site", page "PDF do Site", 34 pages, December 2026) and adopted as references for the site. The PDF is evidence, not a template: the site keeps its interactions, its real photography and its gallery layout, and translates the reasoning behind these compositions, not their geometry.
+
+**Permanent principles (every page)**
+
+1. **One protagonist per view.** Each composition has one element far larger than the rest: a figure (96.7%, 45.6 million, 47 and 0, 6 weeks), a cropped graphic (the eye mark on the cover) or a statement line. The rest stays small and quiet around it.
+2. **A statement line closes the argument.** A short Space Mono sentence at headline scale lands the idea after its evidence: "When hue is not enough.", "Coherence without uniformity.", "Create for needs. Exist for purpose.". At most one per section; never ornament.
+3. **The argument stays visible.** Problem, Decision, Evidence and Result read as labelled columns under hairline rules, so a skimmer sees the case without opening anything. Disclosure is for detail, never for the core story.
+4. **Data is drawn as well as stated.** A number travels with its bar, gauge, dot matrix or swatch, which repeats it in a second channel (length, count, shape), so the reading never depends on colour.
+5. **Each project owns one colour.** Color first Mist, Master's research Periwinkle, Sensa Tangerine, Rudauana Lime-light, Territories Blossom, About Ink, as in the Contents tabs. The project colour marks its number, its spec ticket and its callouts; the rest of the page stays on the shared palette. The project name always travels with the colour.
+6. **The spec ticket.** Project facts (date, category, contribution, sources, methods) sit in a narrow ticket in the project colour, with a flag-shaped number at the top and a dashed perforation with notches on the edge: a stub torn from the work.
+7. **Assets play roles.** Characters embody variables (one reader per condition), the eye mark is both signature and the sign for perception, each swatch carries its ColorADD symbol. An image sits next to the sentence it proves; it is not gathered at the end of the page.
+8. **Eyebrow beside the badge.** The section badge may carry a small uppercase eyebrow that names the beat ("CONCEPT · ROOTED IN INTERDEPENDENCE") before the heading.
+9. **Hairlines for text, panels for a change of register.** Groups of text are separated by a thin Ink rule above them. Filled panels are kept for content that speaks in another register: scope notes, authorship, definitions, the research question.
+10. **Openings in three parts.** A tall image crop, the title with its opening and pills, and the spec ticket. The first view of a project shows the work, the claim and the facts together. Master's research is the exception: its hero stays text only.
+
+**Project signatures (stay with their project)**
+
+- **Color first:** the palette cards, the 8 × 6 matrix of simulations with hex codes, the diagnosis gauges and dot matrix, the "When hue is not enough." evidence panel with its contrast figures.
+- **Master's research:** the readers and the VR room diagram with labelled callouts. On the site the hero stays text only and its lead is final: the PDF's character strip on the opening and the Indigo question panel with the headset are PDF only (author's decision).
+- **Sensa:** the four numbered principles (01 Typography to 04 Modularity) at headline scale in one row; the 45.6 million figure on a Blossom band.
+- **Rudauana:** the "Rudá + Uaná" etymology panel on Forest; four process tiles in Lime-light beside the "6 weeks" figure.
+- **Territories:** the 8 / 9 / 4 figures; the three chapter areas and the editorial-line chips in Blossom.
+- **About:** the honours as a ruled list (year, award in Space Mono, source), with the Grand Prix marked by a spark.
+
+**PDF only (not for the site)**
+
+- The running folio ("Adrieli Both de Oliveira · Portfolio" and the page number).
+- Fixed 4:3 pages and the grey image placeholders.
+- The Tangerine frame around every page, which the site's gallery background already provides.
+
 ### Two layouts
 
 - **Home** (`index.html`, `prototipo.css`, `home.js`): a card grid. An intro rail (nav, presentation, bio, research links, brand strip) beside a work panel of project cards, then a contact panel and a footer.
@@ -542,3 +574,4 @@ Copy an existing page rather than starting from scratch: Sensa or Rudauana for a
 | Hover states not audited across pages | All | Pending |
 | Renner logo clipped in the brand strip | Home | Awaiting a decision |
 | Covers other than Territories need 2× exports for retina | Covers | Awaiting assets |
+| Page openings set as running text in Space Mono, against the Mono Voice Rule | All case pages | Site-wide question for the author; do not change one page alone |
