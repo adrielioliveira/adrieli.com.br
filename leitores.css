@@ -168,3 +168,28 @@ body.pagina-masters .vl-card h3 { color: #26030A; margin: 0; font: 700 32px/38px
 
 @media (prefers-reduced-motion: reduce) { .vl-trilho, .vl-card, .vl-card > * { transition: none !important; } }
 html.pausado .vl-trilho, html.pausado .vl-card, html.pausado .vl-card > * { transition: none !important; } /* "Pause motions" */
+
+/* Where AI fits: a tese em escala de destaque; os dois usos lado a lado em cartões Cream;
+   o limite num painel Mist, porque muda de registro (o que a IA não faz). Texto idêntico, só dividido nas frases */
+body.pagina-masters #secao-ia .cap-corpo > p.ia-tese {
+  max-width: 38ch; margin: 0; font: 700 clamp(20px, 1.9vw, 24px)/1.3 "Space Mono", monospace !important; letter-spacing: -.02em; color: var(--t-ink);
+}
+body.pagina-masters .ia-usos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+body.pagina-masters .ia-usos p {
+  margin: 0; padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-card); color: var(--t-ink);
+  font: 400 16px/23px "Urbanist", sans-serif;
+}
+body.pagina-masters .ia-limite {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; align-items: baseline;
+  margin-top: 16px; padding: var(--l-pad); border-radius: var(--raio-cartao); background: var(--l-painel); color: var(--t-ink);
+}
+body.pagina-masters .ia-limite p { margin: 0; max-width: none; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
+body.pagina-masters .ia-limite p.ia-limite-frase { font: 700 20px/26px "Urbanist", sans-serif; }
+@media (max-width: 900px) {
+  body.pagina-masters .ia-usos, body.pagina-masters .ia-limite { grid-template-columns: minmax(0, 1fr); }
+}
+/* a tese fica um degrau abaixo do título e separada dele pelo ritmo da coluna */
+body.pagina-masters #secao-ia .cap-cabeca { margin-bottom: 22px; }
+/* tema escuro: Mist vira o mesmo branco 7% dos cartões; o limite passa a Lavender com texto em tinta (8:1+) para manter a mudança de registro */
+:root[data-tema="escuro"] body.pagina-masters .ia-limite { background: var(--l-rotulo); }
+:root[data-tema="escuro"] body.pagina-masters .ia-limite p { color: var(--red-escuro); }
