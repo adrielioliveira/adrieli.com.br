@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="cores.css">
   <link rel="stylesheet" href="dica.css">
   <link rel="stylesheet" href="loader.css">
+  <link rel="stylesheet" href="leitores.css">
   <script src="iris.js"></script>
   <script src="dica-percepcao.js" defer></script>
 </head>
@@ -102,11 +103,17 @@
   
     <section class="caixa-caso caixa-research" id="inicio" aria-labelledby="titulo-caso">
       <h1 id="titulo-caso">Color in real<br><em>conditions</em>.</h1>
-      <p class="case-lead">A message only communicates when the person receiving it understands it. I want to build a replicable virtual reality prototype that works as a laboratory: media pieces in which color carries part of the message appear inside recreated communication situations, under the same conditions for anyone who uses it. <strong>People with color vision deficiency</strong> view these pieces with their own perception, unfiltered, so the path of a message can be followed from exposure to comprehension.</p>
+      <p class="case-lead">A message only communicates when the person receiving it understands it. I want to build a replicable prototype of communication accessibility: a virtual reality environment that works as a laboratory, where media pieces in which color carries part of the message appear inside recreated communication situations, under the same conditions for anyone who uses it. It is designed so that individuals with color vision deficiency can view these pieces with their own perception, unfiltered, and so the path of a message can be followed from exposure to comprehension.</p>
       <p class="cx-pilula cx-pilula-1">Master’s research proposal • 2026</p>
-      <ul class="cx-tags"><li>VR prototype</li><li>accessibility-first design</li><li>analysis</li><li>media</li></ul>
+      <ul class="cx-tags"><li>VR prototype</li><li>communication accessibility</li><li>color vision deficiency</li><li>visual identity</li></ul>
+      <figure class="capa-leitores">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/research/capa-bolhas-quadrada.webp" width="1000" height="1000">
+          <img src="assets/research/capa-bolhas.webp" width="2520" height="872" alt="Six clay-style 3D characters in colored circles, linked like bubbles, with ColorADD symbols in the small circles." decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
     </section>
-    <div class="container creditos-faixa"><dl class="creditos" aria-label="Project details"><div><dt>Method</dt><dd>Replicable VR prototype and documented protocol</dd></div><div><dt>Participants</dt><dd>People with color vision deficiency, involvement shaped with faculty and the program</dd></div><div><dt>Status</dt><dd>Proposal. Nothing on this page is built yet.</dd></div></dl></div>
+    <div class="container creditos-faixa"><dl class="creditos creditos-4" aria-label="Project details"><div><dt>Method</dt><dd>Replicable communication accessibility prototype in VR and documented protocol</dd></div><div><dt>Participants</dt><dd>Individuals with color vision deficiency; the form and scale of their involvement to be defined with faculty in the master’s program</dd></div><div><dt>Contribution</dt><dd>Sole author. It grew out of my undergraduate thesis, <a href="color-first.html">Color First</a>.</dd></div><div><dt>Status</dt><dd>Proposal. The VR prototype is not built yet; the visual identity on this page is complete.</dd></div></dl></div>
 
     <!-- 01 QUESTION -->
     <section class="capitulo" id="secao-1">
@@ -118,72 +125,140 @@
         </header>
         <div class="cap-corpo">
           <p>In my undergraduate thesis, I redesigned the visual identity of the Publicity and Advertising program at the Federal University of Santa Maria, with color accessibility as its founding criterion. I checked the palette against WCAG contrast levels, tested it across eight simulated types of color vision deficiency, and paired every hue with a ColorADD symbol. The program adopted the identity in October 2026.</p>
-          <p>Still, none of the 47 people who answered the perception survey reported a visual impairment, and every test happened on a screen. Real communication is read from a distance, among competing stimuli, in a few seconds. The process was tested, but the people it was designed for never validated it.</p>
+          <p>Still, none of the 47 people who answered the perception survey reported a visual impairment, and every test happened on a screen. An examiner with color vision deficiency assessed the finished identity, but no one with the condition took part while it was being made. Real communication is also read from a distance, among competing stimuli, in a few seconds.</p>
+          <div class="destaque-numeros">
+            <p><span class="destaque-num">47</span><span class="destaque-legenda">people answered the perception survey</span></p>
+            <p><span class="destaque-num destaque-zero">0</span><span class="destaque-legenda">reported a visual impairment</span></p>
+          </div>
           <blockquote class="pergunta-pesquisa" style="margin-bottom: 10px">
-            <p class="citacao">How can a virtual reality environment recreate communication situations, in a controlled and replicable way, to make observable the path of a media message from exposure to comprehension for people with color vision deficiency?</p>
+            <p class="citacao">How can a virtual reality environment recreate communication situations, in a controlled and replicable way, to make observable the path of a media message from exposure to comprehension for individuals with color vision deficiency?</p>
           </blockquote>
         </div>
       </div>
     </section>
 
-    <!-- 02 PROTOTYPE -->
-    <section class="capitulo" id="secao-2">
+    <!-- 02 READERS -->
+    <section class="capitulo" id="secao-leitores">
       <div class="container cap-grid">
         <header class="cap-cabeca">
           <span class="cap-num bg-roxo">02</span>
+          <h2>The readers</h2>
+          <p>Six characters: five for the conditions a message meets before it is understood, one for the method behind them.</p>
+        </header>
+        <div class="cap-corpo">
+          <p>Five characters stand for the reading conditions of the prototype: how far the piece is, what competes with it, how long it stays in view and how it is lit. The sixth, Mo, carries the method of Color First. The characters give the proposal a face without standing for any person with color vision deficiency.</p>
+          <ul class="leitores">
+            <li class="leitor">
+              <img src="assets/research/leitor-horizon.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Distance</span><h3>Horizon</h3><p>The first character drawn and the model for every face in the family. The round yellow glasses point to distance: Horizon reads from the back of the room, where a piece has to hold up far away.</p></div>
+            </li>
+            <li class="leitor">
+              <img src="assets/research/leitor-buzz.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Competing stimuli: sound and screens</span><h3>Buzz</h3><p>Calm in the middle of noise. Noise-cancelling headphones on, a phone playing in hand: Buzz reads while sound and screens compete with the piece for the same few seconds.</p></div>
+            </li>
+            <li class="leitor">
+              <img src="assets/research/leitor-echo.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Competing stimuli: conversation</span><h3>Echo</h3><p>The most talkative of the six, always waving mid-sentence. The hearing aid is decorated like the beads in the braids, an accessory worn with pride. Echo reads while someone is talking.</p></div>
+            </li>
+            <li class="leitor">
+              <img src="assets/research/leitor-dash.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Exposure time</span><h3>Dash</h3><p>Always in a hurry, with band-aids on the hair from rushing around. The only character wearing the prototype’s headset, pushed up and ready for the next scene. Dash has a few seconds before the piece is gone.</p></div>
+            </li>
+            <li class="leitor">
+              <img src="assets/research/leitor-dusk.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Lighting</span><h3>Dusk</h3><p>The night owl of the group. Sleepy eyes, a beanie full of safety pins and a little moon, and a lantern for when the light runs low. Dusk reads in dim light, where colors are harder to tell apart.</p></div>
+            </li>
+            <li class="leitor">
+              <img src="assets/research/leitor-mo.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div><span class="leitor-condicao">Color with a symbol</span><h3>Mo</h3><p>The careful one, who checks every color twice. A magnifier in one hand and a ColorADD card in the other, the method from Color First: each color on the card comes with its symbol, so color never carries meaning alone.</p></div>
+            </li>
+          </ul>
+          <p class="leitores-legenda">Illustrative characters. None of them represents a study participant or a person with color vision deficiency. In the test-scene diagram, Dash only marks the viewpoint.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DESIGNING THE READERS -->
+    <section class="capitulo" id="secao-identidade">
+      <div class="container cap-grid">
+        <header class="cap-cabeca">
+          <span class="cap-num bg-limao">03</span>
+          <h2>Designing the readers</h2>
+          <p>The method, applied to its own visual system.</p>
+        </header>
+        <div class="cap-corpo">
+          <p>Before proposing accessibility-first for other communicators, I used it to build the visual identity of this proposal. Every color pair was checked for contrast, color never carries meaning alone, and each character still reads in grayscale.</p>
+          <h3>How the readers were made</h3>
+          <ol class="etapas-leitores">
+            <li><b>01</b>Palette first, with every pair checked for contrast.</li>
+            <li><b>02</b>One master character, Horizon, to set the face layout.</li>
+            <li><b>03</b>Written rules for faces, colors and accessories.</li>
+            <li><b>04</b>Renders generated with AI from detailed prompts, one character at a time.</li>
+            <li><b>05</b>Every render reviewed and corrected, compositions assembled by hand.</li>
+          </ol>
+          <h3>Rules of the system</h3>
+          <dl class="regras-leitores">
+            <div><dt>One face layout</dt><dd>Every face follows Horizon: eyes set wide along the curve of the head, brows in the hair color.</dd></div>
+            <div><dt>Light on dark</dt><dd>On dark heads, face lines are light; on light heads, they are dark.</dd></div>
+            <div><dt>One object per variable</dt><dd>Glasses, headphones, a hearing aid, a headset and a lantern each point to a condition of the prototype.</dd></div>
+          </dl>
+          <div class="identidade-grade">
+            <section class="identidade-bloco" aria-labelledby="paleta-t">
+              <h3 id="paleta-t">Palette with its ColorADD code</h3>
+              <ul class="paleta-coloradd">
+              <li><span class="paleta-disco" style="background:#F8D634"><img src="assets/research/coloradd-yellow.svg" width="40" height="40" alt="ColorADD code for yellow"></span><b>Yellow</b><code>#F8D634</code></li>
+              <li><span class="paleta-disco" style="background:#FF6533"><img src="assets/research/coloradd-orange.svg" width="40" height="40" alt="ColorADD code for orange"></span><b>Orange</b><code>#FF6533</code></li>
+              <li><span class="paleta-disco" style="background:#FEB3D2"><img src="assets/research/coloradd-light-red.svg" width="40" height="40" alt="ColorADD code for light red"></span><b>Pink</b><code>#FEB3D2</code></li>
+              <li><span class="paleta-disco" style="background:#CBEE2F"><img src="assets/research/coloradd-light-green.svg" width="40" height="40" alt="ColorADD code for light green"></span><b>Lime</b><code>#CBEE2F</code></li>
+              <li><span class="paleta-disco" style="background:#183900"><img src="assets/research/coloradd-dark-green.svg" width="40" height="40" alt="ColorADD code for dark green"></span><b>Dark Green</b><code>#183900</code></li>
+              <li><span class="paleta-disco" style="background:#425399"><img src="assets/research/coloradd-blue.svg" width="40" height="40" alt="ColorADD code for blue"></span><b>Indigo</b><code>#425399</code></li>
+              </ul>
+              <p>The six main colors of the identity each carry their ColorADD code. Support colors stay in neutral roles.</p>
+            </section>
+            <section class="identidade-bloco" aria-labelledby="pares-t">
+              <h3 id="pares-t">Tested color</h3>
+              <ul class="pares-contraste">
+              <li><span class="par-chip" aria-hidden="true"><i style="background:#425399"></i><i style="background:#FEB3D2"></i></span><span>Indigo / Pink</span><b>4.3:1</b></li>
+              <li><span class="par-chip" aria-hidden="true"><i style="background:#FF6533"></i><i style="background:#26030A"></i></span><span>Orange / Ink</span><b>6.5:1</b></li>
+              <li><span class="par-chip" aria-hidden="true"><i style="background:#9BA8EF"></i><i style="background:#5E012E"></i></span><span>Lavender / Wine</span><b>6.1:1</b></li>
+              <li><span class="par-chip" aria-hidden="true"><i style="background:#183900"></i><i style="background:#9BA8EF"></i></span><span>Dark Green / Lavender</span><b>5.7:1</b></li>
+              </ul>
+              <p>Graphic pairs, checked against the WCAG minimum of 3:1 for non-text contrast.</p>
+            </section>
+          </div>
+          <figure class="cinza-figura">
+            <img src="assets/research/leitores-cor-e-cinza.webp" width="1600" height="780" alt="The six characters in color and in grayscale, side by side." loading="lazy" decoding="async">
+            <figcaption><b>Grayscale check.</b> All six readers were converted to grayscale. Each one stays recognizable by silhouette and accessory. Buzz and Echo fall in similar grays, so their silhouettes do the work.</figcaption>
+          </figure>
+          <aside class="autoria" aria-label="Authorship"><b>Authorship</b><p>Art direction, system and rules by the author. 3D renders generated with AI assistance, then reviewed, corrected and composed by hand.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PROTOTYPE -->
+    <section class="capitulo" id="secao-2">
+      <div class="container cap-grid">
+        <header class="cap-cabeca">
+          <span class="cap-num bg-azul">04</span>
           <h2>The prototype</h2>
-          <p>Recreated communication situations, the same for every participant.</p>
+          <p>The environment does not simulate color vision deficiency. It controls the situation and leaves perception to the person viewing it.</p>
         </header>
         <div class="cap-corpo">
           <p>I want to recreate communication situations in VR and place media pieces inside them. Every participant meets the same piece under the same conditions. Other researchers could run the same setup.</p>
 
-          <figure class="cena" aria-labelledby="cena-legenda">
-            <span class="cena-rotulo">VR scene · same conditions for every participant</span>
-            <div class="cena-linha">
-              <div class="cena-ator">
-                <svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="#D1D7F2"/><circle cx="46" cy="34" r="13" fill="#26030A"/><path d="M22 74c3-14 13-22 24-22s21 8 24 22" fill="#26030A"/><rect x="31" y="29" width="30" height="11" rx="5" fill="#F7BB39" stroke="#26030A" stroke-width="3"/></svg>
-                <strong>Participant</strong>
-                sees the piece with their own perception
-              </div>
-              <div class="cena-distancia" role="presentation"><b>distance</b></div>
-              <div class="cena-ator">
-                <div class="cena-peca" aria-hidden="true"><i></i><i></i><i></i></div>
-                <strong>Media piece</strong>
-                color carries part of the message
-              </div>
-            </div>
-            <ul class="cena-vars" aria-label="Controlled variables">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="#F7BB39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>distance</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="4" fill="#FEB3D2"/><rect x="13" y="4" width="8" height="8" rx="1" fill="#D1D7F2"/><path d="M12 13l5 8H7z" fill="#CBEE2F"/></svg>competing stimuli</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#F7BB39" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#F7BB39" stroke-width="2" stroke-linecap="round"/></svg>exposure time</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#CBEE2F"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="#CBEE2F" stroke-width="2" stroke-linecap="round"/></svg>lighting</li>
+          <div class="faixa-variaveis">
+            <span class="faixa-rotulo">VR scene · Four variables, same conditions for every participant</span>
+            <ul>
+              <li><img src="assets/research/variavel-distance.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><h3>Distance</h3><p>The piece is placed at set distances in the room.</p></li>
+              <li><img src="assets/research/variavel-competing-stimuli.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><h3>Competing stimuli</h3><p>Sound, screens and conversation compete for attention.</p></li>
+              <li><img src="assets/research/variavel-exposure-time.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><h3>Exposure time</h3><p>The piece stays in view for a set number of seconds.</p></li>
+              <li><img src="assets/research/variavel-lighting.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><h3>Lighting</h3><p>The light level of the room changes between conditions.</p></li>
             </ul>
-            <figcaption id="cena-legenda" class="cena-nota"><strong>The environment does not simulate color vision deficiency.</strong> It controls the situation. The person does the seeing.</figcaption>
-          </figure>
-
-          <h3>Four variables</h3>
-          <div class="variaveis">
-            <div class="variavel bg-azul">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h32M11 13l-7 7 7 7M29 13l7 7-7 7" fill="none" stroke="#26030A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <h3>Distance</h3><p>How far the piece is from the viewer.</p>
-            </div>
-            <div class="variavel bg-rosa">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="13" r="7" fill="none" stroke="#26030A" stroke-width="3"/><rect x="22" y="6" width="13" height="13" rx="2" fill="none" stroke="#26030A" stroke-width="3"/><path d="M20 23l8 13H12z" fill="none" stroke="#26030A" stroke-width="3" stroke-linejoin="round"/></svg>
-              <h3>Competing stimuli</h3><p>Other images, signs and movement in the scene.</p>
-            </div>
-            <div class="variavel bg-roxo">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#26030A" stroke-width="3"/><path d="M20 11v9l6 4" fill="none" stroke="#26030A" stroke-width="3" stroke-linecap="round"/></svg>
-              <h3>Exposure time</h3><p>How long the piece stays in view.</p>
-            </div>
-            <div class="variavel bg-amarelo">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="none" stroke="#26030A" stroke-width="3"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8" stroke="#26030A" stroke-width="3" stroke-linecap="round"/></svg>
-              <h3>Lighting</h3><p>The light level in the scene.</p>
-            </div>
           </div>
           <h3>Why virtual reality</h3>
-          <p>A calibrated monitor controls exposure time and lighting. A field study shows the piece in real color. A virtual environment brings together what neither offers alone: it varies distance in three-dimensional perspective and competing stimuli in the field of view, repeats identical conditions for every person, and can be rebuilt in another lab. The headset will be color-calibrated, and its limits will be measured and documented.</p>
+          <p>A calibrated monitor controls exposure time and lighting. A field study shows the piece in real color. A virtual environment offers what neither does: it varies distance in three-dimensional perspective and competing stimuli in the field of view, repeats identical conditions for every person, and can be rebuilt in another lab. The cost is color: the headset will be calibrated, and its limits will be measured and documented.</p>
           <h3>Why no filter</h3>
-          <p>Simulations diverge from what people with color vision deficiency actually identify (Geddes &amp; Flatla, 2022), and disability simulations can have harmful effects (Nario-Redmond et al., 2017). The prototype recreates the context of communication and leaves perception to the person.</p>
+          <p>Simulations diverge from what individuals with color vision deficiency actually identify (Geddes &amp; Flatla, 2022), and disability simulations can have harmful effects (Nario-Redmond et al., 2017). The prototype recreates the context of communication.</p>
 
         </div>
       </div>
@@ -193,16 +268,15 @@
     <section class="capitulo" id="secao-3">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num bg-limao">03</span>
+          <span class="cap-num bg-rosa">05</span>
           <h2>Four stages of observation</h2>
           <p>From seeing the piece to understanding it.</p>
         </header>
         <div class="cap-corpo">
-          <p>I want to observe each reading in four stages. A message can break at any of them.</p>
-          <p>For each piece, an independent panel records the intended message and the elements that carry it, based on the brief or the piece’s documentation. That reference stays outside my own judgment, and each stage is read against it.</p>
+          <p>I want to observe each reading in four stages. A message can break at any of them. Each piece is chosen because color carries part of its message, and an independent panel records the intended message and the elements that carry it, based on the piece’s brief, so the reference does not depend on my own reading.</p>
           <ol class="fluxo">
             <li class="passo"><span class="passo-forma pf-1">1</span><h3>Perception</h3><p>Does the person notice the piece and its colored elements?</p></li>
-            <li class="passo"><span class="passo-forma pf-2">2</span><h3>Identification</h3><p>Can they tell the colored elements apart and name what they are?</p></li>
+            <li class="passo"><span class="passo-forma pf-2">2</span><h3>Identification</h3><p>Can they tell the colored elements apart and recognize what each one is?</p></li>
             <li class="passo"><span class="passo-forma pf-3">3</span><h3>Interpretation</h3><p>What do they think the colors mean?</p></li>
             <li class="passo"><span class="passo-forma pf-4">4</span><h3>Comprehension</h3><p>Do they understand the message the piece was made to carry?</p></li>
           </ol>
@@ -214,15 +288,15 @@
     <section class="capitulo" id="secao-4">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num bg-rosa">04</span>
+          <span class="cap-num bg-amarelo">06</span>
           <h2>Study protocol</h2>
           <p>What the study would test, how, and with whom.</p>
         </header>
         <div class="cap-corpo">
           <div class="pder">
-            <div class="pder-item"><span class="pder-tag tag-p"><i></i>Question</span><p>Where, along the four stages and under which conditions, does a message stop communicating?</p></div>
-            <div class="pder-item"><span class="pder-tag tag-d"><i></i>Design</span><p>Defined with my advisor and the program. The prototype is designed so a within-subject design with randomized condition order is possible.</p></div>
-            <div class="pder-item"><span class="pder-tag tag-e"><i></i>Measures</span><p>Responses at each of the four stages, compared with the intended message recorded by the independent panel.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-p"><i></i>Study question</span><p>Once built, the prototype lets the study ask where, along the four stages and under which conditions, a message stops communicating.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-d"><i></i>Design and participants</span><p>Individuals with color vision deficiency, with the form and scale of their involvement defined with an advisor in the master’s program. The prototype is designed so a within-subject design with randomized condition order is possible.</p></div>
+            <div class="pder-item"><span class="pder-tag tag-e"><i></i>Measures</span><p>Responses at each of the four stages, compared with the intended message recorded by the independent panel, to locate where a message is lost and which elements of the piece are tied to the loss.</p></div>
             <div class="pder-item"><span class="pder-tag tag-r"><i></i>Deliverables</span><p>A working VR prototype, and a documented protocol that other researchers and communicators can replicate with their own pieces.</p></div>
           </div>
           <p class="nota">The study has not started, and no data has been collected.</p>
@@ -233,13 +307,13 @@
     <section class="capitulo" id="secao-5">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num bg-amarelo">05</span>
+          <span class="cap-num bg-limao">07</span>
           <h2>First step</h2>
           <p>A minimal test scene.</p>
         </header>
         <div class="cap-corpo">
-          <p>Before the master’s, I plan a minimal scene in A-Frame or Unity: one of my pieces placed at a distance in a virtual room. I will document it as an initial exploration of the setup.</p>
-          <figure class="slot"><div class="slot-img"><img src="assets/research/cena-teste.webp" width="3200" height="1800" alt="Diagram of a minimal test scene: a virtual room with one communication piece on the wall, a participant viewpoint (VR headset) 5.0 m away, and labels for the virtual room, the single piece and the participant viewpoint." style="object-fit: cover" loading="lazy" decoding="async"></div></figure>
+          <p>Before the master’s, I plan a minimal scene in A-Frame or Unity: one of my pieces placed at a distance in a virtual room. I will document it as an initial exploration of the setup. In the master’s, the first step is color fidelity: measuring the headset’s colors against the original piece and documenting its limits, because a loss of meaning says little if the headset has changed the colors.</p>
+          <figure class="slot"><div class="slot-img" style="--ar: 2000 / 1256"><img src="assets/research/cena-teste.webp" width="2000" height="1256" alt="Diagram of a minimal test scene: a virtual room with one communication piece on the wall and, 5.0 m away, the viewpoint of a person wearing a VR headset, marked by Dash seen from behind." loading="lazy" decoding="async"></div><figcaption>Diagram of a minimal test scene: a virtual room with one communication piece on the wall, a viewpoint (VR headset) 5.0 m away, and labels for the room, the piece and the viewpoint.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -250,7 +324,20 @@
           <h2>Where AI fits</h2>
         </header>
         <div class="cap-corpo">
-          <p>AI supports the work around the prototype and stays out of perception. Participants’ reports become text, and language models can help transcribe them and draft a first coding into the four stages, which I review one by one. Generative tools can also speed up building scene variations; once chosen, each scene is fixed and documented so it can be replicated. No model stands in for the person viewing the piece.</p>
+          <p>AI supports the work around the prototype and stays out of perception. Participants’ reports become text, and language models can help transcribe them and draft a first coding into the four stages, which I review one by one. Generative tools can also speed up building scene variations; once chosen, each scene is fixed and documented so it can be replicated. No model stands in for the person viewing the piece. Participants’ reports go through these tools only with their consent and as the ethics review allows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 WHAT IT COULD CHANGE -->
+    <section class="capitulo" id="secao-mudanca">
+      <div class="container cap-grid">
+        <header class="cap-cabeca">
+          <span class="cap-num bg-roxo">08</span>
+          <h2>What it could change</h2>
+        </header>
+        <div class="cap-corpo">
+          <p>If the prototype works, creative teams could ask individuals with color vision deficiency how a piece reads before it is released, and accessibility could enter communication at the first brief. Explaining why a message is lost, by comparing versions of the same piece, is the agenda I want to carry into a PhD.</p>
         </div>
       </div>
     </section>
@@ -258,12 +345,12 @@
     <section class="capitulo" id="secao-6">
       <div class="container cap-grid">
         <header class="cap-cabeca">
-          <span class="cap-num bg-limao">06</span>
+          <span class="cap-num bg-limao">09</span>
           <h2>VR Accessibility Study</h2>
           <p>Run a trial: choose the scene, set the conditions and record where the message held or was lost.</p>
         </header>
         <div class="cap-corpo">
-          <p class="nota">Study prototype, not tested yet. No participants have used it and no data has been collected. The controls are interactive for demonstration only; the session ID and exported protocol are not study records.</p>
+          <p class="nota">Interface sketch, for demonstration only. The VR prototype it would control is not built yet, no one has used it, and no data has been collected. The session ID and exported file are not study records.</p>
           <div class="vr-estudo">
             <svg style="display:none" aria-hidden="true">
               <symbol id="vr-i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
@@ -284,8 +371,8 @@
             </svg>
 
             <div class="vr-topo">
-              <span class="vr-pilula">Session ID: <b id="vr-sessao">VR-0247</b></span>
-              <span class="vr-pilula vr-pilula--cenario">Scenario: <b id="vr-cenario-pilula">Station hall</b></span>
+              <span class="vr-pilula">Session ID: <b id="vr-sessao">VR-DEMO</b></span>
+              <span class="vr-pilula vr-pilula--cenario">Scenario: <b id="vr-cenario-pilula">Supermarket aisle</b></span>
               <button class="vr-btn" id="vr-exportar" type="button"><svg aria-hidden="true"><use href="#vr-i-dl"/></svg>Export protocol</button>
             </div>
 
@@ -298,12 +385,12 @@
                 <div class="vr-campo">
                   <span class="vr-icone" aria-hidden="true"><svg><use href="#vr-i-train"/></svg></span>
                   <select id="vr-situacao" name="situacao">
-                    <option>Station hall</option>
-                    <option>Train platform</option>
-                    <option>Bus stop</option>
-                    <option>Airport gate</option>
+                    <option selected>Supermarket aisle</option>
+                    <option>Shop window</option>
+                    <option>Building lobby</option>
                     <option>Hospital corridor</option>
-                    <option>Supermarket aisle</option>
+                    <option>Bus stop</option>
+                    <option>Station hall</option>
                   </select>
                 </div>
 
@@ -312,13 +399,13 @@
                   <span class="vr-icone vr-icone--alerta" aria-hidden="true"><svg><use href="#vr-i-alert"/></svg></span>
                   <div style="flex:1;min-width:0">
                     <select id="vr-midia" name="midia" aria-describedby="vr-midia-desc">
-                      <option value="Operational alert" data-desc="Example sign with color-coded status.">Operational alert</option>
+                      <option value="Packaging label" data-desc="Label where color codes flavor, type or warning." selected>Packaging label</option>
+                      <option value="Campaign poster" data-desc="Poster where color carries the offer or the call to action.">Campaign poster</option>
                       <option value="Wayfinding sign" data-desc="Directional sign with arrows and pictograms.">Wayfinding sign</option>
-                      <option value="Departure board" data-desc="Timetable with color-coded lines and status.">Departure board</option>
                       <option value="Safety notice" data-desc="Warning or prohibition sign (red/green coding).">Safety notice</option>
-                      <option value="Network map" data-desc="Line map where each line has its own color.">Network map</option>
+                      <option value="Operational alert" data-desc="Sign with color-coded status.">Operational alert</option>
                     </select>
-                    <small id="vr-midia-desc">Example sign with color-coded status.</small>
+                    <small id="vr-midia-desc">Label where color codes flavor, type or warning.</small>
                   </div>
                 </div>
               </section>
@@ -369,17 +456,17 @@
               </div>
               <ol class="vr-etapas">
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#9BA8EF" aria-hidden="true"><svg><use href="#vr-i-eye"/></svg></span>
-                  <div><h4 id="vr-q1">1. Perception</h4><p>What did you notice first?</p></div></header></li>
+                  <div><h4 id="vr-q1">1. Perception</h4><p>What did you notice? Did you see the colored elements?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#FFB0D0" aria-hidden="true"><svg><use href="#vr-i-search"/></svg></span>
-                  <div><h4 id="vr-q2">2. Identification</h4><p>What is it (type of piece)?</p></div></header></li>
+                  <div><h4 id="vr-q2">2. Identification</h4><p>Which colored elements can you tell apart, and what is each one?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#FF0A4E;color:#FFFFFF" aria-hidden="true"><svg><use href="#vr-i-layers"/></svg></span>
-                  <div><h4 id="vr-q3">3. Interpretation</h4><p>What is it about (main idea)?</p></div></header></li>
+                  <div><h4 id="vr-q3">3. Interpretation</h4><p>What do those colors mean here?</p></div></header></li>
                 <li class="vr-etapa"><header><span class="vr-ponto" style="background:#CBEB32;color:#1A3A06" aria-hidden="true"><svg><use href="#vr-i-check"/></svg></span>
-                  <div><h4 id="vr-q4">4. Comprehension</h4><p>What should you do?</p></div></header></li>
+                  <div><h4 id="vr-q4">4. Comprehension</h4><p>What is this piece telling you?</p></div></header></li>
                 <li class="vr-separador" aria-hidden="true"></li>
                 <li class="vr-pretendida"><header><svg aria-hidden="true"><use href="#vr-i-target"/></svg>
                   <div><h4>Intended message</h4><p>(independent panel)</p></div></header>
-                  <blockquote id="vr-pretendida-texto">Not set yet. The researcher enters the intended message before each trial.</blockquote></li>
+                  <blockquote id="vr-pretendida-texto">Not set yet. Entered from the independent panel’s record before each trial.</blockquote></li>
               </ol>
             </section>
           </div>
