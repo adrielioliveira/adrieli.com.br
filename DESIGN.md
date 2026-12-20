@@ -306,7 +306,7 @@ The tokens rule the fluid layout. The 1920 canvas keeps Figma pixel values.
 | Band | Width | Behaviour |
 |---|---|---|
 | Phone | up to 699px | One column. The sidebar becomes a strip of project pills (current page in Tangerine). The top bar wraps. Gallery padding 8px. |
-| Tablet | 700–1099px | One column. Running text capped at 68ch. PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
+| Tablet | 700–1099px | One column. Running text capped at `--medida-leitura` (about 75 characters). PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
 | Laptop | 1100–1919px | Sidebar (`.tcc-lateral`) in a first column, `clamp(260px, 22vw, 380px)` wide, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it); content in the second column. Page openings capped at 62ch. Color Perception pill at its text width, right-aligned. Simulation tabs (`.pp-sims`) wrap. |
 | Desktop canvas | 1920px and up | The 1920 canvas scaled with CSS `zoom: var(--z)`. |
 
