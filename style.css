@@ -1936,7 +1936,6 @@ body.pagina-paineis #work { display: none; }
 .pergunta-pesquisa .citacao { font-size: clamp(1.45rem, 2.7vw, 2.1rem); line-height: 1.3; max-width: none; }
 
 /* Masters: ritmo vertical da seção The question (8/16/32 px): subtítulo, parágrafos e pergunta com distâncias proporcionais */
-.pagina-masters .capitulo .cap-cabeca > p { margin-top: 12px; }
 .pagina-masters .capitulo .cap-corpo > p + p { margin-top: 16px; }
 .pagina-masters .capitulo .cap-corpo > blockquote.pergunta-pesquisa { margin-top: 32px; }
 
@@ -2124,7 +2123,7 @@ body.pagina-sobre .about-perfil .creditos-faixa .creditos { width: 100%; }
 body.pagina-sobre .about-perfil h1 { font-size: 40px !important; line-height: 1.1 !important; letter-spacing: -.01em; }
 body.pagina-sobre .about-perfil .case-lead { font-size: 22px !important; line-height: 30px !important; max-width: 100% !important; }
 body.pagina-sobre #secao-1 .cap-cabeca h2 { font-size: 40px; line-height: 1.1; }
-body.pagina-sobre #secao-1 .cap-cabeca > p { font-size: 22px; line-height: 30px; margin-top: 8px; }
+body.pagina-sobre #secao-1 .cap-cabeca > p { margin-top: 8px; }
 body.pagina-sobre #secao-1 .cap-corpo > p { font-size: 16px; line-height: 24px; margin: 0 0 12px; }
 body.pagina-sobre #secao-1 .cap-corpo > p:last-child { margin-bottom: 0; }
 body.pagina-sobre #secao-1 .cap-corpo > p:first-child { margin-top: 12px; }
@@ -2237,7 +2236,7 @@ body.pagina-sensa .capitulo .cap-corpo > p.nota { width: 100% !important; max-wi
 
 /* Faixas (título + texto em duas colunas): título e texto começam na mesma linha de base */
 .pagina-rudauana .lay-painel--faixa h3, .pagina-rudauana .lay-painel--fim h3, .pagina-sensa .lay-painel--faixa h3, .pagina-sensa .lay-painel--fim h3,
-.pagina-rudauana .cap-corpo .lay-painel--faixa h3, .pagina-rudauana .cap-corpo .lay-painel--fim h3, .pagina-sensa .cap-corpo .lay-painel--faixa h3, .pagina-sensa .cap-corpo .lay-painel--fim h3 { margin: 0 !important; font-size: 22px; line-height: 25px; }
+.pagina-rudauana .cap-corpo .lay-painel--faixa h3, .pagina-rudauana .cap-corpo .lay-painel--fim h3, .pagina-sensa .cap-corpo .lay-painel--faixa h3, .pagina-sensa .cap-corpo .lay-painel--fim h3 { margin: 0 !important; font-size: 22px; line-height: 27px; }
 .pagina-rudauana .lay-painel--faixa .lay-texto p, .pagina-rudauana .lay-painel--fim .lay-texto p, .pagina-sensa .lay-painel--faixa .lay-texto p, .pagina-sensa .lay-painel--fim .lay-texto p { margin: 0; }
 
 /* Modo escuro: cores pedidas para os títulos e textos das páginas de caso */

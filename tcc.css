@@ -870,6 +870,8 @@ body.pagina-cor .proximo { padding: 30px var(--espaco-4); border: 0; border-radi
 body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 @media (max-width: 1919px) { body.pagina-cor .proximo { padding: var(--espaco-5) var(--espaco-4); } }
 /* Canvas 1920: o texto corrido segue a mesma medida de leitura das outras larguras (decisão da autora, dez. 2026) */
+/* Exceção: Color first a 1920 é um canvas com posições fixas do Figma; texto mais estreito ganharia linhas e invadiria os blocos abaixo */
+@media (min-width: 1920px) { .pagina-cor .capitulo.caixa:is(.caixa-diagnostico, .tcc-paleta, [aria-labelledby="metodo-titulo"]) :is(.cap-corpo, .cap-cabeca) > p { max-width: none; } }
 /* Tema escuro: o anel de foco Ink genérico sumia sobre os cartões Mulberry e a galeria Ink; passa a Honey (como o "Skip to content" escuro).
    :where() mantém a especificidade do anel genérico, então os anéis próprios dos componentes (laranja nas fotos, PDER, lateral; Ink no estudo de VR) continuam valendo.
    As pílulas lima da barra (Contact, Color Perception) desenham o anel sobre o próprio lima e ficam com Ink. */
@@ -884,3 +886,9 @@ body.pagina-cor .proximo strong { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
 html body.tcc-novo .capitulo .lay-painel p, html body.tcc-novo .capitulo .lay-texto p, html body.tcc-novo .capitulo .colunas-texto p,
 html body.tcc-novo .capitulo .cap-corpo > p.leitores-legenda { max-width: var(--medida-leitura); }
 html body.tcc-sistema .capitulo .cap-corpo > p.nota { padding-right: max(var(--espaco-4), calc(100% - var(--medida-leitura) - var(--espaco-4))) !important; }
+
+/* Componentes equivalentes com os mesmos valores (sistema editorial):
+   cartões internos no raio do cartão; legendas no papel Caption (14/20) em todas as larguras abaixo do canvas */
+html body.tcc-novo .capitulo .cap-corpo > p.nota, html body.tcc-novo .capitulo li.passo { border-radius: var(--raio-cartao); }
+html body.tcc-novo .capitulo .sim-grade figcaption { font-size: 14px; line-height: 20px; }
+@media (max-width: 1919px) { html body.tcc-novo .tcc-paleta .pp-legenda { font-size: 14px; line-height: 20px; } }
