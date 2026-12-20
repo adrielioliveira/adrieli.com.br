@@ -378,3 +378,34 @@ body.tcc-sistema .caixa-caso .cx-pilula-2 { white-space: nowrap !important; widt
   html body.tcc-sistema .caixa-caso .cx-tags { margin: 0; gap: 8px; }
   html body.tcc-sistema .caixa-caso .cx-tags li { padding: 6px 14px; border-radius: var(--raio-pilula); font-size: 14px !important; line-height: 20px !important; letter-spacing: 0; }
 }
+
+/* Diagnóstico aberto (Sensa, Rudauana, Territories): colunas rotuladas sob um fio, sem caixa nem botão.
+   Colunas a partir de 1101 px; abaixo, empilhadas. Grupos de 4 ficam 2 × 2 até 1919 px (4 colunas a 1440 dariam ~250 px). */
+body.tcc-sistema .pder.pder-aberta { grid-template-columns: 1fr; gap: 28px; margin-top: 22px; }
+body.tcc-sistema .pder.pder-aberta > .pder-item {
+  min-height: 0; padding: 14px 0 0; border: 0; border-top: 1.5px solid var(--t-ink); border-radius: 0;
+  background: none; color: var(--t-ink); overflow: visible;
+}
+body.tcc-sistema .pder-aberta .pder-rotulo { margin: 0; font: 700 22px/27px "Space Mono", monospace; letter-spacing: -.02em; color: var(--t-ink); }
+body.tcc-sistema .pder-aberta .pder-item p { margin: 12px 0 0; max-width: 72ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
+@media (min-width: 1101px) {
+  body.tcc-sistema .pder.pder-aberta { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 32px; }
+  body.tcc-sistema .pder.pder-aberta:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1920px) {
+  body.tcc-sistema .pder.pder-aberta:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Territories: o guia em números e a linha editorial em chips Blossom */
+body.tcc-sistema .numeros-guia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 44px 0 0; padding: 0; list-style: none; }
+body.tcc-sistema .numeros-guia li { font: 500 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
+body.tcc-sistema .numeros-guia strong { display: block; font: 700 clamp(64px, 8vw, 96px)/1 "Space Mono", monospace; letter-spacing: -.04em; color: var(--pink); }
+:root[data-tema="escuro"] body.tcc-sistema .numeros-guia strong { color: var(--pink-claro); }
+body.tcc-sistema .linha-editorial { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; padding: 0; list-style: none; }
+body.tcc-sistema .linha-editorial li {
+  padding: 18px 22px; border-radius: var(--raio-cartao); background: var(--pink-claro); color: var(--red-escuro);
+  font: 500 16px/23px "Urbanist", sans-serif;
+}
+@media (max-width: 760px) { body.tcc-sistema .linha-editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { body.tcc-sistema .linha-editorial { grid-template-columns: 1fr; } }
+body.tcc-sistema .numeros-guia + h3 { margin-top: 36px; }
