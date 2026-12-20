@@ -252,7 +252,7 @@ Canvas values (1920 and up) first; "fluid" values apply at every width below 192
 - **Opening** (Space Mono 400; canvas 28–30px; fluid 19px / 27px, capped at 62ch from 1100px): the sentence under the title. On Color first it is the formal thesis title in quotes (canvas 28px / 35px).
 - **Headline, section heading** (Space Mono 700; canvas 40px / 52px, 40px / 71px on Color first; fluid `clamp(24px, 7.2vw, 30px)` / 36px): beside the numbered badge.
 - **Section lead** (Urbanist 600; canvas 24px / 31px, 24px / 36px on Color first; fluid 20px / 27px): one line under the heading.
-- **Body** (Urbanist 400, `max(18px, calc(15px / var(--z)))`, line height 1.65 from 1100px; 18px / 1.55 on phones; `text-wrap: pretty`; paragraphs 0.75em apart): all running text on project pages and About. Capped at `--medida-leitura` (56ch of Urbanist, about 75 real characters per line) at every width, canvas included (author's decision, December 2026). The card keeps its width; only the text stops at the measure. The same measure applies to the section lead, panel text (`.lay-painel p`, `.lay-texto p`, `.colunas-texto p`) and the readers caption. Notes (`p.nota`) are boxes: the box keeps the full block width and a right padding stops the text at the measure.
+- **Body** (Urbanist 400, `max(18px, calc(15px / var(--z)))`, line height 1.65 from 1100px; 18px / 1.55 on phones; `text-wrap: pretty`; paragraphs 0.75em apart): all running text on project pages and About. Runs the full width of its box at every width (`--medida-leitura: 100%`; author's decision, 20 Dec 2026, replacing the earlier 56ch cap). The same measure applies to the section lead, panel text (`.lay-painel p`, `.lay-texto p`, `.colunas-texto p`) and the readers caption. Notes (`p.nota`) are boxes: the box keeps the full block width and a right padding stops the text at the measure.
 - **Label** (Urbanist 700, 12px / 18px, uppercase, 0.12em tracking): credit labels (`.creditos dt`), caption labels (`.lay-legenda`). The next-project label is Urbanist 600, 12.8px, uppercase. Section labels `.lay-cabeca` and `.lay-indice` are 12px with 4px 12px padding.
 - **Pill** (Space Mono 700, 15px / 22px; canvas 17px / 24px): category pills. Award pills are Space Mono 400, 13px / 18px (canvas 13–15px).
 - **Tag** (Space Mono 400, 14px / 20px; canvas 16px / 22px): keyword tags.
@@ -299,14 +299,14 @@ The tokens rule the fluid layout. The 1920 canvas keeps Figma pixel values.
 | `--largura-galeria` | 1280px | The gallery column on the canvas |
 | `--largura-cartao` | 1250px | Cards on the canvas |
 | `--largura-lateral` | 640px | The sidebar on the canvas |
-| `--medida-leitura` | 56ch | Reading measure for running text at every width (about 75 characters of Urbanist; `75ch` gives about 90) |
+| `--medida-leitura` | 100% | Running text fills its box (author's decision, 20 Dec 2026; was 56ch) |
 
 ### Responsive bands
 
 | Band | Width | Behaviour |
 |---|---|---|
 | Phone | up to 699px | One column. The sidebar becomes a strip of project pills (current page in Tangerine). The top bar wraps. Gallery padding 8px. |
-| Tablet | 700–1099px | One column. Running text capped at `--medida-leitura` (about 75 characters). PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
+| Tablet | 700–1099px | One column. Running text fills its box. PDER cards in two columns, sized to their text. Dot chart capped at 560px. Context accordions full width. VR study: live view full width; Scenario and Conditions side by side; message-path stages in two columns with Intended message full width. |
 | Laptop | 1100–1919px | Sidebar (`.tcc-lateral`) in a first column, `clamp(260px, 22vw, 380px)` wide, sticky when the window is at least 660px tall (shorter windows let it scroll so the pause button never sits on it); content in the second column. Page openings capped at 62ch. Color Perception pill at its text width, right-aligned. Simulation tabs (`.pp-sims`) wrap. |
 | Desktop canvas | 1920px and up | The 1920 canvas scaled with CSS `zoom: var(--z)`. |
 
