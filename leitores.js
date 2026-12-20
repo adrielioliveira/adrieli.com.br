@@ -32,7 +32,7 @@
   var cards = dados.map(function (d) {
     var c = el('article', 'vl-card',
       '<span class="vl-condicao">&#9656; ' + esc(d.condicao) + '</span>' +
-      '<img src="' + d.img + '" alt="" width="480" height="480">' +
+      '<img src="' + d.img + '" alt="">' +
       '<h3>' + esc(d.nome) + '</h3><p>' + esc(d.texto) + '</p>' +
       '<span class="vl-tag"><img src="' + d.img + '" alt="" width="20" height="20">' + esc(d.nome) + '</span>');
     c.style.setProperty('--assento', ASSENTO[d.nome] || '#D1D7F2');
