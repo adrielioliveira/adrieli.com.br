@@ -30,6 +30,8 @@ colors:
   section-badge: "#BCF36C"
   pause-pill: "#99A6EC"
   award-green: "#1A3A06"
+  research-cream: "#FFF8F0"
+  showcase-stage: "#F2EFF1"
 typography:
   display: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 77px, letterSpacing: 0 }
   display-fluid: { fontFamily: "Space Mono", fontWeight: 700, fontSize: "clamp(2.2rem, 9vw, 3rem)", lineHeight: 1.05, letterSpacing: 0 }
@@ -42,6 +44,8 @@ typography:
   body: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 1.65 }
   body-fluid: { fontFamily: Urbanist, fontWeight: 400, fontSize: 18px, lineHeight: 1.55 }
   context-body: { fontFamily: Urbanist, fontWeight: 600, fontSize: 18px, lineHeight: 26px }
+  card-body: { fontFamily: Urbanist, fontWeight: 400, fontSize: 16px, lineHeight: 23px }
+  figure: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 64px, lineHeight: 1 }
   label: { fontFamily: Urbanist, fontWeight: 700, fontSize: 12px, lineHeight: 18px, letterSpacing: "0.12em" }
   pill: { fontFamily: "Space Mono", fontWeight: 700, fontSize: 15px, lineHeight: 22px }
   tag: { fontFamily: "Space Mono", fontWeight: 400, fontSize: 14px, lineHeight: 20px }
@@ -72,6 +76,12 @@ components:
   section-badge: { backgroundColor: "{colors.section-badge}", textColor: "{colors.ink}", rounded: "{rounded.circle}", size: 51px }
   next-project: { backgroundColor: "{colors.lime}", textColor: "{colors.lime-light}", rounded: "{rounded.card}", padding: "30px 18px" }
   pder-button: { backgroundColor: "{colors.lime-light}", textColor: "{colors.lime}", rounded: "{rounded.panel}" }
+  inner-card: { backgroundColor: "{colors.research-cream}", textColor: "{colors.ink}", rounded: "{rounded.card}", padding: "22px 28px", typography: "{typography.card-body}" }
+  inner-panel: { backgroundColor: "{colors.mist}", textColor: "{colors.ink}", rounded: "{rounded.card}", padding: "22px 28px", typography: "{typography.card-body}" }
+  authorship-note: { backgroundColor: "{colors.indigo}", textColor: "{colors.mist}", rounded: "{rounded.card}", padding: "22px 28px", typography: "{typography.card-body}" }
+  showcase-name-pill: { backgroundColor: "{colors.mist}", textColor: "{colors.ink}", rounded: "{rounded.pill}", height: 56px, padding: "0 32px" }
+  showcase-name-pill-active: { backgroundColor: "{colors.research-cream}", textColor: "{colors.ink}", rounded: "{rounded.pill}", height: 56px, padding: "0 32px" }
+  showcase-card: { backgroundColor: "{colors.research-cream}", textColor: "{colors.ink}", rounded: 16px, padding: "24px 28px" }
 ---
 
 # Design System: Adrieli Both de Oliveira, portfolio
@@ -80,11 +90,27 @@ components:
 
 The portfolio belongs to a junior art director whose research is accessibility in visual communication, specifically how messages reach, or fail to reach, people with colour vision deficiency. The site has to prove that argument on itself: it is loud with colour, and every colour decision can be read, tested and explained. Colour never competes with the work, and it never carries meaning alone. The Color Perception control in every top bar lets any visitor see the page through a colour-vision simulation.
 
+**Creative North Star: "The Playground of Perception"**
+
+An editorial playground where creativity, imagination, colour, form and technology meet to investigate different ways of perceiving and understanding the world. It is visually expressive, experimental, playful and intellectually stimulating: the freedom of a creative playground, the curiosity of a laboratory and the rigour of a contemporary editorial publication.
+
+The assets are instruments of visual exploration. Type, images, graphic forms and interactions set up unexpected relationships that spark curiosity and build narratives. Accessibility works as a catalyst for creativity: it widens the possibilities of expression instead of narrowing them.
+
+*Creative freedom. Intellectual curiosity. Visual imagination. Accessible by intention.*
+
+**Key Characteristics:**
+
+- Loud, saturated colour in which every pair is measured and documented.
+- Flat colour blocks and generous radii; depth comes from colour, not from shadow.
+- Pills and circles as the brand's gesture, everywhere a control or label appears.
+- Space Mono as the voice and Urbanist as the reading.
+- Small, tactile play (lifts, turns, an eye that follows the cursor) that always stops for reduced motion and for Pause motions.
+- A fixed editorial order on every project page, so the reader learns the pattern once.
+- Every colour also has a name, a code or a symbol, and every page works under the colour-vision simulations.
+
 ### Creative direction
 
 The character is **graphic and playful, but rigorous**. Saturated pills, flat cards with generous radii, a monospace display face and small tactile motions give the site the energy of a poster wall. Underneath, the rules are strict: WCAG 2.2 AA contrast for all text, labels and numbers beside every colour code, focus rings that stay visible in both themes, 44px touch targets below the desktop canvas, and a `prefers-reduced-motion` guard on every animation.
-
-A named creative metaphor (North Star) has not been chosen yet. It is left open on purpose; add it here once the author picks one.
 
 ### Visual identity principles
 
@@ -119,6 +145,8 @@ Neutrals: White `#FFFFFF` (`--neutro-claro`), Canvas `#F1F1F1` (`--canvas`), Cre
 
 Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, home body copy), Case text `#10121B` (`--case-text`, the Color first info box), Palette yellow `#F8D634` (`--palette-yellow`, the thesis palette pills), Section badge `#BCF36C` (`--section-badge`), Pause pill `#99A6EC` (`--pause-pill`, the canvas Pause motions button; a shade of Periwinkle chosen by the author). Award green `#1A3A06` is still a literal (see Known gaps).
 
+Research colours (Master's research only, declared as page variables in `leitores.css`): Cream `#FFF8F0` (`--l-card`, the readers' inner cards, the showcase cards and the active name pill; it is also the Buzz seat colour chosen by the author), Showcase stage `#F2EFF1` (the dotted stage behind the reader cards). The page also maps palette colours to its own roles: `--l-rotulo` Indigo (labels), `--l-painel` Mist (panels), `--l-zero` Magenta (the zero in the key figures). In the dark theme these become Periwinkle, white at 7% and Blossom.
+
 `style.css` keeps its own semantic variables for the themes; for example `--tinta` is Magenta on the home, Ink on subpages and Honey in the dark theme.
 
 ### Roles
@@ -152,6 +180,13 @@ Single-use colours (also in `tokens.css`): Home text `#212121` (`--home-text`, h
 | Ink on Palette yellow | 13.3 | Palette pills |
 | Ink on Section badge | 14.7 | Section numbers |
 | Case text on Pause pill | 8.0 | Pause motions on the canvas |
+| Ink on Cream | 18.1 | Reader cards, showcase cards |
+| Indigo on Cream | 6.8 | Labels on reader cards |
+| Ink on Mist | 13.4 | Panels, showcase name pills |
+| Mist on Indigo | 5.0 | Authorship note |
+| Ink on Showcase stage | 16.7 | Showcase stage |
+| Periwinkle on Mulberry | 6.1 | Dark-theme labels on Master's research |
+| Blossom on Mulberry | 8.3 | Dark-theme zero figure |
 | Indigo on Periwinkle | 3.2 | Large text only |
 | Tangerine on White | 2.9 | **Not allowed** for text or rings |
 
@@ -189,6 +224,8 @@ Canvas values (1920 and up) first; "fluid" values apply at every width below 192
 - **Label** (Urbanist 700, 12px / 18px, uppercase, 0.12em tracking): credit labels (`.creditos dt`), caption labels (`.lay-legenda`). The next-project label is Urbanist 600, 12.8px, uppercase. Section labels `.lay-cabeca` and `.lay-indice` are 12px with 4px 12px padding.
 - **Pill** (Space Mono 700, 15px / 22px; canvas 17px / 24px): category pills. Award pills are Space Mono 400, 13px / 18px (canvas 13–15px).
 - **Tag** (Space Mono 400, 14px / 20px; canvas 16px / 22px): keyword tags.
+- **Card body** (Urbanist 400, 16px / 23px): text inside cards and panels nested in a section card (`.passo p`, `.caso-caixa-texto p`, the PDER card text and every inner card on Master's research). Never below 15px; 15px / 22px is the floor, used for swatch and contrast-pair captions and for the showcase card below 1100px.
+- **Key figure** (Space Mono 700, 64px / 1): the large numbers in the Master's research highlight (`.destaque-num`), with a 16px / 22px Urbanist 500 caption under each.
 - **Captions:** 14px / 20px.
 - **Figma boxes** keep their own Figma sizes and sit outside the roles above: Context body Urbanist 600 18px / 26px; Method card title Urbanist 800 22px / 27px uppercase; palette pill Urbanist 600 34px / 48px; section badge Urbanist 700 17.6px / 21px; PDER body Urbanist 400 14.07px / 20px (14px / 20.1px in the diagnostic box); PDER tag Urbanist 600 18.33px / 22px uppercase.
 
@@ -256,6 +293,10 @@ Every subpage stylesheet, `vr.css` included, switches at 1919/1920. The home use
 - **Canvas.** A 640px sidebar beside a 1280px gallery with 1250px cards. The sidebar module `.tcc-modulo` is 1065px tall, with five 176px pills at fixed tops (185, 361, 537, 713, 889px). It never scrolls; on a window shorter than the module it scales by `--ms` (window height / zoom / 1065).
 - **Card rhythm.** Top bar, page header, credits, cover image, section cards and next-project card all span the gallery width and sit 8px apart, at every width.
 - **Card padding.** 24px vertical and 18px horizontal below 1920; 18px on the canvas. Header, credits and section text all start on the same left edge.
+- **Column rhythm inside a section card** (`.cap-corpo`). Blocks sit 22px apart on every `tcc-sistema` page (`caso.css`); Color first, which is not a `tcc-sistema` page, keeps the older `.capitulo` value of 28px, and Sensa forces 28px on purpose. On Master's research a heading that follows a paragraph sits 28px below it, consecutive paragraphs 16px apart, and the research question 32px. A new block takes only its bottom margin to zero and lets the column rhythm set the top; it never resets `margin: 0`.
+- **Inner cards and panels.** Cards nested inside a section card use the credits padding: 22px 28px, `var(--espaco-4) 20px` below 1920. Radius `--raio-cartao`.
+- **Inner grids.** 16px gap, as in the PDER grid. Columns collapse at the site's existing breakpoints only: 1100 (two columns or one), 900, 760, 560 (one column) and 420 (tighter thumbnails). Do not add a breakpoint a listed one already covers.
+- **Column edge.** Every nested block starts on the left edge of the column's paragraphs; nothing is wider or narrower than the column without a reason.
 - **Gallery background.** Canvas on Color first; Tangerine on the other project pages (the "Left Box"); Ink in the dark theme.
 
 ### Home layout
@@ -282,6 +323,8 @@ Every project page tells its story in the same order:
 ## Elevation & Depth
 
 The system is flat. Cards are separated from the gallery by colour and radius, not by shadows. The few shadows that exist live on the home (`prototipo.css`) and are soft and dark-tinted: `rgb(38 3 10 / .25–.35)` or black at .35. The 404 buttons and the Color first `.btn` use a hard 5px offset shadow on hover as a playful lift; that is the only offset shadow.
+
+The readers showcase is the one sanctioned exception on a subpage: its cards are a physical stack on a stage, so the front card carries `0 18px 40px -18px rgb(38 3 10 / .45)`, and the variables strip draws a blurred shadow under each character. Swatches and contrast chips carry a 1px inset hairline (`rgb(38 3 10 / .12)`) so pale colours keep an edge; that is an outline, not elevation.
 
 **The Flat Card Rule.** Never add a shadow to a card. If something needs to stand forward, give it a different colour block.
 
@@ -351,6 +394,25 @@ The system is flat. Cards are separated from the gallery by colour and radius, n
 - **Palette** (section 04): pills (`.tcc-pal-pilula`) 80px tall, Palette yellow, Urbanist 600 34px / 48px, on a Magenta tray (`.paleta-pilulas`, 20px radius, White text) above a Forest panel (`.tcc-pal-painel`).
 - **Diagnosis** (`.caixa-diagnostico`): four cards 435px tall with an offset layer, gauges (`.rng-grade`), dividers 598px wide (`assets/tcc/linha-diagnostico.svg`).
 
+### Master's research components (`leitores.css`, `leitores.js`)
+
+The page documents the six reader characters, built to test colour perception. All of them follow the inner-card measures above.
+
+- **Key figures** (`.destaque-numeros`): a wrapping row, gaps 24px by 48px, each figure in the Key figure role with its caption, at most 220px wide. The zero is set in `--l-zero`.
+- **Reader cards** (`.leitores`, `.leitor`): a two-column grid (one column from 900px) of Cream cards, each a 132 × 150px character image beside the text (96 × 110px from 420px). The condition label uses the Label role in Indigo; the name is a 20px / 26px heading; the text is Card body. The grid stays in the page for screen readers and reduced motion; `leitores.js` hides it and builds the showcase.
+- **Readers showcase** (`.vitrine-leitores`): a single piece that keeps fixed colours in both themes. A Periwinkle names panel (0.55fr) beside a dotted stage (1.45fr), `clamp(580px, 46vw, 660px)` tall, 20px radius, clipped.
+  - **Names:** Mist pills 56px tall, Space Mono 700 17px uppercase, 0.04em tracking, a soft Cream halo; the active one is Cream with a stronger glow. Each is a `button` with `aria-pressed`. The list repeats three times for an endless loop; only the middle copy is in the tab order. The top and bottom 18% fade into Periwinkle.
+  - **Cards:** Cream, 16px radius, `min(380px, 46%)` wide, 24px 28px padding, 250px image, name Space Mono 700 32px / 38px, text Urbanist 18px / 25px. Two back cards sit at ±38%, scale 0.84, ±5° turn, showing only their seat colour (`--assento`): no information appears behind the front card.
+  - **Behaviour:** scrolling advances one reader per 240px (at least 650ms apart) until the first click; after it the stage is `aria-live="polite"`.
+  - **Responsive:** up to 1100px the card padding is 18px, the image 170px, the name 24px / 30px, the text 15px / 22px. Up to 760px the names sit on top (200px tall), the stage is at least 660px, cards `min(300px, 68%)`, back cards at ±14%, scale 0.86, ±4°.
+- **How the readers were made** (`.etapas-leitores`): five Mist panels in a row (two from 1100px, one from 560px), each with a Space Mono 700 20px step number.
+- **Rules of the system** (`.regras-leitores`): three columns (one from 1100px); term in Space Mono 700 16px / 22px, definition in Card body.
+- **Identity** (`.identidade-grade`, 3fr and 2fr, one column from 1100px): Cream blocks with 22px between their children. The palette (`.paleta-coloradd`) is six swatches (three from 560px): a 56px disc with its ColorADD symbol, a name and the hex code in Space Mono 12px. The contrast pairs (`.pares-contraste`, two columns, one from 560px) show a two-colour chip with its ratio in Space Mono 700 15px.
+- **Authorship note** (`.autoria`): an Indigo panel with Mist text, label plus one paragraph capped at 72ch.
+- **Variables strip** (`.faixa-variaveis`): a Mist panel with a label and four columns (the second 1.4× wider for the pair Buzz and Echo), two from 760px. Each column draws a coloured seat, its character standing taller than the seat, and a blurred shadow, all in units of the seat diameter `--s` (`min(160px, 15cqi)`, `28cqi` from 760px), so every character shares one scale. Heading 18px / 24px, text Card body capped at 24ch.
+- **Credits in four columns** (`.creditos-4`): two from 1100px, one from 560px; links underlined at a 3px offset.
+- **Hero at 1920** (`.caixa-research`): the box leaves the fixed Figma positions and flows, with padding 35px 38px 38px so its title starts where the other page headers do.
+
 ### Home components
 
 - **Nav pill** (`.nav-pill`): 33px tall on the canvas, 44px below it; 999px radius; Urbanist 18px; padding 0 18px. Info is Lime-light on Forest; Contact is Forest on Lime-light.
@@ -385,6 +447,7 @@ The system is flat. Cards are separated from the gallery by colour and radius, n
 - **Easing.** `ease` for state changes; `cubic-bezier(.2, .7, .1, 1)` for lifts.
 - **Context arrow.** On open only the arrow rotates 180° and moves 20.17px down over 360ms; the pill stays still; closing reverses it.
 - **Eye.** The pupil follows the cursor.
+- **Readers showcase.** Names and cards move over 700ms on `cubic-bezier(.65, 0, .25, 1)`; colours fade over 400–500ms; card content fades over 350ms. Under reduced motion and Pause motions every transition is removed and the cards change in place.
 - **Cost.** The loader animates `background-color` on purpose (an opacity cross-fade cost about twice the main-thread time). The hover halo animates a custom property only while hovered. The colour simulation is an SVG `feColorMatrix` (52–56fps while scrolling at 1366px with 4× CPU, 60fps on phones); `will-change` made it slower and is not used.
 
 **The Quiet Loop Rule.** Every animation has a `prefers-reduced-motion` guard, and every looping one stops with Pause motions. Motion answers the visitor or marks an arrival; it never runs behind reading.
@@ -421,6 +484,9 @@ These differences are intentional. Keep them; do not "fix" them toward the share
 | Green and yellow together; Palette yellow; Magenta tray | Color first section 04 | It documents the thesis palette |
 | Award pill in Award green `#1A3A06` | All headers | Set apart from the Lime-light category pill; still a literal (see Known gaps) |
 | Interactive VR study with light cards and an Ink focus ring | Masters | A prototype interface, kept legible in both themes |
+| Research colours (Cream, Showcase stage) and page variables `--l-*` | Master's research | The readers' identity from the portfolio PDF |
+| Showcase with fixed colours in both themes and a card shadow | Master's research | A single physical piece: a stack of cards on a stage |
+| Body rhythm 28px | Sensa | Kept from its approved layout; other pages use 22px |
 | Profile header with link pills and photo | About | A profile, not a case |
 | Honors and Awards cards in palette colours | About | A colour-coded record of awards |
 | No sidebar; large numbers and a game | 404 | An error page with a playful recovery |
@@ -467,6 +533,8 @@ Copy an existing page rather than starting from scratch: Sensa or Rudauana for a
 | Item | Where | Status |
 |---|---|---|
 | Literal colours outside the palette: `#1C3F01`, `#8C9BEA`, `#5B3A44`, `#7A0A3B`, `#FC4D17`, `#EEBE55`, `#1A3A06`, plus one fallback in `tcc.css` | Various | Add to the palette or replace with a palette colour |
+| Literal hex values in `leitores.css`: palette colours repeated as hex (Ink, Indigo, Periwinkle, Mist, Magenta, Blossom) plus Cream `#FFF8F0`, Showcase stage `#F2EFF1` and the name-pill hover `#E8EBFA` | Master's research | Pending: move Cream and Showcase stage into `tokens.css`, reference the palette through variables, and decide whether `#E8EBFA` joins the palette |
+| Showcase card radius 16px (not 20px) | Master's research | Pending: unify or keep |
 | `.case-meta` radius 22px (not 20px) | Case metadata | Kept. Pending: unify or keep |
 | Radii 24px and 18px | Several inner boxes | Pending: unify to a token or keep |
 | Section badge 17.6px and PDER tag 18.33px | Badge, tag | Pending: round or keep |
