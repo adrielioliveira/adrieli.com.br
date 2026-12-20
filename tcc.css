@@ -511,9 +511,8 @@ html body.tcc-novo { background: var(--canvas); } /* mesma força que a regra do
 
 
 
-/* Celular, tema escuro: os chips são laranja e a página atual é tinta (no desktop as cores ficam na pílula) */
+/* Abaixo de 1920, tema escuro: só a página atual muda para tinta (Tangerine com texto branco dava 2,9:1); os outros chips ficam Periwinkle */
 @media (max-width: 1919px) {
-  :root[data-tema="escuro"] .tcc-item { background: var(--orange); }
   :root[data-tema="escuro"] .tcc-item[aria-current="page"] { background: var(--red-escuro); }
 }
 

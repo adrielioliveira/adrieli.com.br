@@ -379,7 +379,7 @@ The readers showcase is the one sanctioned exception on a subpage: its cards are
 
 ### Sidebar (`.tcc-lateral`, `.tcc-item`)
 
-- Each item is a pill with the year, a divider and the title. Periwinkle with Ink text; the current page (`aria-current="page"`) is Tangerine. Dark theme below 1920: Tangerine with Ink text (6.5:1); current page Ink with Honey text (13.5:1). This rule was dropped by a stray `}` in `tcc.css` until December 2026, which left the current item Tangerine with White text (2.9:1).
+- Each item is a pill with the year, a divider and the title. Periwinkle with Ink text; the current page (`aria-current="page"`) is Tangerine. Dark theme below 1920: items stay Periwinkle with Ink text (8.4:1); the current page is Ink with White text (19.1:1). This rule was dropped by a stray `}` in `tcc.css` until December 2026, which left the current item Tangerine with White text (2.9:1).
 - Hover and focus slide a long title sideways to reveal it (240ms). On phones the list is a horizontal strip.
 - The BACK pill (Tangerine, "← BACK") and the eye sit at the top.
 
