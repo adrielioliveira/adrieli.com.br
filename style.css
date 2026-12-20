@@ -2379,11 +2379,13 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
   /* Método: espaço entre o texto de abertura e os cartões */
   html body.tcc-novo .metodo-grade { margin-top: var(--espaco-4); }
 }
+/* Medida de leitura: 56ch ≈ 75 caracteres reais em Urbanist (68ch davam ~90). Master's research mantém 68ch (página fora deste ajuste) */
+body.pagina-masters { --medida-leitura: 68ch; }
 /* Tablet (700–1099px): coluna de leitura com medida confortável, cartões em duas colunas, gráficos sem esticar */
 @media (min-width: 700px) and (max-width: 1919px) {
   html body.tcc-novo .capitulo:not(.caixa-diagnostico):not(.tcc-paleta):not([aria-labelledby="metodo-titulo"]) .cap-corpo > p:not(.nota):not(.nota-pequena):not(.nome-destaque):not(.citacao):not(.pergunta-pesquisa):not(.amostra-texto),
   html body.tcc-novo #secao-1 .cap-corpo > p, html body.tcc-novo .tcc-contexto p, html body.tcc-novo .caixa-diagnostico .cap-corpo > p,
-  html body.tcc-novo .tcc-paleta .cap-corpo > p, html body.tcc-novo .capitulo--pessoas .pessoas-texto > p, html body.tcc-novo .cap-cabeca > p { max-width: 68ch; }
+  html body.tcc-novo .tcc-paleta .cap-corpo > p, html body.tcc-novo .capitulo--pessoas .pessoas-texto > p, html body.tcc-novo .cap-cabeca > p { max-width: var(--medida-leitura, 56ch); }
   html body.tcc-novo .caixa-diagnostico .pder, html body.tcc-novo .tcc-paleta .pder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body.tcc-novo .tcc-etapa { max-width: none; }
   html body.tcc-novo .pontos-lista { max-width: 560px; }
@@ -2392,7 +2394,7 @@ html body .foto-caixa > .foto-celula > .foto-pilula {
   /* parágrafos que tinham largura liberada com !important para o canvas do desktop */
   html body.tcc-novo .caixa-diagnostico .cap-corpo > p, html body.tcc-novo .amostra-texto p, html body.tcc-novo .metodo-escopo,
   html body.tcc-novo .pessoas-guia p, html body.pagina-sobre #secao-1 .cap-corpo > p:not([style]),
-  html body.tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo:not([style]) { max-width: 68ch !important; }
+  html body.tcc-novo .capitulo[aria-labelledby="metodo-titulo"] .cap-cabeca > p.metodo-escopo:not([style]) { max-width: var(--medida-leitura, 56ch) !important; }
 }
 
 /* ===== Adapt: estudo VR (mestrado) ===== */
