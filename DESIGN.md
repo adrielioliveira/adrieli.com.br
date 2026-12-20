@@ -136,12 +136,12 @@ Observed in the refined portfolio PDF (Figma file "Site", page "PDF do Site", 34
 7. **Assets play roles.** Characters embody variables (one reader per condition), the eye mark is both signature and the sign for perception, each swatch carries its ColorADD symbol. An image sits next to the sentence it proves; it is not gathered at the end of the page.
 8. **Eyebrow beside the badge.** The section badge may carry a small uppercase eyebrow that names the beat ("CONCEPT · ROOTED IN INTERDEPENDENCE") before the heading.
 9. **Hairlines for text, panels for a change of register.** Groups of text are separated by a thin Ink rule above them. Filled panels are kept for content that speaks in another register: scope notes, authorship, definitions, the research question.
-10. **Openings in three parts.** A tall image crop, the title with its opening and pills, and the spec ticket. The first view of a project shows the work, the claim and the facts together.
+10. **Openings in three parts.** A tall image crop, the title with its opening and pills, and the spec ticket. The first view of a project shows the work, the claim and the facts together. Master's research is the exception: its hero stays text only.
 
 **Project signatures (stay with their project)**
 
 - **Color first:** the palette cards, the 8 × 6 matrix of simulations with hex codes, the diagnosis gauges and dot matrix, the "When hue is not enough." evidence panel with its contrast figures.
-- **Master's research:** the readers, the clustered character strip on the opening, the VR room diagram with labelled callouts, the research question in an Indigo panel.
+- **Master's research:** the readers and the VR room diagram with labelled callouts. On the site the hero stays text only and its lead is final: the PDF's character strip on the opening and the Indigo question panel with the headset are PDF only (author's decision).
 - **Sensa:** the four numbered principles (01 Typography to 04 Modularity) at headline scale in one row; the 45.6 million figure on a Blossom band.
 - **Rudauana:** the "Rudá + Uaná" etymology panel on Forest; four process tiles in Lime-light beside the "6 weeks" figure.
 - **Territories:** the 8 / 9 / 4 figures; the three chapter areas and the editorial-line chips in Blossom.
@@ -574,3 +574,4 @@ Copy an existing page rather than starting from scratch: Sensa or Rudauana for a
 | Hover states not audited across pages | All | Pending |
 | Renner logo clipped in the brand strip | Home | Awaiting a decision |
 | Covers other than Territories need 2× exports for retina | Covers | Awaiting assets |
+| Page openings set as running text in Space Mono, against the Mono Voice Rule | All case pages | Site-wide question for the author; do not change one page alone |
