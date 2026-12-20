@@ -76,15 +76,18 @@
   });
 
   // Rolagem sem escolha: a cada ~240 px rolados com a vitrine na tela, o próximo card entra.
-  var acumulado = 0, ultimoY = scrollY, ultimoPasso = 0;
+  // Em 1920 a página rola dentro de main.tcc-galeria, não na janela: o evento é ouvido na captura
+  // (pega a rolagem de qualquer elemento) e a distância vem da posição da própria vitrine.
+  var acumulado = 0, ultimoTopo = vitrine.getBoundingClientRect().top, ultimoPasso = 0;
   function parado() { return escolheu || reduz.matches || document.documentElement.classList.contains('pausado'); }
-  function naTela() { var r = vitrine.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
-  addEventListener('scroll', function () {
-    var y = scrollY; acumulado += Math.abs(y - ultimoY); ultimoY = y;
-    if (parado() || !naTela()) { acumulado = 0; return; }
+  function naTela(r) { return r.bottom > 0 && r.top < innerHeight; }
+  document.addEventListener('scroll', function () {
+    var r = vitrine.getBoundingClientRect();
+    acumulado += Math.abs(r.top - ultimoTopo); ultimoTopo = r.top;
+    if (parado() || !naTela(r)) { acumulado = 0; return; }
     var agora = Date.now();
     if (acumulado >= 240 && agora - ultimoPasso > 650) { acumulado = 0; ultimoPasso = agora; k++; posicionar(true); }
-  }, { passive: true });
+  }, { passive: true, capture: true });
 
   addEventListener('resize', function () { posicionar(false); });
   posicionar(false);
