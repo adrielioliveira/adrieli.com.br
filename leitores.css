@@ -122,7 +122,7 @@ body.pagina-masters .cap-corpo .faixa-variaveis h3 { margin: 0; font-size: 18px;
 body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; font: 400 16px/23px "Urbanist", sans-serif; color: var(--t-ink); }
 @media (max-width: 760px) {
   body.pagina-masters .faixa-variaveis ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+}
 
 /* 02: vitrine animada dos leitores (leitores.js). Cores fixas nos dois temas, como uma peça. */
 body.pagina-masters .leitores[hidden] { display: none; }
