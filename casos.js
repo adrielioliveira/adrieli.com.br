@@ -18,8 +18,7 @@
   }
 
   // 1) Diagnóstico: cada cartão abre no próprio lugar, como o Objective do TCC (uma caixa aberta por vez)
-  // .pder-aberta: as colunas ficam abertas, sem botão (Sensa, Rudauana, Territories)
-  document.querySelectorAll(".pder:not(.pder-aberta)").forEach(function (grupo, gi) {
+  document.querySelectorAll(".pder").forEach(function (grupo, gi) {
     var itens = Array.prototype.filter.call(grupo.children, function (c) { return c.classList.contains("pder-item"); });
     var caixas = [];
     itens.forEach(function (item, i) {
