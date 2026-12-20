@@ -1,9 +1,11 @@
-/* The readers: vitrine animada (lista infinita de nomes à esquerda, pilha de cards à direita).
-   Monta a vitrine a partir da grade .leitores, que continua no DOM para leitores de tela.
-   Com prefers-reduced-motion, a vitrine não é criada e a grade fica visível. */
+/* The readers: vitrine (lista infinita de nomes à esquerda, pilha de cards à direita).
+   A pessoa escolhe o personagem clicando no nome. Enquanto ela não escolher, rolar a página
+   troca o card para chamar atenção; depois do primeiro clique, só a escolha dela muda o card.
+   Com prefers-reduced-motion ou "Pause motions", nada muda sozinho. */
 (function () {
   var grade = document.querySelector('#secao-leitores .leitores');
-  if (!grade || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!grade) return;
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)');
 
   var ASSENTO = { Horizon: '#FFD283', Buzz: '#D1D7F2', Echo: '#FEB3D2', Dash: '#FFD1C2', Dusk: '#CBEE2F', Mo: '#FFD283' };
   var dados = [].map.call(grade.querySelectorAll('.leitor'), function (li) {
@@ -20,11 +22,14 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var vitrine = el('div', 'vitrine-leitores');
-  vitrine.setAttribute('aria-hidden', 'true'); // a grade acessível continua no DOM
+  vitrine.setAttribute('role', 'group');
+  vitrine.setAttribute('aria-label', 'The readers: choose a name to see its card');
   var esq = el('div', 'vl-lista'), trilho = el('div', 'vl-trilho');
   for (var v = 0; v < VOLTAS; v++) dados.forEach(function (d, i) {
-    var p = el('div', 'vl-pilula', esc(d.nome));
+    var p = el('button', 'vl-pilula', esc(d.nome));
+    p.type = 'button';
     p.dataset.i = i;
+    if (v !== 1) { p.tabIndex = -1; p.setAttribute('aria-hidden', 'true'); } // só a volta do meio é navegável
     trilho.appendChild(p);
   });
   esq.appendChild(trilho);
@@ -34,37 +39,54 @@
       '<span class="vl-condicao">&#9656; ' + esc(d.condicao) + '</span>' +
       '<img src="' + d.img + '" alt="">' +
       '<h3>' + esc(d.nome) + '</h3><p>' + esc(d.texto) + '</p>' +
-      '<span class="vl-tag"><img src="' + d.img + '" alt="" width="20" height="20">' + esc(d.nome) + '</span>');
+      '<span class="vl-tag" aria-hidden="true"><img src="' + d.img + '" alt="" width="20" height="20">' + esc(d.nome) + '</span>');
     c.style.setProperty('--assento', ASSENTO[d.nome] || '#D1D7F2');
     dir.appendChild(c);
     return c;
   });
   vitrine.appendChild(esq); vitrine.appendChild(dir);
   grade.parentNode.insertBefore(vitrine, grade);
-  grade.classList.add('leitores-acessivel');
+  grade.hidden = true; // a vitrine passa a ser o conteúdo, também para leitores de tela
 
   var pilulas = trilho.children, k = N; // k percorre a volta do meio: N..2N-1
+  var escolheu = false;
   function alturaLinha() { return pilulas[1].offsetTop - pilulas[0].offsetTop; }
   function posicionar(anima) {
     trilho.style.transition = anima ? '' : 'none';
     var meio = esq.clientHeight / 2 - pilulas[0].offsetHeight / 2;
     trilho.style.transform = 'translateY(' + (meio - k * alturaLinha()) + 'px)';
-    [].forEach.call(pilulas, function (p, j) { p.classList.toggle('ativa', j === k); });
     var a = k % N;
+    [].forEach.call(pilulas, function (p, j) {
+      p.classList.toggle('ativa', j === k);
+      if (j >= N && j < 2 * N) p.setAttribute('aria-pressed', String(j - N === a));
+    });
     cards.forEach(function (c, j) {
       var rel = ((j - a) % N + N) % N; if (rel > N / 2) rel -= N;
       c.dataset.pos = rel === 0 ? 'frente' : rel === -1 ? 'esq' : rel === 1 ? 'dir' : 'fundo';
+      c.setAttribute('aria-hidden', String(rel !== 0));
     });
   }
   trilho.addEventListener('transitionend', function () {
     if (k >= 2 * N) { k -= N; posicionar(false); }
   });
-  function parado() { return document.documentElement.classList.contains('pausado') || vitrine.matches(':hover'); }
-  function passo() { if (!parado() && document.visibilityState === 'visible') { k++; posicionar(true); } }
   [].forEach.call(pilulas, function (p) {
-    p.addEventListener('click', function () { k = N + Number(p.dataset.i); posicionar(true); });
+    p.addEventListener('click', function () {
+      if (!escolheu) { escolheu = true; dir.setAttribute('aria-live', 'polite'); }
+      k = N + Number(p.dataset.i); posicionar(true);
+    });
   });
+
+  // Rolagem sem escolha: a cada ~240 px rolados com a vitrine na tela, o próximo card entra.
+  var acumulado = 0, ultimoY = scrollY, ultimoPasso = 0;
+  function parado() { return escolheu || reduz.matches || document.documentElement.classList.contains('pausado'); }
+  function naTela() { var r = vitrine.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  addEventListener('scroll', function () {
+    var y = scrollY; acumulado += Math.abs(y - ultimoY); ultimoY = y;
+    if (parado() || !naTela()) { acumulado = 0; return; }
+    var agora = Date.now();
+    if (acumulado >= 240 && agora - ultimoPasso > 650) { acumulado = 0; ultimoPasso = agora; k++; posicionar(true); }
+  }, { passive: true });
+
   addEventListener('resize', function () { posicionar(false); });
   posicionar(false);
-  setInterval(passo, 2800);
 })();
