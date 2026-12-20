@@ -38,8 +38,7 @@
     var c = el('article', 'vl-card',
       '<span class="vl-condicao">&#9656; ' + esc(d.condicao) + '</span>' +
       '<img src="' + d.img + '" alt="" width="480" height="480" loading="lazy" decoding="async">' +
-      '<h3>' + esc(d.nome) + '</h3><p>' + esc(d.texto) + '</p>' +
-      '<span class="vl-tag" aria-hidden="true"><img src="' + d.img + '" alt="" width="20" height="20" loading="lazy" decoding="async">' + esc(d.nome) + '</span>');
+      '<h3>' + esc(d.nome) + '</h3><p>' + esc(d.texto) + '</p>');
     c.style.setProperty('--assento', ASSENTO[d.nome] || '#D1D7F2');
     dir.appendChild(c);
     return c;
