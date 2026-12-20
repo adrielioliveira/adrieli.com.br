@@ -120,7 +120,7 @@ body.pagina-masters .faixa-variaveis p { margin: 6px auto 0; max-width: 24ch; fo
 
 /* 02: vitrine animada dos leitores (leitores.js). Cores fixas nos dois temas, como uma peça. */
 body.pagina-masters .leitores-acessivel { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-body.pagina-masters .vitrine-leitores { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); height: clamp(580px, 46vw, 660px); border-radius: var(--raio-cartao); overflow: hidden; }
+body.pagina-masters .vitrine-leitores { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); height: clamp(580px, 46vw, 660px); border-radius: var(--raio-cartao); overflow: hidden; }
 .vl-lista { position: relative; overflow: hidden; background: #9BA8EF; }
 .vl-lista::before, .vl-lista::after { content: ""; position: absolute; left: 0; right: 0; height: 18%; z-index: 1; pointer-events: none; }
 .vl-lista::before { top: 0; background: linear-gradient(#9BA8EF, rgba(155, 168, 239, 0)); }
@@ -128,8 +128,8 @@ body.pagina-masters .vitrine-leitores { display: grid; grid-template-columns: mi
 .vl-trilho { display: grid; justify-items: center; gap: 14px; padding: 0 28px; transition: transform .7s cubic-bezier(.65, 0, .25, 1); will-change: transform; }
 .vl-pilula { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 32px; border-radius: 999px; background: #D1D7F2; box-shadow: 0 0 0 5px rgba(255, 248, 240, .35); color: #26030A; font: 700 17px/1 "Space Mono", monospace; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: background .4s, box-shadow .4s; }
 .vl-pilula.ativa { background: #FFF8F0; box-shadow: 0 0 0 5px rgba(255, 248, 240, .7), 0 0 24px 6px rgba(255, 248, 240, .55); }
-.vl-palco { position: relative; display: grid; place-items: center; background-color: #F2EFF1; background-image: radial-gradient(rgba(38, 3, 10, .12) 1px, transparent 1.2px); background-size: 6px 6px; }
-.vl-card { position: absolute; width: min(400px, 62%); padding: 24px 28px 22px; border-radius: 16px; background: #FFF8F0; box-shadow: 0 18px 40px -18px rgba(38, 3, 10, .45); color: #26030A; text-align: center; transition: transform .7s cubic-bezier(.65, 0, .25, 1), opacity .5s, background-color .5s; }
+.vl-palco { position: relative; overflow: hidden; display: grid; place-items: center; background-color: #F2EFF1; background-image: radial-gradient(rgba(38, 3, 10, .12) 1px, transparent 1.2px); background-size: 6px 6px; }
+.vl-card { position: absolute; width: min(400px, 56%); padding: 24px 28px 22px; border-radius: 16px; background: #FFF8F0; box-shadow: 0 18px 40px -18px rgba(38, 3, 10, .45); color: #26030A; text-align: center; transition: transform .7s cubic-bezier(.65, 0, .25, 1), opacity .5s, background-color .5s; }
 .vl-card[data-pos="esq"], .vl-card[data-pos="dir"] { background: var(--assento); }
 .vl-card[data-pos="frente"] { z-index: 3; transform: none; }
 .vl-card[data-pos="esq"] { z-index: 2; transform: translateX(-46%) scale(.84) rotate(-5deg); }
@@ -144,6 +144,14 @@ body.pagina-masters .vl-card h3 { color: #26030A; margin: 0; font: 700 32px/38px
 /* os cards de trás mostram só a cor: nenhuma informação aparece atrás do card principal */
 .vl-card > * { transition: opacity .35s; }
 .vl-card:not([data-pos="frente"]) > * { opacity: 0; }
+@media (max-width: 1100px) {
+  .vl-card { width: min(360px, 60%); padding: 20px 22px 18px; }
+  .vl-card > img { height: 200px; }
+  body.pagina-masters .vl-card h3 { font-size: 26px !important; line-height: 32px !important; }
+  .vl-card p { font-size: 16px; line-height: 23px; }
+  .vl-card[data-pos="esq"] { transform: translateX(-38%) scale(.86) rotate(-4deg); }
+  .vl-card[data-pos="dir"] { transform: translateX(38%) scale(.86) rotate(4deg); }
+}
 @media (max-width: 760px) {
   body.pagina-masters .vitrine-leitores { grid-template-columns: minmax(0, 1fr); grid-template-rows: 200px auto; height: auto; }
   .vl-palco { min-height: 660px; }
