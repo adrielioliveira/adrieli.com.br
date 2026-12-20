@@ -452,3 +452,62 @@ body.tcc-sistema .cap-corpo > .frase-fecho + .galeria-caixa { margin-top: 44px; 
 
 /* Medida de leitura nos painéis de Sensa e Rudauana: ~75 caracteres reais por linha */
 body.tcc-sistema:not(.pagina-masters) .lay-painel p { max-width: 56ch; }
+
+/* Cor do projeto (Sensa Tangerine, Rudauana Lime-light, Territories Blossom): número das seções, item atual da lateral,
+   destaques e créditos. Texto sobre a cor do projeto é sempre tinta (6,5:1, 14,4:1 e 11,4:1), nos dois temas. */
+html body.pagina-sensa { --p-cor: var(--orange); }
+html body.pagina-rudauana { --p-cor: var(--lime-claro); }
+html body.pagina-territories { --p-cor: var(--pink-claro); }
+html body.pagina-sensa, html body.pagina-rudauana, html body.pagina-territories,
+:root[data-tema="escuro"] body.pagina-sensa, :root[data-tema="escuro"] body.pagina-rudauana, :root[data-tema="escuro"] body.pagina-territories { --t-badge: var(--p-cor); }
+
+/* Item atual da lateral. No tema escuro as outras pílulas já são Tangerine, então Sensa mantém o atual em tinta */
+body.pagina-rudauana .tcc-item[aria-current="page"] .tcc-pilula,
+body.pagina-territories .tcc-item[aria-current="page"] .tcc-pilula,
+:root[data-tema="escuro"] body.pagina-rudauana .tcc-item[aria-current="page"] .tcc-pilula,
+:root[data-tema="escuro"] body.pagina-territories .tcc-item[aria-current="page"] .tcc-pilula { background: var(--p-cor); }
+:root[data-tema="escuro"] body.pagina-rudauana .tcc-item[aria-current="page"] :is(.tcc-ano, .tcc-titulo),
+:root[data-tema="escuro"] body.pagina-territories .tcc-item[aria-current="page"] :is(.tcc-ano, .tcc-titulo) { color: var(--red-escuro); }
+:root[data-tema="escuro"] body.pagina-rudauana .tcc-item[aria-current="page"] .tcc-linha,
+:root[data-tema="escuro"] body.pagina-territories .tcc-item[aria-current="page"] .tcc-linha { border-color: var(--red-escuro); }
+@media (max-width: 1919px) {
+  body.pagina-rudauana .tcc-item[aria-current="page"], body.pagina-territories .tcc-item[aria-current="page"],
+  :root[data-tema="escuro"] body.pagina-rudauana .tcc-item[aria-current="page"],
+  :root[data-tema="escuro"] body.pagina-territories .tcc-item[aria-current="page"] { background: var(--p-cor); }
+}
+
+/* Destaques: o painel do nome e as faixas passam à cor do projeto */
+:root body.tcc-sistema.pagina-sensa .cap-corpo > .nome-destaque,
+:root body.tcc-sistema.pagina-rudauana .cap-corpo > .nome-destaque { background: var(--p-cor) !important; color: var(--red-escuro) !important; }
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .cap-corpo > .nome-destaque :is(h3, p, strong) { color: var(--red-escuro) !important; }
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .cap-corpo > .nome-destaque::before { background: var(--red-escuro); }
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .lay-painel--faixa { background: var(--p-cor) !important; }
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .lay-painel--faixa,
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .lay-painel--faixa * { color: var(--red-escuro) !important; }
+
+/* Rótulos dos grupos (antes "A / Concept" numa pílula): rótulo curto em tinta, no estilo dos créditos */
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .lay-cabeca .lay-indice {
+  padding: 0; border-radius: 0; background: none; color: var(--t-ink) !important;
+  font: 700 12px/16px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+:root body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana) .lay-cabeca { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+/* Créditos como ticket: cor do projeto, picote tracejado e dois recortes no alto e embaixo do picote */
+body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana, .pagina-territories) .creditos {
+  --picote: 36px;
+  position: relative; padding-left: calc(var(--picote) + 26px) !important; background: var(--p-cor);
+  -webkit-mask: radial-gradient(circle 10px at var(--picote) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 10px at var(--picote) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 10px at var(--picote) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 10px at var(--picote) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana, .pagina-territories) .creditos::before {
+  content: ""; position: absolute; left: calc(var(--picote) - 1px); top: 16px; bottom: 16px; border-left: 2px dashed var(--red-escuro);
+}
+body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana, .pagina-territories) .creditos :is(dt, dd, a) { color: var(--red-escuro); opacity: 1; }
+@media (max-width: 1100px) {
+  body.tcc-sistema:is(.pagina-sensa, .pagina-rudauana, .pagina-territories) .creditos { --picote: 22px; padding-left: calc(var(--picote) + 20px) !important; }
+}
+/* Sensa, celular, tema escuro: o item atual ficava Tangerine com texto branco (2,9:1) porque a regra de tcc.css é descartada
+   (há um "}" sobrando antes dela). Aqui volta à tinta, como a regra pretendia; a correção geral do tcc.css fica para decisão da autora */
+@media (max-width: 1919px) { :root[data-tema="escuro"] body.pagina-sensa .tcc-item[aria-current="page"] { background: var(--red-escuro); } }
