@@ -49,7 +49,7 @@ body.pagina-masters .faixa-rotulo { color: var(--l-rotulo); }
 
 /* 01: destaque numérico */
 body.pagina-masters .destaque-numeros { display: flex; flex-wrap: wrap; gap: 24px 48px; }
-body.pagina-masters .destaque-numeros p { margin: 0; display: grid; gap: 6px; max-width: 220px; }
+body.pagina-masters .destaque-numeros p { margin: 0; display: grid; align-content: start; gap: 6px; max-width: 220px; } /* start: sem isso o "0", de legenda mais curta, estica as linhas até a altura do "47" e desce */
 body.pagina-masters .destaque-num { font: 700 64px/1 "Space Mono", monospace; color: var(--t-ink); }
 body.pagina-masters .destaque-zero { color: var(--l-zero); }
 body.pagina-masters .destaque-legenda { font: 500 16px/22px "Urbanist", sans-serif; color: var(--t-ink); }
